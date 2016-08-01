@@ -2,3 +2,5 @@
 
 <br>
 # SVGA Wiki
+
+SVGA is a large system. In order to provide extensive documentation for it, without overwhelming the other docs on the LBS Wiki, I've made a separate wiki dedicated just to SVGA.
