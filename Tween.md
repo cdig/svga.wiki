@@ -1,4 +1,3 @@
-# Tween
 > ### Power ———•— Ease
 >```coffee
 >Take "Tween", (Tween)->
