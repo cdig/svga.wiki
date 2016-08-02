@@ -68,19 +68,32 @@ Advanced:
 ### Anima
 Tween can be used to create a special closure that stores an animated value. This makes it easier to create smooth transitions, without needing to create a bunch of variables. Once you've made an anima, you can call it with a value and a duration to run a tween starting from the current value, ending at the new value. The anima closure has exactly the same features and signature as Tween, but without the `from` and `tick` arguments, since those values are stored internally.
 ```coffee
-xA = Tween.anima 0, (v)-> scope.x = v
+xAni = Tween.anima 0, (v)-> scope.x = v
 # Animates from 0 to 2 over 1 second
-xA 2, 1
+xAni 2, 1
 
-# Interrupts the previous animation with a new chained animation
-xA -2, 1, xA 0, 1
+# Interrupts the above animation with a new chained animation
+xAni -2, 1, xA 0, 1
+
+# Supports objects, options, etc
+oAni = Tween.anima {x:0}, (v)-> console.log v.x
+oAni {x:5}, 3, ease:"linear", next: ()-> console.log "DONE"
+
+# Supports mutation — this is so fancy!
+myObj = {v:0}
+myAni = Tween.anima myObj, mutate: true
+myAni {v:10}, 2
 ```
 
 ### Tween.cancel
-If you'd like to cancel a tween or an anima, capture the return value when you start the tween, then pass it to `Tween.cancel` when you want to stop it.
+If you'd like to cancel a tween, capture the return value when you start the tween, then pass it to `Tween.cancel` when you want to stop it.
 ```coffee
-t = Tween 0, 1, 1, tick
-Tween.cancel t
+tween = Tween 0, 1, 1, tick
+Tween.cancel tween
+
+anima = Tween.anima 0, tick
+animaTween = ani 2
+Tween.cancel animaTween
 ```
 
 ### Secrets
