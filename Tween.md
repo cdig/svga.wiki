@@ -3,11 +3,19 @@
 >Take "Tween", (Tween)->
 >```
 
-Tween animates a number from one value to another. You give it a starting and ending value, a duration in seconds, and a function to call every frame with the next value.
+Tween creates an animation from one value to another. You give it
+* a starting value,
+* an ending value,
+* a duration in seconds,
+* and a function to call every frame with the next value.
 
 ```coffee
 # Count from 0 to 1 over 5 seconds
 Tween 0, 1, 5, (v)-> console.log v
+```
+You can also tween the properties of an object.
+```coffee
+Tween {x:0, y:0}, {x:5,y:2}, 1, (o)-> console.log o.x, o.y
 ```
 
 ### Chaining
@@ -24,7 +32,6 @@ If you start a tween, then start another tween with the same tick function, it'l
 tick = (v)-> console.log v
 # Count from 0 to 1 over 5 seconds
 Tween 0, 1, 5, tick
-
 # Belay that order! Count from 0 to 1 over 2 seconds.
 Tween 0, 1, 2, tick
 ```
@@ -34,6 +41,7 @@ Instead of a callback, you can provide an options hash for greater customization
 ```coffee
 Tween 0, 1, 2,
   ease: "linear"
+  mutate: true
   next: ...
   pos: 0.5
   tick: (v)-> console.log v
@@ -42,15 +50,16 @@ Tween 0, 1, 2,
 
 Basic:
 * `ease` lets you choose a different ease curve. There are 2 built-in options: `"cubic"` and `"linear"`.
+* `mutate`, if set to true, will mutate the `from` object.
 * `pos` lets you set an initial percentage of completion. The default is 0. Negative values are allowed.
 
 Advanced:
 * `ease`: You can also provide a function, which should take and return a single number. The input number will be the current value of `pos`, and the output value should be the curved value of `pos`. Both input and output are normalized to the range 0-1, but you are free to return a value less than 0 or greater than 1. This is useful if, for instance, you want to use spring easing.
+* `mutate`: By default, the from/to objects are left untouched. A new object will be created to hold the tweened values, and that's what'll be passed to the `tick` function each frame. But if you set the `mutate` option to true, then the tween will directly mutate the `from` object. In this case, the tick function becomes optional.
 * `pos`: Internally, the tween increments `pos` every frame, and will stop tweening when `pos` reaches a value >= 1. The `duration` you provide is the amount of time it will take the `pos` to travel from 0 to 1, so if you start at 0.5 then the actual duration will be halved, and if you start at -1 then the actual duration will be doubled.
 
 ### Anima
 Tween can be used to create a special closure that stores an animated value. This makes it easier to create smooth transitions, without needing to create a bunch of variables. Once you've made an anima, you can call it with a value and a duration to run a tween starting from the current value, ending at the new value. The anima closure has exactly the same features and signature as Tween, but without the `from` and `tick` arguments, since those values are stored internally.
-
 ```coffee
 xA = Tween.anima 0, (v)-> scope.x = v
 # Animates from 0 to 2 over 1 second
@@ -58,4 +67,11 @@ xA 2, 1
 
 # Interrupts the previous animation with a new chained animation
 xA -2, 1, xA 0, 1
+```
+
+### Tween.cancel
+If you'd like to cancel a tween or an anima, capture the return value when you start the tween, then pass it to `Tween.cancel` when you want to stop it.
+```coffee
+t = Tween 0, 1, 1, tick
+Tween.cancel t
 ```
