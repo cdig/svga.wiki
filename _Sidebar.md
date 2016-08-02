@@ -1,11 +1,11 @@
 Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
 
 ## SVGA ##
+* [[NOTES]]
+<br><br>
 * [[Content Lifecycle]]
 <br><br>
 * [[How SVGA Works]]
-* [Upgrade Guide](SVG Upgrade Guide)
+* [[Upgrade Guide]]
 <br><br>
 * [[Tween]]
-<br><br>
-* [Notes](SVGA v3 Notes)
