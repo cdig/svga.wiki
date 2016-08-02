@@ -15,7 +15,7 @@ Tween 0, 1, 5, (v)-> console.log v
 ```
 You can also tween the properties of an object.
 ```coffee
-Tween {x:0, y:0}, {x:5,y:2}, 1, (o)-> console.log o.x, o.y
+Tween {x:0,y:0}, {x:5,y:2}, 1, (o)-> console.log o.x, o.y
 ```
 
 ### Chaining
@@ -99,5 +99,5 @@ Tween.cancel animaTween
 ### Secrets
 The tick callback, and the done callback, can take a second argument: the tween state object. If you change it, stuff will probably go all wonky. You have been warned.
 ```coffee
-Tween {x:0, y:0}, {x:5,y:2}, 1, (o,t)-> console.log t.to, t.from
+Tween {x:0,y:0}, {x:5,y:2}, 1, (o,t)-> console.log t.to, t.from
 ```
