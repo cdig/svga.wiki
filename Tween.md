@@ -19,7 +19,7 @@ You can also tween the properties of an object, by calling Tween with
 * a duration in seconds,
 * and a function to call every frame. The function will be given an object with the current value for each property.
 ```coffee
-Tween {x:0,y:0}, {x:5,y:2}, 1, (o)-> console.log o.x, o.y
+Tween myScope, {x:5, y:2}, 1, (o)-> myScope.x = o.x; myScope.y = o.y
 ```
 
 ### Chaining
