@@ -1,4 +1,4 @@
-> ### Power ———•— Ease
+> ### Power ------•••- Ease
 >```coffee
 >Take "Tween", (Tween)->
 >```
@@ -25,6 +25,12 @@ tick = (v)-> console.log v
 # Count from 0 to 1 over 5 seconds, then count from 1 to 0 over half a second
 Tween 0, 1, 5, tick, Tween 1, 0, 0.5, tick
 ```
+If you provide a function instead of another tween, we'll call that function when the tween ends.
+```coffee
+tick = (v)-> console.log v
+# Count from 0 to 1 over 5 seconds, then count from 1 to 0 over half a second, then log "DONE 0"
+Tween 0, 1, 5, tick, Tween 1, 0, 0.5, tick, (v)-> console.log "DONE #{v}"
+```
 
 ### Interruption
 If you start a tween, then start another tween with the same tick function, it'll "interrupt" the old tween.
@@ -45,17 +51,18 @@ Tween 0, 1, 2,
   next: ...
   pos: 0.5
   tick: (v)-> console.log v
-  # more values to come
 ```
 
 Basic:
 * `ease` lets you choose a different ease curve. There are 2 built-in options: `"cubic"` and `"linear"`.
 * `mutate`, if set to true, will mutate the `from` object.
+* `next` is how you do chaining when using an options hash. Just put the next tween here, and we'll run it when this tween finishes.
 * `pos` lets you set an initial percentage of completion. The default is 0. Negative values are allowed.
 
 Advanced:
-* `ease`: You can also provide a function, which should take and return a single number. The input number will be the current value of `pos`, and the output value should be the curved value of `pos`. Both input and output are normalized to the range 0-1, but you are free to return a value less than 0 or greater than 1. This is useful if, for instance, you want to use spring easing.
-* `mutate`: By default, the from/to objects are left untouched. A new object will be created to hold the tweened values, and that's what'll be passed to the `tick` function each frame. But if you set the `mutate` option to true, then the tween will directly mutate the `from` object. In this case, the tick function becomes optional.
+* `ease`: You can also provide a function, which should take and return a single number. The input number will be the current value of `pos`, and the output value should be the eased value of `pos`. Both input and output are normalized to the range 0-1, but you are free to return a value less than 0 or greater than 1. This is useful if, for instance, you want to use spring easing.
+* `mutate`: By default, the from/to objects are left untouched. A new object will be created to hold the tweened values, and that's what'll be passed to the `tick` function each frame. But if you set the `mutate` option to true, then the tween will directly mutate the `from` object. In this case, the `tick` function can be omitted.
+* `next`: Technically, you can provide it as a property of the options hash OR as a 5th argument. Whatever is easier. If you provide both, the options hash will win.
 * `pos`: Internally, the tween increments `pos` every frame, and will stop tweening when `pos` reaches a value >= 1. The `duration` you provide is the amount of time it will take the `pos` to travel from 0 to 1, so if you start at 0.5 then the actual duration will be halved, and if you start at -1 then the actual duration will be doubled.
 
 ### Anima
@@ -74,4 +81,10 @@ If you'd like to cancel a tween or an anima, capture the return value when you s
 ```coffee
 t = Tween 0, 1, 1, tick
 Tween.cancel t
+```
+
+### Secrets
+The tick function, and the done function, can take a second argument — the tween state object. If you change it, stuff will probably go all wonky. You have been warned.
+```coffee
+Tween {x:0, y:0}, {x:5,y:2}, 1, (o,t)-> console.log t.to, t.from
 ```
