@@ -13,7 +13,11 @@ Tween creates an animation from one value to another. You give it
 # Count from 0 to 1 over 5 seconds
 Tween 0, 1, 5, (v)-> console.log v
 ```
-You can also tween the properties of an object.
+You can also tween the properties of an object, by calling Tween with
+* a starting object,
+* an object with final values for all the properties you want to animate,
+* a duration in seconds,
+* and a function to call every frame. The function will be given an object with the current value for each property.
 ```coffee
 Tween {x:0,y:0}, {x:5,y:2}, 1, (o)-> console.log o.x, o.y
 ```
