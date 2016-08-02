@@ -84,7 +84,7 @@ Tween.cancel t
 ```
 
 ### Secrets
-The tick function, and the done function, can take a second argument — the tween state object. If you change it, stuff will probably go all wonky. You have been warned.
+The tick callback, and the done callback, can take a second argument: the tween state object. If you change it, stuff will probably go all wonky. You have been warned.
 ```coffee
 Tween {x:0, y:0}, {x:5,y:2}, 1, (o,t)-> console.log t.to, t.from
 ```
