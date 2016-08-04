@@ -42,8 +42,8 @@ There are quite a few options available. Read on!
 Tween from, to, time, ease: "linear", ...
 ```
 
-* "cubic" is the default, and is a simple cubic ease-in-out.
-* "linear" will leave the tween flat, and should probably not be used because it's ugly.
+* `"cubic"` is the default, and is a simple cubic ease-in-out.
+* `"linear"` will leave the tween flat, and should probably not be used because it's ugly.
 
 You can also use a function.
 ```coffee
