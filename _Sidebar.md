@@ -11,7 +11,7 @@ Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
 * [[Symbol & Scope]]
 <br><br>
 * [[Control]]
-* [[Symbols]]
+* [[Default Symbols]]
 * [[Flow Arrows]]
 * [[Fonts]]
 * [[Highlighter]]
