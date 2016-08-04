@@ -7,6 +7,7 @@ Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
 * [[Upgrade Guide]]
 <br><br>
 * [[How SVGA Works]]
+* [[Control]]
 * [[Tween]]
 * [[Gradient]]
 
