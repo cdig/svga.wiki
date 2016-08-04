@@ -5,7 +5,6 @@ Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
 <br><br>
 * [[Content Lifecycle]]
 * [[Upgrade Guide]]
-<br><br>
 * [[How SVGA Works]]
 * [[Scope]]
 <br><br>
