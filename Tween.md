@@ -10,7 +10,7 @@ Tween creates an animation from one value to another. You give it
 * a duration in seconds,
 * and a function to call every frame, known as the `tick` function.
 ```coffee
-# Count from 0 to 1 over 5 seconds
+# Count from 0 to 1 over 5 seconds. Log the current value every frame.
 Tween 0, 1, 5, (currentValue)-> console.log currentValue
 ```
 
