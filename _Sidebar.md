@@ -33,4 +33,3 @@ Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
 * [[SVG]]
 * [[Tick]]
 * [[TRS]]
-* [[Tween]]
