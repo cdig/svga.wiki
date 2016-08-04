@@ -1,0 +1,1 @@
+Free-form styling has been removed. You can style through the scope APIs: pressure, fill, stroke, alpha, etc.
