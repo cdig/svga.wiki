@@ -25,7 +25,7 @@ These are declarative animations. You call `Tween` once, and it runs itself. Do 
 
 
 ## Options
-Instead of a tick function, you can provide an options hash for greater customization.
+For extensive customization, you can provide an options hash as the 4th argument.
 ```coffee
 # Count from 0 to 4 in 8 seconds, with linear easing, starting 25% of the way through
 Tween 0, 4, 8,
