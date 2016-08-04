@@ -27,6 +27,8 @@ Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
 * [[KeyMe]]
 * [[Making Controls]]
 * [[RAF]]
+* [[Registry]]
+* [[Resize]]
 * [[Scope Processors]]
 * [[SVG]]
 * [[Tick]]
