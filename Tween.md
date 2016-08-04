@@ -3,6 +3,7 @@
 >Take "Tween", (Tween)->
 >```
 
+<br>
 Tween creates an animation from one value to another. You give it
 * a starting value,
 * an ending value,
@@ -12,6 +13,8 @@ Tween creates an animation from one value to another. You give it
 # Count from 0 to 1 over 5 seconds
 Tween 0, 1, 5, (currentValue)-> console.log currentValue
 ```
+
+<br>
 You can also tween the properties of an object, by calling Tween with
 * an object with initial values,
 * an object with final values,
@@ -21,10 +24,12 @@ You can also tween the properties of an object, by calling Tween with
 Tween @, {x:5, y:2}, 1
 ```
 
+<br>
 These are declarative animations. You call `Tween` once, and it runs itself. Do not call `Tween` inside an imperative animation loop.
 
 
-## Options
+<br>
+# Options
 For extensive customization, you can provide an options hash as the 4th argument.
 ```coffee
 # Count from 0 to 4 in 8 seconds, with linear easing, starting 25% of the way through
@@ -36,6 +41,7 @@ Tween 0, 4, 8,
 There are quite a few options available. Read on!
 
 
+<br>
 ### Ease
 `ease` lets you choose an ease curve to apply to the tweened values.
 ```coffee
@@ -53,6 +59,7 @@ Tween from, to, time, ease: stepCurve, ...
 The ease function should take and return a single number. The input number will be the current value of `pos`, and the returned number should be the eased value of `pos`. The typical range of inputs and outputs is 0 to 1. The input might be less than 0, but it will never be greater than 1. You are free to return a value less than 0 or greater than 1. This is useful if, for instance, you want to do something springy.
 
 
+<br>
 ### Mutate
 When `mutate` is false (the default) the from/to objects are left untouched. A new object will be created to hold the tweened values, and that's what'll be passed to the `tick` function each frame.
 ```coffee
@@ -72,12 +79,14 @@ Tween fromObj, toObj, time # No tick function — will mutate fromObj
 ```
 
 
+<br>
 ### Pos
 `pos` lets you set an initial percentage of completion. The default range is 0 to 1. Negative values are allowed. Values greater than 1 will be clamped.
 
 Internally, the tween increments `pos` every frame, and will stop tweening when `pos` reaches a value >= 1. The `duration` you provide is the amount of time it will take the `pos` to travel from 0 to 1, so if you start at 0.5 then the actual duration will be halved, and if you start at -1 then the actual duration will be doubled.
 
 
+<br>
 ### Then
 `then` is a function to run when the animation completes.
 ```coffee
@@ -96,13 +105,16 @@ Tween from1, to1, time1, then: ()->
 *(Hmm. Maybe I should make Tween return a promise?)*
 
 
+<br>
 ### Tick
-`tick` is the function to run each frame, called with the current value of the tween. If you're tweening a number, then `tick` will be called with a number. If you're tweening an object, then tick will be called with an object.
+`tick` is the function that will be called each frame with the current value of the tween. If you're tweening a number, then `tick` will be called with a number. If you're tweening an object, then tick will be called with an object.
 
 
-## Advanced
+<br>
+# Advanced
 
 
+<br>
 ### Interruption
 If you start a non-mutating tween, then start another non-mutating tween with the same tick function, it'll "interrupt" the old tween.
 ```coffee
@@ -122,6 +134,7 @@ Tween @, {x:1}, 2, tick
 ```
 
 
+<br>
 ### Tween.cancel
 If you'd like to cancel a tween, capture the return value when you start the tween, then pass it to `Tween.cancel` when you want to stop it.
 ```coffee
@@ -129,6 +142,7 @@ tween = Tween 0, 1, 1, tick
 Tween.cancel tween
 
 
+<br>
 ### The `tween` State Object
 As you saw above, the call to `Tween` returns an object. The `tick` callback and the `then` callback also get this object as a second argument.
 ```coffee
