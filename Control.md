@@ -2,5 +2,5 @@
 >```coffee
 >Take "Control", (Control)->
 >```
+> ### THIS IS A STUB
 
-** THIS PAGE IS A STUB **
