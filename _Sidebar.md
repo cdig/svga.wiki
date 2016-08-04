@@ -6,10 +6,11 @@ Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
 * [[Content Lifecycle]]
 * [[Upgrade Guide]]
 * [[How SVGA Works]]
-* [[Scope]]
+* [[Symbol & Scope]]
+* [[Flash]]
 <br><br>
 * [[Control]]
-* [[Default Symbols]]
+* [[Symbols]]
 * [[Flow Arrows]]
 * [[Fonts]]
 * [[Highlighter]]
