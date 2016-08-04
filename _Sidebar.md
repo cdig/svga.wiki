@@ -5,9 +5,10 @@ Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
 <br><br>
 * [[Content Lifecycle]]
 * [[Upgrade Guide]]
+<br><br>
 * [[How SVGA Works]]
+* [[Flash to SVG]]
 * [[Symbol & Scope]]
-* [[Flash]]
 <br><br>
 * [[Control]]
 * [[Symbols]]
