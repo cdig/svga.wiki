@@ -15,20 +15,8 @@ Tween 0, 1, 5, (currentValue)-> console.log currentValue
 You can also tween the properties of an object, by calling Tween with
 * an object with initial values,
 * an object with final values,
-* a duration in seconds,
-* and a tick function.
+* a duration in seconds
 ```coffee
-# Animate myScope from its current x,y to 5,2 in 1 second
-from = { x: @x, y: @y }
-to = { x: 5, y: 2 }
-tick = (currentObj)->
-  @x = currentObj.x
-  @y = currentObj.y
-Tween from, to, 1, tick
-```
-If you'd like to directly apply the animation to an existing object, then you don't need to bother with the tick function. This is almost certainly the form you'll use most of the time, since it's so much more concise.
-```coffee
-# This is exactly the same as the previous example
 Tween @, {x:5, y:2}, 1
 ```
 
