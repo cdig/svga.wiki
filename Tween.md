@@ -17,6 +17,7 @@ You can also tween the properties of an object, by calling Tween with
 * an object with final values,
 * a duration in seconds
 ```coffee
+# Move the current scope instance to 5,2 in 1 second
 Tween @, {x:5, y:2}, 1
 ```
 
