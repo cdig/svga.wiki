@@ -21,6 +21,8 @@ You can also tween the properties of an object, by calling Tween with
 Tween @, {x:5, y:2}, 1
 ```
 
+These are declarative animations. You call `Tween` once, and it runs itself. Do not call `Tween` inside an imperative animation loop.
+
 
 ## Options
 Instead of a tick function, you can provide an options hash for greater customization.
