@@ -23,7 +23,7 @@ If the upgrade completes successfully, gulp will run, a browser window will open
 
 <br>
 ## Contents May Have Shifted During Flight
-You are responsible for making sure that the v3 version works the same as the v2 version. You can get as much help as you need to overcome technical issues. Here's a rundown of *some* of the stuff that's different now. *This is not a complete list — so many things have changed that a complete list would be dozens of pages long.* Just test rigorously and you'll be fine.
+You are responsible for making sure that the v3 version works the same as the v2 version. You can get as much help as you need to overcome technical issues. Here's a rundown of *some* of the stuff that's different now. *This is not a complete list — [so many things have changed](https://github.com/cdig/svga/graphs/contributors) that a complete list would be dozens of pages long.* Just test rigorously and you'll be fine.
 
 ### User Interface & Standard Symbols
 The GUI is now completely dynamic. The controlPanel, floating panels, and navOverlay will need to be deleted from your FLA. SVGA will give you an error if it detects these symbols. You should also remove the Colors Legend and CDIG Live Schematic branding.
