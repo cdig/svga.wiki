@@ -1,6 +1,6 @@
 <br>
 # Develop
-Open Terminal and `cd` into the project folder (which should NOT be in Dropbox). You can verify you're in the correct folder by running the `pwd` command.
+Open Terminal and `cd` into your project folder (which should NOT be in Dropbox). You can verify you're in the correct folder by running the `pwd` command.
 
 Triple-click to select the entire line, copy, and paste into Terminal:
 
