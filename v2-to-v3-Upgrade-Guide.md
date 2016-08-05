@@ -19,8 +19,6 @@ Next, we'll run The v2 Daily Command. Triple-click to select the entire line, co
 
     clear && pwd && rm -rf bower_components node_modules npm-shrinkwrap.json system && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v2/dist/$FILE"; done && mkdir system && mkdir system/fonts && cd system && for FILE in activity-begin.coffee activity-start.coffee bottom.kit top.kit _styles.scss _activity.scss; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v2/dist/system/$FILE"; done && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/fonts/lato.scss > fonts/lato.scss && cd .. && npm install && bower update && gulp
 
-Make sure your project compiles and works successfully.
-
 * Errors? Bugs? Talk to Ivan, and he'll help you decide whether to fix them first, or just go ahead with the upgrade.
 * Things look good? Proceed!
 
