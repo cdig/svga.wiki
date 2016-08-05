@@ -1,7 +1,4 @@
-<br>
-# v2 to v3 Upgrade Guide
-
-This update is mainly focussed on improving Live Schematics. It's still totally possible to make other sorts of animations, but it's not as critical that they be updated to v3. Some features have been removed or drastically changed, so it might not be possible to update some animations. We'll work through those on a case-by-case basis.
+The v3 update is mainly focussed on improving Live Schematics. It's still totally possible to make other sorts of animations, but it's not as critical that they be updated to v3. Some features have been removed or drastically changed, so it might not be possible to update some animations. We'll work through those on a case-by-case basis.
 
 Before we start, make sure you're running the [current version of Node](https://github.com/cdig/lunchboxsessions/wiki/Upgrading-Node). You only need to do this once.
 
