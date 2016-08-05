@@ -72,16 +72,25 @@ Symbols are now defined using the `Symbol` system. Your code has been rewritten 
 ### Scope
 Instead of `scope.thing` you now say `@thing`. Your code has been rewritten to use this new syntax.
 
-A lot of the built-in properties and functions on the scope have changed. The automated upgrade should have replaced the old form with the new form wherever possible. You can consult the [[Scope]] docs for a fuller description of how things work now.
+A lot of the built-in properties and functions on the scope have changed. The automated upgrade should have replaced the old form with the new form wherever possible. You can consult the [[Scope]] docs for a fuller description of how things work now. Over the next few sections, we'll look at some of the more critical changes that might affect your code.
 
-### Transform
+First, `getElement: ()-> return svgElement` and calls to `getElement()` have been removed. You can get a reference to the element associated with a scope by using the `@element` scope property, though you'll probably never ever need to do this.
+
+#### Transform
 `scope.transform` was removed. Instead of `scope.transform.x` you'll now say `@x` or `@y = 100`.
 
-* In v2, all positions started out at 0. In v3, we read the position info from the SVG file. This affects `defPos` values you may have used. For symbols that use a `defPos`, check that the symbol still visually appears in the right position. You might need to tweak the value in your symbol setup function. Eg: `@defPos = @ball.y` for check valves.
-* `scope.style` was removed. Instead of `scope.style.fill` you'll now just say `@fill`. It's also a property, so you'll say `@fill = "#FFF"`.
-* `scope.setColor()` was removed.
-* You should just use the `@pressure` property to read and write pressure values. For instance, `@pressure = 100` or `@child1.pressure = @child2.pressure`.
-* ``
+`scope.transform.angle` is now `@rotation`. `scope.transform.turns` was removed because nobody ever used it (even though it was WAY nicer than any other method for doing rotation, yo).
+
+In v2, all positions started out at 0. In v3, we read the position info from the SVG file. This affects `defPos` values you may have used. For symbols that use a `defPos`, check that the symbol still visually appears in the right position. You might need to tweak the value in your symbol setup function. Eg: `@defPos = @ball.y` for check valves.
+
+#### Style
+`scope.style` was removed. Instead of `scope.style.fill` you'll now just say `@fill`. It's also a property, so you'll say `@fill = "#FFF"`.
+
+Instead of using `scope.setPressure()` and `scope.getPressure()` (which were removed) and `HydraulicPressure()` (which is now just `Pressure()` and is [much nicer](Pressure)), you can use the new `@pressure` property to read and write pressure values. For instance, `@pressure = 100` or `@child1.pressure = @child2.pressure`.
+
+`scope.setColor()` was removed. You can use either `@fill`, `@stroke`, or `@pressure` depending on your need.
+
+`scope.style.visible` and `scope.style.opacity` are now combined as `@alpha`. You can use numbers `@alpha = 0.5`. You can use booleans — `@alpha = false` is the same as `@alpha = 0`, and `@alpha = true` is the same as `@alpha = 1`. When you read the value, it'll always be a number, but because of [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)/[falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) this is probably fine for all common use cases (eg: you can say `if @alpha`, you don't need to say `if @alpha > 0`). When the alpha value is 0, the element will be automatically removed from the DOM, and then reinserted when the value is non-zero. This *probably* has a net-positive effect on performance (it depends how often you're doing it, since there's a small cost each time). For more, consult the [[Scope]] docs.
 
 ### SVGAnimation
 The way animations are defined and run has been simplified. Calls to `SVGAnimation` have been removed. Every symbol supports two styles of animation by default. The automated upgrade process has *attempted* to migrate your code to use the `animate` form, but it's important to verify that it was successful and that this was the correct choice for your symbol.
@@ -103,6 +112,3 @@ We're now doing controls dynamically. Hopefully, you'll never need to deal with 
 
 ### Flow Arrows
 Yeah, these are different too. The upgrade script should have rewritten all your arrows setup code. There's also a new BakeLines script for use on future animations — make sure Ivan got you set up with that. If all goes well, your existing flow arrows should continue to work just fine.
-
-
-### defPos
