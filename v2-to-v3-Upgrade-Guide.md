@@ -27,6 +27,7 @@ The upgrade process will rewrite all of your source files, and will delete some 
 
 * The `materials.kit` file will be deleted. We're not going to include Bill Of Materials in our SVGAs for the time being.
 * The `source/standalone/` folder will be deleted. If you were using any of the standalone features (eg: layering a cd-map over your SVG), that won't work anymore. Instead, you should include *everything* inside your SVG. If this is infeasible (eg: photos, videos), talk to Ivan.
+* If the `source/assets/` folder just contains your main SVG, you're good. If it contains other files, you should manually delete them before upgrading. Again, you should just include *everything* inside your main SVG. If this is infeasible, talk to Ivan.
 
 ### 4. Upgrade
 Let's run the v2-to-v3 upgrade command. Triple-click to select the entire line, copy, and paste into Terminal.
