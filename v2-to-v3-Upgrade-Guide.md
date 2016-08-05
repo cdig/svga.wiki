@@ -5,6 +5,7 @@ The goals of the v3 upgrade:
 3. Improve content creation experience: cleaner syntax, fewer hoops
 4. Lay the foundation for bigger improvements in the future
 
+<br>
 ## Upgrade Steps
 
 First, make sure you're running the [current version of Node](https://github.com/cdig/lunchboxsessions/wiki/Upgrading-Node). You only need to do this once.
@@ -20,6 +21,7 @@ Open Terminal and `cd` into your project folder (which should NOT be in Dropbox)
 
 If the upgrade completes successfully, gulp will run, a browser window will open, and it'll almost certainly be blank or glitchy. Open the dev tools, look for errors in the console. They will tell you what changes you need to make to complete the upgrade process.
 
+<br>
 ## Overview of Breaking Changes
 
 #### Bill Of Materials
