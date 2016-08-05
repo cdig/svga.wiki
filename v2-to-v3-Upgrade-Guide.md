@@ -1,4 +1,5 @@
 The goals of the v3 upgrade:
+
 1. Improve touchscreen usability
 2. Improve performance and technical foundations
 3. Improve content creation experience: cleaner syntax, fewer hoops
