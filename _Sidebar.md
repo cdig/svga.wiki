@@ -1,9 +1,9 @@
 Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
+* [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle)
 
 ## SVGA ##
 * [[NOTES]]
 <br><br>
-* [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle)
 * [[Upgrade Guide]]
 <br><br>
 * [[How SVGA Works]]
