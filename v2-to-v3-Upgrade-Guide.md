@@ -7,20 +7,28 @@ The goals of the v3 upgrade:
 
 <br>
 ## Upgrade Process
+
+### 0. Upgrade Node
 First, make sure you're running the [current version of Node](https://github.com/cdig/lunchboxsessions/wiki/Upgrading-Node). You only need to do this once.
 
+### 1. A Fresh Copy of Your Project
+Make a copy of the project you'd like to upgrade. As usual, you only need the `source` and `resource` folders. Everything else will be generated automatically. Open Terminal and `cd` into your project folder (which should NOT be in Dropbox). You can verify you're in the correct folder by running the `pwd` command.
+
+### 2. Verify That v2 Works
+Next, we'll run The v2 Daily Command. Triple-click to select the entire line, copy, and paste into Terminal.
+
+    clear && pwd && rm -rf bower_components node_modules npm-shrinkwrap.json system && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v2/dist/$FILE"; done && mkdir system && mkdir system/fonts && cd system && for FILE in activity-begin.coffee activity-start.coffee bottom.kit top.kit _styles.scss _activity.scss; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v2/dist/system/$FILE"; done && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/fonts/lato.scss > fonts/lato.scss && cd .. && npm install && bower update && gulp
+
+Make sure your project compiles and works successfully. Things look good? Proceed!
+
+### 3. All Sales Final
 The upgrade process will rewrite all of your source files, and will delete some files entirely. Here are a few things to watch out for:
 
 * The `materials.kit` file will be deleted. We're not going to include Bill Of Materials in our SVGAs for the time being.
 * The `source/standalone/` folder will be deleted. If you were using any of the standalone features (eg: layering a cd-map over your SVG), that won't work anymore. Instead, you should include *everything* inside your SVG. If this is infeasible (eg: photos, videos), talk to Ivan.
 
-Ready to upgrade? Make a copy of project you're about to upgrade. As usual, you only need the `source` and `resource` folders. Everything else will be generated automatically. Open Terminal and `cd` into your project folder (which should NOT be in Dropbox). You can verify you're in the correct folder by running the `pwd` command.
-
-Next, we'll run The v2 Daily Command. Triple-click to select the entire line, copy, and paste into Terminal.
-
-    clear && pwd && rm -rf bower_components node_modules npm-shrinkwrap.json system && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v2/dist/$FILE"; done && mkdir system && mkdir system/fonts && cd system && for FILE in activity-begin.coffee activity-start.coffee bottom.kit top.kit _styles.scss _activity.scss; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v2/dist/system/$FILE"; done && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/fonts/lato.scss > fonts/lato.scss && cd .. && npm install && bower update && gulp
-
-Make sure your project compiles and works successfully. Things look good? Let's run the v2-to-v3 upgrade command. Triple-click to select the entire line, copy, and paste into Terminal.
+### 4. Upgrade
+Let's run the v2-to-v3 upgrade command. Triple-click to select the entire line, copy, and paste into Terminal.
 
     clear && pwd && rm -rf bower_components node_modules node_modules.zip npm-shrinkwrap.json public system && rm -rf source/activity/activity.scss source/activity/materials.kit source/index.kit source/libs.js source/standalone source/svg-activity.json && mv source/**/* source/ && rm -rf source/activity source/assets && cp "`cat ~/.dropbox/info.json | ruby -e "require 'JSON'; puts JSON.parse(ARGF.read)['business']['path'] + '/System/node_modules/svga_v3.zip'"`" node_modules.zip && unzip -oqq node_modules.zip && rm -rf __MACOSX node_modules.zip && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v3/dist/$FILE"; done && bower update && curl -fsSO https://raw.githubusercontent.com/cdig/svga/v3/v2-to-v3.coffee && gulp --gulpfile v2-to-v3.coffee && gulp
 
