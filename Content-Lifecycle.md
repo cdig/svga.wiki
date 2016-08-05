@@ -1,21 +1,28 @@
-*Something was fumbling and rattling at the latch of my recollection, while another unknown force sought to keep the directory clear of all files or directories not managed by Gulp.* <br> - [The Doom that Came to Puppet](http://thedoomthatcametopuppet.tumblr.com)
-
 <br>
 # Develop
+Open Terminal and `cd` into the project folder (which should NOT be in Dropbox). You can verify you're in the correct folder by running the `pwd` command.
 
-Open Terminal and `cd` into the project folder (which should NOT be in Dropbox). Triple-click to select the entire line, copy, and paste into Terminal.
+Triple-click to select the entire line, copy, and paste into Terminal:
 
-        # SVGA:
-        clear && rm -rf node_modules bower_components public system && curl https://lunchboxsessions.s3.amazonaws.com/static/svg-activity/node_modules.zip > node_modules.zip && unzip -nq node_modules.zip && rm node_modules.zip && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/gulpfile.coffee > gulpfile.coffee && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/package.json > package.json && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/bower.json > bower.json && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/npm-shrinkwrap.json > npm-shrinkwrap.json && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/.gitignore > .gitignore && mkdir system && mkdir system/fonts && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/activity-begin.coffee > system/activity-begin.coffee && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/activity-start.coffee > system/activity-start.coffee && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/bottom.kit > system/bottom.kit && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/top.kit > system/top.kit && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/_styles.scss > system/_styles.scss && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/fonts/lato.scss > system/fonts/lato.scss && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/_activity.scss > system/_activity.scss && bower update && gulp 
+    # v3 SVGA
+    clear && rm -rf node_modules node_modules.zip && cp "`cat ~/.dropbox/info.json | ruby -e "require 'JSON'; puts JSON.parse(ARGF.read)['business']['path'] + '/System/node_modules/svga_v3.zip'"`" node_modules.zip && unzip -oqq node_modules.zip && rm -rf __MACOSX node_modules.zip && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v3/dist/$FILE"; done && bower update && gulp
 
-        # cd-module:
-        clear && rm -rf node_modules bower_components && curl https://lunchboxsessions.s3.amazonaws.com/static/cd-module/node_modules.zip > node_modules.zip && unzip -nq node_modules.zip && rm node_modules.zip && curl -fsS https://raw.githubusercontent.com/cdig/cd-module-starter/v2/dist/gulpfile.coffee > gulpfile.coffee && curl -fsS https://raw.githubusercontent.com/cdig/cd-module-starter/v2/dist/package.json > package.json && curl -fsS https://raw.githubusercontent.com/cdig/cd-module-starter/v2/dist/bower.json > bower.json && curl -fsS https://raw.githubusercontent.com/cdig/cd-module-starter/v2/dist/npm-shrinkwrap.json > npm-shrinkwrap.json && curl -fsS https://raw.githubusercontent.com/cdig/cd-module-starter/v2/dist/.gitignore > .gitignore && bower update && gulp
+    # v2 SVGA
+    clear && rm -rf node_modules bower_components system && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v2/dist/$FILE"; done && mkdir system && mkdir system/fonts && cd system && for FILE in activity-begin.coffee activity-start.coffee bottom.kit top.kit _styles.scss _activity.scss; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v2/dist/system/$FILE"; done && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/fonts/lato.scss > fonts/lato.scss && cd .. && npm install && bower update && gulp
+
+    # cd-module
+    clear && rm -rf node_modules bower_components && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/cd-module-starter/v2/dist/$FILE"; done && npm install && bower update && gulp
 
 When the command finishes, it will automatically run gulp, and a browser window will open.
 
-If your browser says `Cannot GET /` or something similar, just refresh the browser. If the daily command fails, take a look at the Terminal for obvious errors. (eg: Did you `cd` to the wrong folder?) If you'd like his help, please email Ivan the entire contents of the Terminal window.
+### Troubleshooting
 
-If you stop gulp at some point throughout the day, just restart it by running the `gulp` command.
+* If your browser says `Cannot GET /` or something similar, just refresh the browser.
+* If the daily command fails, take a look at the Terminal for obvious errors. (eg: Did you `cd` to the wrong folder?) If you'd like his help, please **email** Ivan the entire contents of the Terminal window.
+* If the browser doesn't seem to be pulling in the changes you make, see if this helps:
+    1. Use Chrome instead of Safari.
+    1. Keep the Chrome dev tools open while you work.
+    1. In the "Network" tab, make sure `Disable cache` is checked.
 
 <br>
 # Pre-Deploy
