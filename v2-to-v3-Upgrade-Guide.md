@@ -12,7 +12,7 @@ The goals of the v3 upgrade:
 First, make sure you're running the [current version of Node](https://github.com/cdig/lunchboxsessions/wiki/Upgrading-Node). You only need to do this once.
 
 ### 1. A Fresh Copy of Your Project
-Make a copy of the project you'd like to upgrade. As usual, you only need the `source` and `resource` folders. Everything else will be generated automatically. Open Terminal and `cd` into your project folder (which should NOT be in Dropbox). You can verify you're in the correct folder by running the `pwd` command.
+Make a copy of the project you'd like to upgrade. As usual, you only need the `source` and `resource` folders. Everything else will be generated automatically. Open Terminal and `cd` into your freshly copied project folder (which should NOT be in Dropbox). You can verify you're in the correct folder by running the `pwd` command.
 
 ### 2. Verify That v2 Works
 Next, we'll run The v2 Daily Command. Triple-click to select the entire line, copy, and paste into Terminal.
