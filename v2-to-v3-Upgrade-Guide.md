@@ -6,32 +6,33 @@ The goals of the v3 upgrade:
 4. Lay the foundation for bigger improvements in the future
 
 <br>
-## Upgrade Steps
-
+## Upgrade Process
 First, make sure you're running the [current version of Node](https://github.com/cdig/lunchboxsessions/wiki/Upgrading-Node). You only need to do this once.
 
 Make a copy of project you're about to upgrade. As usual, you only need the `source` and `resource` folders. Everything else will be generated automatically.
 
-This upgrade script makes *drastic* changes to your project. You are responsible for making sure that the v3 version works the same as the v2 version, but you can get as much help as you need to overcome technical issues. Before continuing, you might want to read over the section on [breaking changes](#overview-of-breaking-changes) at the bottom of this page.
+The upgrade process will rewrite all of your source files, and will delete some files entirely. Here are a few things to watch out for.
 
-### Upgrade Script
-Open Terminal and `cd` into your project folder (which should NOT be in Dropbox). You can verify you're in the correct folder by running the `pwd` command. Triple-click to select the entire line, copy, and paste into Terminal.
+* The materials.kit file will be deleted during the upgrade. We're not going to include Bill Of Materials in our animations for the time being.
+* Files in the `source/standalone/* folder will be deleted during the upgrade. If you were using any of the standalone features (eg: layering a cd-map overtop of your SVG), that won't work anymore. Instead, you should include *everything* inside your SVG. If this is infeasible (eg: you want to layer a PNG overtop your SVG), talk to Ivan.
+
+Ready to upgrade? Open Terminal and `cd` into your project folder (which should NOT be in Dropbox). You can verify you're in the correct folder by running the `pwd` command. Triple-click to select the entire line, copy, and paste into Terminal.
 
     clear && pwd && rm -rf bower_components node_modules node_modules.zip public system && rm -rf source/activity/activity.scss source/activity/materials.kit source/index.kit source/libs.js source/standalone source/svg-activity.json && mv source/*/ source/ && rm -rf source/activity source/assets && cp "`cat ~/.dropbox/info.json | ruby -e "require 'JSON'; puts JSON.parse(ARGF.read)['business']['path'] + '/System/node_modules/svga_v3.zip'"`" node_modules.zip && unzip -oqq node_modules.zip && rm -rf __MACOSX node_modules.zip && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v3/dist/$FILE"; done && bower update && curl -fsSO https://raw.githubusercontent.com/cdig/svga/v3/v2-to-v3.coffee && gulp --gulpfile v2-to-v3.coffee && gulp
 
 If the upgrade completes successfully, gulp will run, a browser window will open, and it'll almost certainly be blank or glitchy. Open the dev tools, look for errors in the console. They will tell you what changes you need to make to complete the upgrade process.
 
+
 <br>
-## Overview of Breaking Changes
-
-#### Bill Of Materials
-If you are using the materials.kit file, tell Ivan. By default, that file will be deleted during the upgrade.
-
-#### Standalone HTML/Styles/Scripts
-The way standalone animations are made is totally different now. If you were using any of the standalone features (eg: layering a cd-map overtop of your SVG), that won't work anymore.
+## Contents May Have Shifted During Flight
+Aside from the features that have been removed, you are responsible for making sure that the v3 version works the same as the v2 version. You can get as much help as you need to overcome technical issues. Here's a run-down of some of the stuff that's different now.
 
 #### defPos
 Because transforms now read their values when loading, things that used to start out at 0 now start out with a different value. This mainly affects `defPos` values. For symbols that use a `defPos`, sure that the symbol still appears in the right position. You might need to tweak the value in your symbol setup function. Eg: `@defPos = @ball.y` for check valves. 
 
+#### User Interface
+The GUI is now completely dynamic. The ControlPanel, floating panels, and Nav Overlay will need to be deleted from your FLA. SVGA will give you an error if it detects these symbols.
+
 #### Masks
-Masks should still work, but we want to remove them and figure out alternatives.
+Masking has been removed. It's too complex, and too slow. You'll need to find other ways to achieve the same visual effect.
+
