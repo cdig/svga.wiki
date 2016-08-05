@@ -1,2 +1,2 @@
 <br>
-SVGA is a large system. In order to provide extensive documentation for it without overwhelming the other docs on the LBS wiki, we have a separate wiki dedicated just to SVGA. You know the deal: navigate using the right-hand sidebar, and you are free to make any edits you see fit.
+This is a separate wiki dedicated just to SVGA, to provide extensive documentation for it without overwhelming the other docs on the LBS wiki. You know the deal: navigate using the right-hand sidebar, and you are free to make any edits you see fit.
