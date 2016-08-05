@@ -2,7 +2,7 @@
 Here's a quick summary of what SVGA does when you run The Daily Command. We skip a lot of unimportant details, naturally.
 
 ## Load Dependencies
-The Daily Command pulls down the latest versions of the SVGA system code from Github. It grabs a zip file of node_modules from the Dropbox, and unzips it into your project folder. (This saves a lot of time compared to the alternative, where it downloads each of the ~thousand dependencies one-by-one). It runs a `bower update`, and finally, it runs `gulp`.
+The Daily Command grabs a zip file of node_modules from the Dropbox, and unzips it into your project folder. (This saves a lot of time compared to the alternative, where it downloads each of the ~thousand dependencies one-by-one). Then, The Command runs a `bower update` to download the latest versions of the SVGA system code from Github. Finally, it runs `gulp`, which uses the tools in node_modules to combine and compile the libraries in bower_components and your source files.
 
 ## Gulp Compiles The SVGA
 
