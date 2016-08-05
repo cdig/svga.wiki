@@ -28,7 +28,7 @@ The upgrade process will rewrite all of your source files, and will delete some 
 * The `materials.kit` file will be deleted. We're not going to include Bill Of Materials in our SVGAs for the time being.
 * The `source/standalone/` folder will be deleted. If you were using any of the standalone features (eg: layering a cd-map over your SVG), that won't work anymore. Instead, you should include *everything* inside your SVG.
 * If the `source/assets/` folder just contains your main SVG, you're good. If it contains other files, you should manually delete them before upgrading. Again, you should just include *everything* inside your main SVG.
-* All SCSS files will be deleted. If you have any SCSS code, it's probably just [copypasta](http://knowyourmeme.com/memes/copypasta).
+* All SCSS files will be deleted. If you have any SCSS code, it's probably just [copypasta](http://knowyourmeme.com/memes/copypasta) bugfixes that are no longer necessary (pointer cursor, fonts).
 
 If any of these are deal-breakers, talk to Ivan!
 
