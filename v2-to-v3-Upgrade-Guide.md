@@ -26,7 +26,7 @@ If the upgrade completes successfully, gulp will run, a browser window will open
 Aside from the features that have been removed, you are responsible for making sure that the v3 version works the same as the v2 version. You can get as much help as you need to overcome technical issues. Here's a run-down of some of the stuff that's different now.
 
 #### defPos
-Because transforms now read their values when loading, things that used to start out at 0 now start out with a different value. This mainly affects `defPos` values. For symbols that use a `defPos`, sure that the symbol still appears in the right position. You might need to tweak the value in your symbol setup function. Eg: `@defPos = @ball.y` for check valves. 
+Because transforms now read their values when loading, things that used to start out at 0 now start out with a different value. This mainly affects `defPos` values. For symbols that use a `defPos`, check that the symbol still appears in the right position. You might need to tweak the value in your symbol setup function. Eg: `@defPos = @ball.y` for check valves.
 
 #### User Interface & Standard Symbols
 The GUI is now completely dynamic. The controlPanel, floating panels, and navOverlay will need to be deleted from your FLA. SVGA will give you an error if it detects these symbols. You should also remove the Colors Legend and CDIG Live Schematic branding.
