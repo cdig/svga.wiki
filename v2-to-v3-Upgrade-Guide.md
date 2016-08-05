@@ -5,7 +5,7 @@ The goals of the v3 upgrade:
 3. Improve content creation experience: cleaner syntax, fewer hoops
 4. Lay the foundation for bigger improvements in the future
 
-Before we start, make sure you're running the [current version of Node](https://github.com/cdig/lunchboxsessions/wiki/Upgrading-Node). You only need to do this once.
+First, make sure you're running the [current version of Node](https://github.com/cdig/lunchboxsessions/wiki/Upgrading-Node). You only need to do this once.
 
 ## Upgrade Steps
 
