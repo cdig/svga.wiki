@@ -1,23 +1,3 @@
-# Upgrade NVM & Node
-```
-# Remove old NVM, install fresh current version
-rm -rf ~/.nvm
-curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.4/install.sh | bash
-
-# CLOSE AND REOPEN TERMINAL
-
-# Install current node
-nvm install 6.3.1
-nvm alias stable 6.3.1
-nvm alias default stable
-nvm use default
-npm install -g npm
-npm install -g bower coffee-script gulp-cli
-```
-
-
-
-
 # 0. Setup Git && Gitignore
 git init && atom .
 
