@@ -4,7 +4,7 @@ Open Terminal and `cd` into your project folder (which should NOT be in Dropbox)
 
 Triple-click to select the entire line, copy, and paste into Terminal:
 
-    # v3 SVGA
+    # v3 SVGA (Temporary note: This presumes there's a business dropbox somewhere on the machine. If this turns out to be wrong, let's just add a DROPBOX_PATH variable to bashrc or something)
     clear && rm -rf node_modules node_modules.zip && cp "`cat ~/.dropbox/info.json | ruby -e "require 'JSON'; puts JSON.parse(ARGF.read)['business']['path'] + '/System/node_modules/svga_v3.zip'"`" node_modules.zip && unzip -oqq node_modules.zip && rm -rf __MACOSX node_modules.zip && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v3/dist/$FILE"; done && bower update && gulp
 
     # v2 SVGA
