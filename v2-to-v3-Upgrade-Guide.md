@@ -57,7 +57,7 @@ In v2, you needed to convert your lines to fills. In v3, we need those lines to 
 When Flash exports dashed lines, it converts them to fills. 🙄. This causes all sorts of problems. The solution (for now) is to change your dashed line style to a solid line style in Flash, export, and then apply the dash behaviour inside your SVGA code.
 
 ### FLA and Code: Controls
-First, you need to delete all the user controls from your FLA. Then, you need to change your code to create and use dynamic [controls](Controls).
+First, you need to delete all the user controls from your FLA. Then, you need to change your code to create and use dynamic [Control](Control) symbols.
 
 ### Code: defPos
 In v2, all positions started out at 0. In v3, we read the position info from the SVG file. This affects `defPos` values you may have used. For symbols that use a `defPos`, check that the symbol still visually appears in the right position. You might need to tweak the value in your symbol setup function. Eg: `@defPos = @ball.y` for check valves.
