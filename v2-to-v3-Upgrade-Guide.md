@@ -60,7 +60,49 @@ When Flash exports dashed lines, it converts them to fills. 🙄. This causes al
 
 
 <br>
-# 
+# Code
+Now, let's look at what's changed in the code.
 
-### Code: defPos
-In v2, all positions started out at 0. In v3, we read the position info from the SVG file. This affects `defPos` values you may have used. For symbols that use a `defPos`, check that the symbol still visually appears in the right position. You might need to tweak the value in your symbol setup function. Eg: `@defPos = @ball.y` for check valves.
+### Take
+The `Take` call at the top of your symbol code has been rewritten. If you're using (eg) FlowArrows, you'll need to add `"FlowArrows"`.
+
+### Defining Symbols
+Symbols are now defined using the `Symbol` system. Your code has been rewritten from the old `activity.mySymbol` and `activity.registerInstance("foo", "foo")` form to the new `Symbol "mySymbol", ["foo"]` form.
+
+### Scope
+Instead of `scope.thing` you now say `@thing`. Your code has been rewritten to use this new syntax.
+
+A lot of the built-in properties and functions on the scope have changed. The automated upgrade should have replaced the old form with the new form wherever possible. You can consult the [[Scope]] docs for a fuller description of how things work now.
+
+### Transform
+`scope.transform` was removed. Instead of `scope.transform.x` you'll now say `@x` or `@y = 100`.
+
+* In v2, all positions started out at 0. In v3, we read the position info from the SVG file. This affects `defPos` values you may have used. For symbols that use a `defPos`, check that the symbol still visually appears in the right position. You might need to tweak the value in your symbol setup function. Eg: `@defPos = @ball.y` for check valves.
+* `scope.style` was removed. Instead of `scope.style.fill` you'll now just say `@fill`. It's also a property, so you'll say `@fill = "#FFF"`.
+* `scope.setColor()` was removed.
+* You should just use the `@pressure` property to read and write pressure values. For instance, `@pressure = 100` or `@child1.pressure = @child2.pressure`.
+* ``
+
+### SVGAnimation
+The way animations are defined and run has been simplified. Calls to `SVGAnimation` have been removed. Every symbol supports two styles of animation by default. The automated upgrade process has *attempted* to migrate your code to use the `animate` form, but it's important to verify that it was successful and that this was the correct choice for your symbol.
+
+```coffee
+animate: ()->
+```
+The animate function will run every frame, so long as the system is in Animate Mode. When it flips over to Schematic Mode, this function will stop being called.
+
+```coffee
+tick: ()->
+```
+The tick function will run every frame, regardless of mode.
+
+There's no guarantee of which animation function will run first, or whether parents will run before or after their children. If you need this level of coordination, talk to Ivan. You should also never call these functions yourself (doing so will result in a helpful error). For more detailed documentation, see the [[Scope]] page.
+
+### Pointer Input
+We're now doing controls dynamically. Hopefully, you'll never need to deal with input yourself (because it's f#cking impossible to do properly.. thanks Microsoft & Apple, you uncooperative jerks). Calls to PointerInput have been commented out, so that you can look at what you were trying to accomplish and decide the right way to migrate to [[Control]] calls.
+
+### Flow Arrows
+Yeah, these are different too. The upgrade script should have rewritten all your arrows setup code. There's also a new BakeLines script for use on future animations — make sure Ivan got you set up with that. If all goes well, your existing flow arrows should continue to work just fine.
+
+
+### defPos
