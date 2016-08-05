@@ -4,7 +4,7 @@ Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
 ## SVGA ##
 * [[NOTES]]
 <br><br>
-* [[Upgrade Guide]]
+* [[v2 to v3 Upgrade Guide]]
 <br><br>
 * [[How SVGA Works]]
 * [[Flash to SVG]]
