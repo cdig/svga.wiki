@@ -1,6 +1,6 @@
 [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki), [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle)
 
-# SVGA WIKI
+# SVGA Wiki
 
 * [[NOTES]]
 <br><br>
