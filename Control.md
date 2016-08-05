@@ -11,19 +11,20 @@ Control.button
   name: "The Label"
   click: ()=> ...
 ```
-
+A button that runs a function when clicked/tapped.
 
 <br>
 ## Divider
 ```coffee
 Control.divider()
 ```
-
+A visual divider between sections of the control panel. No behaviour.
 
 <br>
 ## Slider
 ```coffee
 Control.button
   name: "The Label"
-  change: ()=> ...
+  change: (v)=> ...
 ```
+A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1.
