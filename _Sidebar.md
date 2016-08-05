@@ -1,4 +1,5 @@
-To: [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki), [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle)
+* [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)
+* [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle)
 
 ## SVGA Wiki ##
 
