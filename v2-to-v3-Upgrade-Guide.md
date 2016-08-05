@@ -11,7 +11,7 @@ First, make sure you're running the [current version of Node](https://github.com
 
 Make a copy of project you're about to upgrade. As usual, you only need the `source` and `resource` folders. Everything else will be generated automatically.
 
-The upgrade process will rewrite all of your source files, and will delete some files entirely. Here are a few things to watch out for.
+The upgrade process will rewrite all of your source files, and will delete some files entirely. Here are a few things to watch out for:
 
 * The `materials.kit` file will be deleted. We're not going to include Bill Of Materials in our animations for the time being.
 * The `source/standalone/` folder will be deleted. If you were using any of the standalone features (eg: layering a cd-map overtop of your SVG), that won't work anymore. Instead, you should include *everything* inside your SVG. If this is infeasible (eg: you want to layer a PNG overtop your SVG), talk to Ivan.
