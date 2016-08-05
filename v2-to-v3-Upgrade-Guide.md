@@ -11,7 +11,7 @@ First, make sure you're running the [current version of Node](https://github.com
 
 Make a copy of project you're about to upgrade. As usual, you only need the `source` and `resource` folders. Everything else will be generated automatically.
 
-This upgrade script makes *drastic* changes to your project. You are responsible for making sure that the v3 version works the same as the v2 version, but you can get as much help as you need to overcome technical issues. Before continuing, you might want to read over the section on [breaking changes](#overview-of-breaking-changes).
+This upgrade script makes *drastic* changes to your project. You are responsible for making sure that the v3 version works the same as the v2 version, but you can get as much help as you need to overcome technical issues. Before continuing, you might want to read over the section on [breaking changes](#overview-of-breaking-changes) at the bottom of this page.
 
 ### Upgrade Script
 Open Terminal and `cd` into your project folder (which should NOT be in Dropbox). You can verify you're in the correct folder by running the `pwd` command. Triple-click to select the entire line, copy, and paste into Terminal.
