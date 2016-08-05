@@ -6,7 +6,7 @@ The goals of the v3 upgrade:
 4. Lay the foundation for bigger improvements in the future
 
 <br>
-## Upgrade Process
+# Upgrade Process
 
 ### 0. Upgrade Node
 First, make sure you're running the [current version of Node](https://github.com/cdig/lunchboxsessions/wiki/Upgrading-Node). You only need to do this once.
@@ -36,7 +36,7 @@ If the upgrade completes successfully, gulp will run, a browser window will open
 
 
 <br>
-## Contents May Have Shifted During Flight
+# Contents May Have Shifted During Flight
 You are responsible for making sure that the v3 version works the same as the v2 version. You can get as much help as you need to overcome technical issues. Here's a rundown of *some* of the stuff that's different now. *This is not a complete list — [so many things have changed](https://github.com/cdig/svga/graphs/contributors) that a complete list would be dozens of pages long.* Just test rigorously and you'll be fine.
 
 ### User Interface & Standard Symbols
