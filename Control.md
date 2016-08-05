@@ -4,12 +4,6 @@
 >```
 > ### THIS IS A STUB
 
-### Table of Contents
-* [Button](#Button)
-* [Divider](#Divider)
-* [Slider](#Slider)
-
-
 <br>
 ## Button
 ```coffee
