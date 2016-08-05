@@ -37,18 +37,24 @@ Let's run the v2-to-v3 upgrade command. Triple-click to select the entire line, 
 
     clear && pwd && rm -rf bower_components node_modules node_modules.zip npm-shrinkwrap.json public system && rm -rf source/activity/activity.scss source/activity/materials.kit source/index.kit source/libs.js source/standalone source/svg-activity.json && mv source/**/* source/ && rm -rf source/activity source/assets && cp "`cat ~/.dropbox/info.json | ruby -e "require 'JSON'; puts JSON.parse(ARGF.read)['business']['path'] + '/System/node_modules/svga_v3.zip'"`" node_modules.zip && unzip -oqq node_modules.zip && rm -rf __MACOSX node_modules.zip && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v3/dist/$FILE"; done && bower update && curl -fsSO https://raw.githubusercontent.com/cdig/svga/v3/v2-to-v3.coffee && gulp --gulpfile v2-to-v3.coffee && gulp
 
-If the upgrade completes successfully, gulp will run, a browser window will open, and it'll almost certainly be blank or glitchy. Open the dev tools, look for errors in the console. They will tell you what changes you need to make to complete the upgrade process.
+If the upgrade completes successfully, gulp will run, a browser window will open, and it'll almost certainly be blank or glitchy. Keep reading to learn about the changes and what you need to do to complete the upgrade.
 
 
 <br>
 # Contents May Have Shifted During Flight
-You are responsible for making sure that the v3 version works the same as the v2 version. You can get as much help as you need to overcome technical issues. Here's a rundown of *some* of the stuff that's different now. *This is not a complete list — [so many things have changed](https://github.com/cdig/svga/graphs/contributors) that a complete list would be dozens of pages long.* Just test rigorously and you'll be fine.
+Here's a rundown of *some* of the stuff that's different now. *This is not a complete list — [so many things have changed](https://github.com/cdig/svga/graphs/contributors) that a complete list would be dozens of pages long.* Just test rigorously and you'll be fine.
 
-### User Interface & Standard Symbols
-The GUI is now completely dynamic. The controlPanel, floating panels, and navOverlay will need to be deleted from your FLA. SVGA will give you an error if it detects these symbols. You should also remove the Colors Legend and CDIG Live Schematic branding.
+### FLA: User Interface & Standard Symbols
+The GUI is now completely dynamic. The controlPanel, floating panels, and navOverlay will need to be deleted from your FLA. SVGA will give you an warning if it detects these symbols. You should also remove the Colors Legend and CDIG Live Schematic branding.
 
-### Masks
-Masks are too complex and too slow, so this feature has been removed. You'll need to find other ways to achieve the same visual effect.
+### FLA: Delete All Masks
+Masks are too complex and too slow, so this feature has been removed. You'll need to find other ways to achieve the same visual effect. You'll see a message in the console if you have any masks in your SVG. Just delete them from your FLA and re-export.
 
-### defPos
+### FLA: Re-draw Pressure Lines
+In v2, you needed to convert your lines to fills. In v3, we need those lines to be lines. Sorry! You'll need to work with Ivan to figure out the best strategy for this (since some things, like connection nodes, will need to work a little differently now).
+
+### FLA: Re-draw Dashed Lines — Pilot, Manifold, etc
+When Flash exports dashed lines, it converts them to fills. 🙄. This causes all sorts of problems. The solution (for now) is to change your dashed line style to a solid line style in Flash, export, and then apply the dash behaviour inside your SVGA code.
+
+### Code: defPos
 In v2, all positions started out at 0. In v3, we read the position info from the SVG file. This affects `defPos` values you may have used. For symbols that use a `defPos`, check that the symbol still visually appears in the right position. You might need to tweak the value in your symbol setup function. Eg: `@defPos = @ball.y` for check valves.
