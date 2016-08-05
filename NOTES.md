@@ -1,7 +1,7 @@
 # Upgrade NVM & Node
 ```
 # Remove old NVM, install fresh current version
-rm -rf ~/.nvm -rf
+rm -rf ~/.nvm
 curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.4/install.sh | bash
 
 # CLOSE AND REOPEN TERMINAL
@@ -9,21 +9,12 @@ curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.31.4/install.sh | b
 # Install current node
 nvm install 6.3.1
 nvm alias stable 6.3.1
-nvm use stable
+nvm alias default stable
+nvm use default
 npm install -g npm
 npm install -g bower coffee-script gulp-cli
 ```
 
-# The New Daily Command
-```
-rm -rf node_modules node_modules.zip && cp "`cat ~/.dropbox/info.json | ruby -e "require 'JSON'; puts JSON.parse(ARGF.read)['business']['path'] + '/System/node_modules/svga_v3.zip'"`" node_modules.zip && unzip -oqq node_modules.zip && rm -rf __MACOSX node_modules.zip && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v3/dist/$FILE"; done && bower update && gulp
-```
-
-
-# The New v2 Daily Command
-```
-clear && rm -rf node_modules bower_components system && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v2/dist/$FILE"; done && mkdir system && mkdir system/fonts && cd system && for FILE in activity-begin.coffee activity-start.coffee bottom.kit top.kit _styles.scss _activity.scss; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v2/dist/system/$FILE"; done && curl -fsS https://raw.githubusercontent.com/cdig/svg-activity-starter/v2/dist/system/fonts/lato.scss > fonts/lato.scss && cd .. && npm install && bower update && gulp
-```
 
 
 
