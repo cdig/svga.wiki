@@ -5,6 +5,8 @@ The goals of the v3 upgrade:
 2. Improve performance and technical foundations
 4. Lay the foundation for bigger improvements in the future
 
+If you're curious, here's a good visual first-order approximation of the amount of [change in v3](https://github.com/cdig/svga/graphs/contributors).
+
 <br>
 # Upgrade Process
 
@@ -37,27 +39,28 @@ Let's run the v2-to-v3 upgrade command. Triple-click to select the entire line, 
 
     clear && pwd && rm -rf bower_components node_modules node_modules.zip npm-shrinkwrap.json public system && rm -rf source/activity/activity.scss source/activity/materials.kit source/index.kit source/libs.js source/standalone source/svg-activity.json && mv source/**/* source/ && rm -rf source/activity source/assets && cp "`cat ~/.dropbox/info.json | ruby -e "require 'JSON'; puts JSON.parse(ARGF.read)['business']['path'] + '/System/node_modules/svga_v3.zip'"`" node_modules.zip && unzip -oqq node_modules.zip && rm -rf __MACOSX node_modules.zip && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v3/dist/$FILE"; done && bower update && curl -fsSO https://raw.githubusercontent.com/cdig/svga/v3/v2-to-v3.coffee && gulp --gulpfile v2-to-v3.coffee && gulp
 
-If the upgrade completes successfully, gulp will run, a browser window will open, and it'll almost certainly be blank or glitchy. Keep reading to learn about the changes and what you need to do to complete the upgrade.
+If the upgrade completes successfully, gulp will run, a browser window will open, and it'll almost certainly be blank or glitchy. Thus ends the automated portion of the upgrade process.
 
 
 <br>
 # Contents May Have Shifted During Flight
-Here's a rundown of *some* of the stuff that's different now. *This is not a complete list — [so many things have changed](https://github.com/cdig/svga/graphs/contributors) that a complete list would be dozens of pages long.* Just test rigorously and you'll be fine.
+A good place to start the manual portion of the upgrade process is in the FLA. Here is a list of things you'll need to delete, redraw, or tweak.
 
-### FLA: User Interface & Standard Symbols
-The GUI is now completely dynamic. The controlPanel, floating panels, and navOverlay will need to be deleted from your FLA. SVGA will give you an warning if it detects these symbols. You should also remove the Colors Legend and CDIG Live Schematic branding.
+### User Interface & Standard Symbols
+The GUI is now completely dynamic. The controlPanel, floating panels, and navOverlay will need to be deleted from your FLA. SVGA will give you an warning if it detects these symbols. You should also remove the Colors Legend and CDIG Live Schematic branding. As a rule of thumb, you probably want to delete everything except mainStage (if you have one).
 
-### FLA: Delete All Masks
-Masks are too complex and too slow, so this feature has been removed. You'll need to find other ways to achieve the same visual effect. You'll see a message in the console if you have any masks in your SVG. Just delete them from your FLA and re-export.
+### Masks
+Masks are complex and slow, so this feature has been removed. You'll need to find other ways to achieve the same visual effect. You'll see a message in the console if you have any masks in your SVG. Just delete them from your FLA.
 
-### FLA: Re-draw Pressure Lines
-In v2, you needed to convert your lines to fills. In v3, we need those lines to be lines. Sorry! You'll need to work with Ivan to figure out the best strategy for this (since some things, like connection nodes, will need to work a little differently now).
+### Pressure Lines
+In v2, you needed to convert your lines to fills. In v3, we need those lines to be lines. Sorry! We'll need work together to figure out the best strategy for this (since some things, like connection nodes, will need to work a little differently now).
 
-### FLA: Re-draw Dashed Lines — Pilot, Manifold, etc
-When Flash exports dashed lines, it converts them to fills. 🙄. This causes all sorts of problems. The solution (for now) is to change your dashed line style to a solid line style in Flash, export, and then apply the dash behaviour inside your SVGA code.
+### Dashed Lines (Pilot, Manifold, etc)
+When Flash exports dashed lines, it converts them to fills. 🙄. This causes all sorts of problems. The solution (for now) is to change your dashed line style to a solid line style in Flash, export, and then apply the dash behaviour inside your SVGA code. You'll need to target your dashed lines from code, so make sure they're in a group, separate from any lines that should remain solid.
 
-### FLA and Code: Controls
-First, you need to delete all the user controls from your FLA. Then, you need to change your code to create and use dynamic [Control](Control) symbols.
+
+<br>
+# 
 
 ### Code: defPos
 In v2, all positions started out at 0. In v3, we read the position info from the SVG file. This affects `defPos` values you may have used. For symbols that use a `defPos`, check that the symbol still visually appears in the right position. You might need to tweak the value in your symbol setup function. Eg: `@defPos = @ball.y` for check valves.
