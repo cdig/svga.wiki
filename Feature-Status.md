@@ -7,12 +7,12 @@ Here's a breakdown of features that are still in flux.
 * Pause
 
 <br>
-## 🔜 Will be in v3 eventually, pending feedback and R&D
+## 🔜 Will be in v3 eventually, pending feedback and R&D.
 * Highlighter
 * Fancier Controls (eg: Icons, n-State Toggle)
 
 <br>
-## 💬 Might be in v3 eventually, pending feedback and R&D
+## 💬 Might be in v3 eventually, pending feedback and R&D.
 * TopBar with Settings and Help
 * SVGA compilation inside cd-module
 * custom Arrows
