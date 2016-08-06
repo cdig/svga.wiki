@@ -9,12 +9,12 @@ Scopes are created from your Symbol code.
 3. The SVGA system scans the SVG file.
 4. For every `<g>` element, SVGA looks at the `id`, comparing it to the list of instance names provided by the Symbols.
 5. SVGA will run the Symbol code once per element, which creates a new Scope object.
-6. The Scope object receives all the built-in [properties](Scope#magic-properties). [Hook functions](Scope#hook-functions) are set up accordingly.
-6. The SVG element and new Scope object are linked together.
-7. After all the Scopes have been created, SVGA will run all the Scope setup functions. More on that below.
-8. The beatings continue until morale.... I mean, the SVGA is ready to go!
+6. The SVG element and Scope object are tightly linked together.
+7. The Scope object is populated with [Magic Properties](#magic-properties), and [Hook Functions](#hook-functions) are set up accordingly.
+8. After all the Scopes have been created, SVGA will run all the Scope [setup](#setup) functions.
+9. The beatings continue until morale.... I mean, the SVGA is ready to go!
 
-For reference, here's a Symbol definition with quick comments about the Scope. Detailed reference to follow.
+For reference, here's a [[Symbol]] definition with quick comments about the Scope. Detailed reference to follow.
 
 ```coffee
 Take ["Symbol"], (Symbol)->
