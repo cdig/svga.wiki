@@ -25,7 +25,7 @@ Tween @, {x:5, y:2}, 1
 ```
 
 <br>
-These are declarative animations. You call `Tween` once, and it runs itself. Do not call `Tween` inside an imperative animation loop.
+These are declarative animations. You call `Tween` once, and it runs itself. Do not call `Tween` inside an every-frame animation loop.
 
 
 <br>
