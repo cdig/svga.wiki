@@ -1,7 +1,7 @@
 Here's a breakdown of features that are still in flux.
 
 <br>
-## ✅ Will be in v3
+## ✅ Will be in v3, not ready yet.
 * Schematic/Animate
 * Mimic
 * Pause
