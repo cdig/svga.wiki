@@ -59,4 +59,4 @@ HydraulicField instances automatically turn white in schematic mode, by setting 
 ### Labels
 This Symbol will automatically match the element with the `"labelsContainer"` instance name, if it exists.
 
-It adds [Reactions](Reaction) that show and hide the element when labels are toggled on and off. It will also dynamically change the text color of labels based on the background color, to preserve contrast.
+It adds [Reactions](Action/Reaction) that show and hide the element when labels are toggled on and off. It will also dynamically change the text color of labels based on the background color, to preserve contrast.
