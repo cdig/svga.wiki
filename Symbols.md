@@ -49,7 +49,7 @@ setup: ()->
   @supplyLine.pilot "child3"
 ```
 
-You'd use the web inspector to [figure out the name of the pilot line group](Scope#dom).
+You'd use the web inspector to [figure out the name of the pilot line group](Scopes#DOM).
 
 
 <br>
