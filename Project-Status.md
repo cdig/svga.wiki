@@ -1,13 +1,21 @@
 Here's a breakdown of features that are still in flux.
 
-## POI, BOM, Picture-to-Symbol, Dynamic Drawing
-Will not be included v3. Will return in a future update.
+## ✅ Will be in v3
+* Schematic/Animate
+* Mimic
+* Pause
 
-## Schematic/Animate, Mimic, Pause
-Will be included in v3, not ready yet.
+## 🔜 Will be in v3 eventually, pending feedback and R&D
+* Highlighter
+* Fancier Controls (eg: Icons, n-State Toggle)
 
-## Highlighter, Fancier Controls (eg: Icons, n-State Toggle)
-On hold pending feedback and a bit of experimental development. Will be included in v3.
+## 💬 Might be in v3 eventually, pending feedback and R&D
+* TopBar with Settings and Help
+* SVGA compilation inside cd-module
+* custom Arrows
 
-## Settings and Help, SVGA compilation inside cd-module, custom Arrows
-On hold pending feedback and a bit of experimental development. May or may not be included.
+## ❌ Will not be in v3
+* POI
+* BOM
+* Picture-to-Symbol
+* Dynamic Drawing
