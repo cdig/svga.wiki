@@ -87,7 +87,7 @@ Symbols are now defined using the [[Symbol]] function. Your code has been rewrit
 ### Scope
 Instead of `scope.thing` you now say `@thing`. Your code has been rewritten to use this new syntax.
 
-A lot of the built-in properties and functions on the scope have changed. The automated upgrade should have replaced the old form with the new form wherever possible. You can consult the [[Scope]] docs for a fuller description of how things work now. Over the next few sections, we'll look at some of the more critical changes that might affect your code.
+A lot of the built-in properties and functions on the scope have changed. The automated upgrade should have replaced the old form with the new form wherever possible. You can consult the [Scope](Scopes) docs for a fuller description of how things work now. Over the next few sections, we'll look at some of the more critical changes that might affect your code.
 
 #### Element References
 * `getElement: ()-> return svgElement` and calls to `getElement()` have been removed. You can get a reference to the element associated with a scope by using the `@element` scope property, though you'll probably never ever need to do this.
@@ -107,7 +107,7 @@ Instead of using `scope.setPressure()` and `scope.getPressure()` (which were rem
 
 `scope.setColor()` was removed. You can use either `@fill`, `@stroke`, or `@pressure` depending on your need.
 
-`scope.style.visible` and `scope.style.opacity` are now combined as `@alpha`. You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is the same as `@alpha = 0`, and `@alpha = true` is the same as `@alpha = 1`. For more, consult the [[Scope]] docs.
+`scope.style.visible` and `scope.style.opacity` are now combined as `@alpha`. You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is the same as `@alpha = 0`, and `@alpha = true` is the same as `@alpha = 1`. For more, consult the [Scope](Scopes) docs.
 
 #### Global
 `scope.global` has been removed. If you were using it (and you probably weren't), you'll need to remove it and use an alternative approach.
@@ -126,7 +126,7 @@ tick: ()->
 ```
 The tick function will run every frame, regardless of mode.
 
-There's no guarantee of which animation function will run first, or whether parents will run before or after their children. If you need this level of coordination, talk to Ivan. You should also never call these functions yourself (doing so will result in a helpful error). For more detailed documentation, see the [[Scope]] page.
+There's no guarantee of which animation function will run first, or whether parents will run before or after their children. If you need this level of coordination, talk to Ivan. You should also never call these functions yourself (doing so will result in a helpful error). For more detailed documentation, see the [Scope](Scopes) page.
 
 ### Pointer Input
 We're now doing controls dynamically. Hopefully, you'll never need to deal with input yourself (because it's f#cking impossible to do properly.. thanks Microsoft & Apple, you uncooperative jerks). Calls to PointerInput have been commented out, so that you can look at what you were trying to accomplish and decide the right way to migrate to [[Control]] calls.
