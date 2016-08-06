@@ -21,6 +21,7 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 * [[Gradient]]
 * [[RAF]]
 * [[Resize]]
+* [[Symbol]]
 * [[Tick]]
 
 ### Advanced
@@ -30,5 +31,6 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 * [[Input]]
 * [[KeyMe]]
 * [[Registry]]
+* [[Scope]]
 * [[SVG]]
 * [[TRS]]
