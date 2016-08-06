@@ -17,7 +17,11 @@ Replace the `"SYMBOL_NAME"` string with the name of your symbol. It should be co
 * symbol name: `"MySymbol"`
 
 ### Instance Names
-After the Symbol name, you'll see an empty array. Here's where you put your instance names. These are the IDs of elements in the SVG that should be instances of this symbol. Typically, they'll be the same as the instance names you added in Flash. Here's an example of a Cylinder symbol with two instances:
+After the Symbol name, you'll see an empty array.
+```coffee
+Symbol "SYMBOL_NAME", [], (element)->
+```
+Here's where you put your instance names. These are the IDs of elements in the SVG that should be instances of this symbol. Typically, they'll be the same as the instance names you added in Flash. Here's an example of a Cylinder symbol with two instances:
 
 ```coffee
 Symbol "Cylinder", ["LeftCylinder", "RightCylinder"], (element)->
