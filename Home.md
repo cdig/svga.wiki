@@ -1,5 +1,5 @@
 <br>
-SVGA is pretty big. Over 2000 lines of code, hundreds of concepts, and around 40 discrete subsystems.
+SVGA is pretty big. Thousands of lines of code, hundreds of concepts, and around 40 discrete subsystems.
 
 This is a separate wiki dedicated just to SVGA, to provide extensive documentation for it without overwhelming the LBS wiki.
 
