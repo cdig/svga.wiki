@@ -5,7 +5,8 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 * [[v2 to v3 Upgrade Guide]]
 * [[How SVGA Works]]
 * [[Flash to SVG]]
-* [[Symbol & Scope]]
+* [[Symbol]]
+* [[Scope]]
 <br><br>
 * [[Control]]
 * [[Default Symbols]]
