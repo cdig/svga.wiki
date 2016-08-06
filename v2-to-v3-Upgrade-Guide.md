@@ -63,6 +63,9 @@ When Flash exports dashed lines, it converts them to fills. 🙄. This causes al
 # Code
 Now, let's look at what's changed in the code.
 
+### #X
+You'll see a lot of `#X` comments — those are places where the upgrade script has made changes. Note that it doesn't mark every spot that's changed (because some of them are.. tricky), but it marks as many places as it can.
+
 ### Take
 The `Take` call at the top of your symbol code has been rewritten. If you're using (eg) FlowArrows, you'll need to add `"FlowArrows"`.
 
