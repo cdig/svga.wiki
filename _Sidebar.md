@@ -27,6 +27,7 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 ### Advanced
 * [[Making Controls]]
 * [[Scope Processors]]
+* [[Dynamic Drawing]]
 <br><br>
 * [[Input]]
 * [[KeyMe]]
