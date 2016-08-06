@@ -137,6 +137,6 @@ Yeah, these are different too. The upgrade script should have rewritten all your
 # Enjoy Your Stay
 Hopefully your animation is working nicely again. If not, please talk to Ivan so that he can help you get it all working and then update this guide accordingly.
 
-When your animation has been completely upgraded, tested on all devices, and deployed to LBS, please add it to `Dropbox/CDIG Projects/LunchBox Sessions/SVGA v3/` and remove the v2 version from `.../LunchBox Sessions/svg-activities/`.
+When your animation has been completely upgraded, tested on all devices, and deployed to LBS, please add it to `Dropbox/CDIG Projects/LunchBox Sessions/v3 SVGA/` and remove the v2 version from `.../LunchBox Sessions/svg-activities/`.
 
 SVGA v3 is a total rewrite, with about 95% of the code having changed since v2. It's probably a good idea to spend some time going through the new docs, cleaning up your existing SVGAs, and getting acquainted with the new system.
