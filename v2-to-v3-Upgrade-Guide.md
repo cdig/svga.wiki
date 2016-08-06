@@ -10,8 +10,11 @@ The goals of the v3 upgrade:
 # Preflight Checks
 A good place to start the manual portion of the upgrade process is in the FLA. Here is a list of things you'll need to delete, redraw, or tweak.
 
-### User Interface & Standard Symbols
-The GUI is now completely dynamic. The controlPanel, floating panels, and navOverlay will need to be deleted from your FLA. SVGA will give you an warning if it detects these symbols. You should also remove the Colors Legend and CDIG Live Schematic branding. As a rule of thumb, you probably want to delete everything except mainStage (if you have one).
+### User Interface
+The GUI is now completely dynamic. The controlPanel, floating panels, and navOverlay will need to be deleted from your FLA. SVGA will give you an warning if it detects these symbols.
+
+### Standard Symbols
+If this animation is going to live on LBS, you should remove the Colors Legend and CDIG Live Schematic branding.
 
 ### Masks
 Masks are complex and slow, so this feature has been removed. You'll need to find other ways to achieve the same visual effect. You'll see a message in the console if you have any masks in your SVG. Just delete them from your FLA.
