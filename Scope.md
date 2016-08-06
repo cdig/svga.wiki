@@ -1,3 +1,5 @@
+*The second argument is its description, and after that is a very old town full of witch legends.* <br> - [The Doom that Came to Puppet](http://thedoomthatcametopuppet.tumblr.com)
+
 ### Basic Explanation
 A **Scope** is an object that represents a single instance of a [[Symbol]]. It contains functions and data, and is directly connected to a single graphic element in the SVG.
 
