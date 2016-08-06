@@ -149,3 +149,20 @@ See the structural similarity? We have two trees, that correspond to one another
 Now... there is also a `this` in JavaScript. It's _possible_ that we could use it to recreate the coding style we had in Flash while keeping the structural benefits of the scope system. I'm not yet sure whether this is the best way forward. For instance, it might be a good idea to separate the scope tree into two trees — one for data, one for functions. In that case, you wouldn't want to assign one of them to `this` because that'd leave the other tree out; and you wouldn't want to merge them all on `this`, because that'd defeat the point of having separate trees.
 
 For the time being, we'll stick with scope as it is.
+
+
+<br>
+# DOM
+Scope instances will add a special attribute to their corresponding DOM element, to ease development. Open your web inspector, and have a look at the Elements tab. Expand the `<object>`, the nested `#document`, and voila, you should see a lot of this:
+
+```html
+<g x-name="Ins" x-symbol="Sym" ...>
+```
+
+This tells you that the element is an instance of the symbol `Sym` with the instance name `Ins`. This makes it easy to figure out the name of a dynamically generated scope.
+
+```html
+<g x-name="Child2" x-symbol ...>
+```
+
+So if you want to refer to that element (say, to make it a [pilot line](Symbol#hydraulicline)), you now know what name to use.
