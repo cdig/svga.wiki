@@ -24,7 +24,7 @@ Symbol "SYMBOL_NAME", [], (element)->
 Here's where you put your instance names. These are the IDs of elements in the SVG that should be instances of this symbol. Typically, they'll be the same as the instance names you added in Flash. Here's an example of a Cylinder symbol with two instances:
 
 ```coffee
-Symbol "Cylinder", ["LeftCylinder", "RightCylinder"], (element)->
+Symbol "Cylinder", ["leftCylinder", "rightCylinder"], (element)->
 ```
 
 
