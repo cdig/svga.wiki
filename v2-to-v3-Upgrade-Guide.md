@@ -5,8 +5,6 @@ The goals of the v3 upgrade:
 2. Improve performance and technical foundations
 4. Lay the foundation for bigger improvements in the future
 
-If you're curious, here's a good visual first-order approximation of the amount of [change in v3](https://github.com/cdig/svga/graphs/contributors).
-
 
 <br>
 # Preflight Checks
