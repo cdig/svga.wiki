@@ -172,6 +172,7 @@ This element didn't match any Symbol, so it received a [Default Scope](#Default-
 
 So if you want to refer to that element (say, to make it a [pilot line](Symbol#hydraulicline)), you now know what name to use.
 
+Note that these attributes only exist in development. Don't write any code that depends on them.
 
 <br>
 # Okay, but, why have Scope at all?
