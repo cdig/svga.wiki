@@ -4,6 +4,7 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 # SVGA Wiki
 
 ### Overview
+* [[Project Status]]
 * [[v2 to v3 Upgrade Guide]]
 * [[How SVGA Works]]
 * [[Symbol]]
