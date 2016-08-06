@@ -1,8 +1,7 @@
 Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)<br>
 Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle)
 
-# SVGA Wiki
-[[Home]]
+# [SVGA Wiki](Home)
 
 ### Overview
 * [[v2 to v3 Upgrade Guide]]
