@@ -22,7 +22,6 @@ Here's a breakdown of features that are still in flux.
 * POI
 * BOM
 * Picture-to-Symbol
-* Dynamic Drawing
 
 <br>
 ## ☠️ Gone & probably not coming back.
