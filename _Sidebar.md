@@ -14,7 +14,6 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 <br><br>
 * [[Control]]
 * [[Flow Arrows]]
-* [[Tween]]
 
 ### Intermediate
 * [[Action/Reaction]]
@@ -23,6 +22,7 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 * [[Resize]]
 * [[Symbol]]
 * [[Tick]]
+* [[Tween]]
 
 ### Advanced
 * [[Making Controls]]
