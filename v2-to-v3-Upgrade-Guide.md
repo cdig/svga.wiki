@@ -52,10 +52,11 @@ You don't need to worry about the size of the Stage. You don't need to worry abo
 ### Breaking Changes
 The upgrade process will rewrite all of your source files, and will delete some files entirely. Here are a few things to watch out for:
 
-* The `materials.kit` file will be deleted. We're not going to include Bill Of Materials in our SVGAs for the time being.
 * The `source/standalone/` folder will be deleted. If you were using any of the standalone features (eg: layering a cd-map over your SVG), that won't work anymore. Instead, you should do *everything* inside your SVG graphic and Symbol code.
 * If the `source/assets/` folder just contains your main SVG, you're good. If it contains other files, you should manually delete them before upgrading. Again, *everything* goes in your SVG graphic and Symbol code.
 * All SCSS files will be deleted. If you have any SCSS code, it's probably just [copypasta](http://knowyourmeme.com/memes/copypasta) bugfixes that are no longer necessary (pointer cursor, fonts).
+* The `index.kit` and `svg-activity.json` files will be deleted. In v3, the generated SVG file will be entirely self-contained, making it as easy to work with as a SWF. No more worrying about getting the `name` and `data` and `id` right across a bunch of files.
+* The `materials.kit` file will be deleted. We're not going to include Bill Of Materials in our SVGAs for the time being. It'll come back in a simpler form in a future version.
 
 If any of these are deal-breakers, talk to Ivan!
 
