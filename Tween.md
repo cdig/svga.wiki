@@ -126,11 +126,10 @@ Tween 0, 1, 2, tick
 ```
 If you start a mutating tween, then start another mutating tween with the same fromObject, it'll "interrupt" the old tween.
 ```coffee
-tick = (v)-> console.log v
 # Move from 0 to 1 over 5 seconds
-Tween @, {x:1}, 5, tick
+Tween @, {x:1}, 5
 # Belay that order! Move from 0 to 1 over 2 seconds.
-Tween @, {x:1}, 2, tick
+Tween @, {x:1}, 2
 ```
 
 
