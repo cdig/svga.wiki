@@ -2,13 +2,13 @@
 
 <br>
 ### Basic Explanation
-A **Scope** is an object that represents a single instance of a [[Symbol]]. It contains functions and data, and is directly connected to a single graphic element in the SVG.
+A **Scope** is an object that represents a single instance of a [Symbol](Symbols). It contains functions and data, and is directly connected to a single graphic element in the SVG.
 
 ### How Scopes Are Created
 Scopes are created from your Symbol code.
 
 1. The browser loads your SVGA.
-2. Each Symbol's code includes an array of [instance names](Symbol#instance-names).
+2. Each Symbol's code includes an array of [instance names](Symbols#instance-names).
 3. The SVGA system scans the SVG file.
 4. For every `<g>` element, SVGA looks at the `id`, comparing it to the list of instance names provided by the Symbols.
 5. SVGA will run the Symbol code once per element, which creates a new Scope object.
@@ -17,7 +17,7 @@ Scopes are created from your Symbol code.
 8. After all the Scopes have been created, SVGA will run all the Scope [setup](#setup) functions.
 9. The beatings continue until morale.... I mean, the SVGA is ready to go!
 
-For reference, here's a [[Symbol]] definition with quick comments about the Scope. Detailed reference to follow.
+For reference, here's a [Symbol](Symbols) definition with quick comments about the Scope. Detailed reference to follow.
 
 ```coffee
 Take ["Symbol"], (Symbol)->
@@ -170,7 +170,7 @@ This tells you that the element is an instance of the Symbol `MySymbol` with the
 
 This element didn't match any Symbol, so it received a [Default Scope](#Default-Scope) with a default child name, and the `x-symbol` attribute has no value.
 
-So if you want to refer to that element (say, to make it a [pilot line](Symbol#hydraulicline)), you now know what name to use.
+So if you want to refer to that element (say, to make it a [pilot line](Symbols#hydraulicline)), you now know what name to use.
 
 Note that these attributes only exist in development. Don't write any code that depends on them.
 
