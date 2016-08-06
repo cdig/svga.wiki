@@ -25,6 +25,9 @@ In v2, you needed to convert your lines to fills. In v3, we need those lines to 
 ### Dashed Lines (Pilot, Manifold, etc)
 When Flash exports dashed lines, it converts them to fills. 🙄. This causes all sorts of problems. The solution (for now) is to put your dashed lines into a group(s), change the dashed style to a solid line style, export, and then apply the dash behaviour inside your SVGA code. You'll need to target your dashed lines from code, which is why they go into groups, separate from any lines that should remain solid.
 
+### Best Practices
+While you're here, it might be worthwhile to consult the [[Flash to SVG]] docs.
+
 
 <br>
 # Takeoff
