@@ -2,7 +2,6 @@
 >```coffee
 >Take "Control", (Control)->
 >```
-> ### THIS IS A STUB
 
 <br>
 ## Button
