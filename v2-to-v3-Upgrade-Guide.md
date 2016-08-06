@@ -37,7 +37,7 @@ If this animation is going to live on LBS, you should remove the Colors Legend a
 Masks are complex and slow, so this feature has been removed. You'll need to find other ways to achieve the same visual effect. You'll see a message in the console if you have any masks in your SVG. Just delete them from your FLA. Tip: Open the Library in Flash, and delete anything with "Mask" in the name. Ivan has some code that takes the existing Cylinder (sans mask) and makes it work using scaling, if you want that.
 
 ### Pressure Lines
-In v2, you needed to convert your lines to fills. In v3, we need those lines to be lines (since lines have much better performance). Sorry! Connection nodes can be left as a group with a fill, that's fine. The [HydraulicLine](Symbol#hydraulicline) Symbol will detect whether a child is using a stroke or a fill, adapt accordingly.
+In v2, you needed to convert your lines to fills. In v3, we need those lines to be lines (since lines have much better performance). Sorry! Connection nodes can be left as a group with a fill, that's fine. The [HydraulicLine](Symbols#hydraulicline) Symbol will detect whether a child is using a stroke or a fill, adapt accordingly.
 
 ### Dashed Lines (Pilot, Manifold, etc)
 When Flash exports dashed lines, it converts them to fills. 🙄. This causes all sorts of problems. The solution (for now) is to put your dashed lines into a group(s), change the dashed style to a solid line style, export, and then apply the dash behaviour inside your SVGA code. You'll need to target your dashed lines from code, which is why they go into groups, separate from any lines that should remain solid.
@@ -82,7 +82,7 @@ The first place to check is the browser console. You might see some warnings. Yo
 The `Take` call at the top of your symbol code has been stripped down to a minimum. If you're using anything fancy (eg: Flow Arrows), you'll need to add it back.
 
 ### Defining Symbols
-Symbols are now defined using the [[Symbol]] function. Your code has been rewritten from the old `activity.mySymbol` and `activity.registerInstance("foo", "foo")` form to the new `Symbol "mySymbol", ["foo"]` form. See the [[Symbol]] docs for more info.
+Symbols are now defined using the [Symbol](Symbols) function. Your code has been rewritten from the old `activity.mySymbol` and `activity.registerInstance("foo", "foo")` form to the new `Symbol "mySymbol", ["foo"]` form. See the [Symbol](Symbols) docs for more info.
 
 ### Scope
 Instead of `scope.thing` you now say `@thing`. Your code has been rewritten to use this new syntax.
