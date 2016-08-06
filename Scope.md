@@ -1,7 +1,9 @@
 ### Basic Explanation
-A **Scope** is an object that represents a single instance of a Symbol. It contains functions and data, and is directly connected to a single graphic element in the SVG.
+A **Scope** is an object that represents a single instance of a [[Symbol]]. It contains functions and data, and is directly connected to a single graphic element in the SVG.
 
 ### How Scopes Are Created
+Scopes are created from your Symbol code.
+
 1. The browser loads your SVGA.
 2. All of your Symbols announce that they exist. The symbols say, *I am a Symbol named X, and I should be paired up with SVG elements named [a,b,c].*
 3. The SVGA system scans the SVG file.
