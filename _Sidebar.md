@@ -14,9 +14,6 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 <br><br>
 * [[Control]]
 * [[Flow Arrows]]
-* [[Highlight]]
-* [[Mimic]]
-* [[Nav]]
 * [[Tween]]
 
 ### Intermediate
