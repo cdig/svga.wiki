@@ -123,7 +123,7 @@ These deal with a Scope's place in your scene graph (that is, the hierarchy of s
 | @parent | The parent of this scope, if it has one. Null if it doesn't. |
 | @root | The root scope, from which all* other scopes descend. |
 
-* Well, most. There are exceptions, but you won't encounter them until you get into some more [advanced topics](#Okay-but-why-have-Scope-at-all?).
+*Well, most. There are exceptions, but you won't encounter them until you get into some more [advanced topics](#Okay-but-why-have-Scope-at-all?).
 
 ## Other Properties
 For lack of a better term. These properties are added to 
