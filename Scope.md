@@ -5,10 +5,11 @@ A **Scope** is an object that represents a single instance of a [[Symbol]]. It c
 Scopes are created from your Symbol code.
 
 1. The browser loads your SVGA.
-2. Each Symbol's code says, [*I should be paired up with SVG elements named [a,b,c].*](Symbol#Create)
+2. Each Symbol's code includes an array of [instance names](Symbol#instance-names).
 3. The SVGA system scans the SVG file.
-4. For every element, SVGA looks at the `id` to see if there is a Symbol that has requested to be paired up with it. If not, it'll use a default symbol that doesn't do anything.
-5. SVGA will run the matching Symbol code once per element, which creates a new Scope object.
+4. For every `<g>` element, SVGA looks at the `id`, comparing it to the list of instance names provided by the Symbols.
+5. SVGA will run the Symbol code once per element, which creates a new Scope object.
+6. The Scope object receives all the built-in [properties](Scope#magic-properties). [Hook functions](Scope#hook-functions) are set up accordingly.
 6. The SVG element and new Scope object are linked together.
 7. After all the Scopes have been created, SVGA will run all the Scope setup functions. More on that below.
 8. The beatings continue until morale.... I mean, the SVGA is ready to go!
