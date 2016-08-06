@@ -1,1 +1,0 @@
-This is an advanced topic. It's also a stub.
