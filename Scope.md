@@ -46,7 +46,7 @@ Take ["Symbol"], (Symbol)->
 
 <br>
 # Hook Functions
-There are a few special names you can use when declaring a function on the scope. The SVG Activity framework will call these functions in particular circumstances, if they exist. We refer to these functions as "hooks" because they let you _attach_ some custom code to a particular part of the framework, kinda like the framework has little hooks that you can hang your code from. To use these hooks, just create a scope function with the correct name. See `setup: ()->` in the example above. All of these are optional — you don't need to use them unless you want to use them.
+There are a few special names you can use when declaring a function on the scope. The SVG Activity framework will call these functions in particular circumstances, if they exist. We refer to these functions as "hooks" because they let you _attach_ some custom code to a particular part of the framework, kinda like the framework has little hooks that you can hang your code from. To use these hooks, just create a scope function with the correct name. See `setup: ()->` in the example above. All of these are totally optional — you don't need to use any of them.
 
 | Name | What It Does |
 |------- |------- |
@@ -57,22 +57,23 @@ There are a few special names you can use when declaring a function on the scope
 | [tick](#tick) | Called every frame, with options to turn it off and on. |
 
 
-### Animate
+### @animate
 ```coffee
 animate: (time, dt)->
 ```
 Called every frame while the SVGA is in animateMode. The function will be given 2 arguments: The time in seconds since the SVGA entered animateMode, and the dt (delta time) since the previous frame. You can use these arguments to do time-based animation, as opposed to frame-based animation.
 
-For a more advanced note about `animate`, see the subsection below named [[Don't Try This At Home]], since it applies to both `animate` and `tick`.
+For a more advanced note about `animate`, see the subsection below named [Don't Try This At Home](#Don-t-Try-This-At-Home), since it applies to both `animate` and `tick`.
 
-### Setup
+
+### @setup
 ```coffee
 setup: ()->
 ```
 Children will be setup before their parents. Therefore, it's safe to refer to your children, but not your parents.
 
 
-### Tick
+### @tick
 ```coffee
 tick: (time, dt)->
 ```
@@ -99,56 +100,46 @@ myOtherFunction: ()->
 ```
 
 #### Don't Try This At Home
-You should not call the tick function yourself — doing so will produce an error. If you'd like to have a function that is sometimes called by tick, but sometimes called manually, extract that into a separate function:
+You should not call the tick (or animate) function yourself — doing so will produce an error. If you'd like to have a function that is sometimes called by every frame, but sometimes called manually, extract that into a separate function:
 ```coffee
 tick: ()-> @update()
 update: ()-> ...
 ```
-In this example, the `update` function will be called every frame (unless you run `@tick.stop()`), but you can also call `@update()` yourself elsewhere in the code. Be careful, as this can lead to performance problems if you (eg) accidentally call the update() function redundantly each frame:
+In this example, the `update` function will be called every frame (unless you run `@tick.stop()`), but you can also call `@update()` yourself elsewhere in the code. Be careful, as this can lead to performance problems if you (eg) accidentally call the update() function redundantly:
 ```
 # Parent Scope
 tick: ()-> @child0.update()
 
 # Child Scope
 tick: ()-> @update()
-update: ()-> ... # This code will run twice per frame!
+update: ()-> ... # This code will run twice per frame! Very bad.
 ```
 
 <br>
 # Magic Properties
-The `scope` includes a few properties automatically. We call them "magic" because they just _magically appear_ on the scope — you don't need to do anything to include them. Make sure you don't overwrite any of these with your own functions or properties, or something might break.
+The `scope` includes a few properties automatically. We call them "magic" because they just _magically appear_ on the scope — you don't need to do anything to include them.
 
-| Name                | What It Does |
-|-------------------- |------------- |
-| scope.children      | An array of scopes for all child symbols inside this symbol. |
-| scope.element       | The SVG graphic for this symbol instance. |
-| scope.root          | The root scope, from which all other scopes descend. |
+We'll look at them in two groups.
 
-The [defaultElement](SVG Symbol Definitions#defaultElement) symbol (which gets assigned to all graphics that otherwise wouldn't have a symbol) includes all of these.
+## Scene Graph Properties
+These deal with a Scope's place in your scene graph (that is, the hierarchy of scopes that matches the hierarchy of elements in your SVG).
 
-## Global
-One of the magic `scope` properties is `scope.global`. This property allows you to read and write values that track the global state of the animation.
+| Name | What It Does |
+|--------- |------------- |
+| @children | An array of child scopes. It might be empty, but never null. |
+| @element | The SVG graphic element corresponding to this scope. Useful for debugging. |
+| @id | This is the instance name of the scope. Useful for debugging. |
+| @parent | The parent of this scope, if it has one. Null if it doesn't. |
+| @root | The root scope, from which all* other scopes descend. |
 
-| Name                       | What It Does |
-|--------------------------- |------------- |
-| scope.global.animateMode   | This variable stores whether the animation is in animateMode. You can change it by writing `scope.global.animateMode = false` or `scope.global.animateMode = true` at any time. |
-| scope.global.schematicMode | This variable is the inverse of `scope.global.animateMode`. You can change it too. It will always be in sync with `scope.global.animateMode`. |
+* Well, most. There are exceptions, but you won't encounter them until you get into some more [advanced topics](#Okay-but-why-have-Scope-at-all?).
 
-It is possible to add your own data to `scope.global`, but I recommend against it for the time being. If you'd like a place to put some data that is available globally, let me know and we'll figure out something good.
+## Other Properties
+For lack of a better term. These properties are added to 
 
-## Okay, but, why have scope at all?
-In Flash, all of the functions and properties of a symbol lived on `this`. To set the position, you could write `this.x = 5`. But of course `this` was assumed, so you could just write `x = 5`. In SVGA, you've gotta write `scope.transform.x = 5`, which is pretty tiring.
 
-Despite the verbosity, `scope` is actually a _super nice_ part of the design of SVG Activity. It gives us a ton of power, because it cleanly separates the SVG graphic and the code/data that controls it.
-
-* The SVG file is a tree of nested graphical elements. There are "patterns" defined in `<defs>` and instances of those patterns created with `<use>`.
-* The scope is a tree of nested data and behaviour. There are "patterns" defined in your Symbols, and instances of those patterns created by registerInstance.
-
-See the structural similarity? We have two trees, that correspond to one another, but are separated based on their purpose. In Flash, we had one tree. The separation of the graphic tree and scope tree gives us control over the way we connect the two, and it lets us do some powerful things behind the scenes.
-
-Now... there is also a `this` in JavaScript. It's _possible_ that we could use it to recreate the coding style we had in Flash while keeping the structural benefits of the scope system. I'm not yet sure whether this is the best way forward. For instance, it might be a good idea to separate the scope tree into two trees — one for data, one for functions. In that case, you wouldn't want to assign one of them to `this` because that'd leave the other tree out; and you wouldn't want to merge them all on `this`, because that'd defeat the point of having separate trees.
-
-For the time being, we'll stick with scope as it is.
+### @alpha
+You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is the same as `@alpha = 0`, and `@alpha = true` is the same as `@alpha = 1`. When you read the value, it'll always be a number, but because of [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)/[falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) this is probably fine for all common use cases (eg: you can say `if @alpha`, you don't need to say `if @alpha > 0`). When the alpha value is 0, the element will be automatically removed from the DOM, and then reinserted when the value is non-zero. This *probably* has a net-positive effect on performance (it depends how often you're doing it, since there's a small cost each time).
 
 
 <br>
@@ -166,3 +157,14 @@ This tells you that the element is an instance of the symbol `Sym` with the inst
 ```
 
 So if you want to refer to that element (say, to make it a [pilot line](Symbol#hydraulicline)), you now know what name to use.
+
+
+<br>
+# Okay, but, why have Scope at all?
+The concept a Scope object gives us a ton of power, because it cleanly separates the SVG graphic and the code/data that controls it. In Flash, the graphics and code were very tightly connected in a 1-to-1 relationship. This made it impossible to do some of the super-advanced things that SVGA now does.
+
+#### Two Trees
+The SVG file is a tree of nested graphical elements. Scopes form a tree of nested data and behaviour. We have two trees, that loosely correspond to one another, but are separated based on their purpose. In Flash, we had one tree. The separation of the graphic tree and scope tree gives us control over the way we connect the two. The two trees don't have a 1-to-1 correspondence. Behind the scenes, SVGA can add gaps, duplicate nodes, or make other structural changes in one tree without affecting the other tree. Not possible in Flash.
+
+#### A Tree of Lies, and A Tree of Pictures of Lies
+The disconnect between Scope and the SVG graphic is what allowed for the huge performance improvements in v3. The SVGA system code sits in between the two trees, choosing when and what data should pass back and forth between them, so that they never quite know what the other one is doing. It's very much like the SVGA system is passing white lies between the two trees. It's pretty glorious, and a seamless 50x speed improvement is nothing to scoff at.
