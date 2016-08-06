@@ -9,14 +9,11 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 * [[Scope]]
 <br><br>
 * [[Control]]
-* [[Default Symbols]]
 * [[Flow Arrows]]
 * [[Fonts]]
-* [[Highlighter]]
+* [[Highlight]]
 * [[Input]]
-* [[Mask]]
 * [[Nav]]
-* [[Styles]]
 * [[Tween]]
 
 ## Advanced ##
