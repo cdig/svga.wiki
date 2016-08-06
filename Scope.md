@@ -1,5 +1,5 @@
 ### Basic Explanation
-The "scope" is an object that represents a single instance of a symbol. It contains functions and data, and is connected to a single graphic element in the SVG.
+The **Scope** is an object that represents a single instance of a Symbol. It contains functions and data, and is connected to a single graphic element in the SVG.
 
 ### How Scopes Are Created
 1. The browser loads your SVGA.
