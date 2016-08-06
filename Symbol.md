@@ -1,5 +1,5 @@
 ## Basic Explanation
-A **Symbol** describes the behaviour of an animated/interactive element in your SVGA. They're meant to be reusable, applying to many graphics within a single animation and easily copied from one animation to another.
+A **Symbol** is the code that describes how one kind of element in your scene should behave. They're meant to be reusable, applying to many graphics within a single animation and easily copied from one animation to another.
 
 ## Creating A Symbol
 Create a new coffee file in your project folder. Add the following template:
