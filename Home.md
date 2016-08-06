@@ -11,4 +11,5 @@ As you read further into the docs, you'll find a lot of pages that start with so
 >```coffee
 >Take "Tween", (Tween)->
 >```
+
 First, it shows where this feature sits on the ease-power spectrum. The number of black dots give you a relative sense of how much this feature does (fewer dots = less functionality), and the position of the dots show how much programming experience you'll need to make effective use of it. Second, it shows you the name to use with [Take](https://github.com/cdig/take-and-make#take--make) so you can reference this feature in your code.
