@@ -139,6 +139,7 @@ If you'd like to cancel a tween, capture the return value when you start the twe
 ```coffee
 tween = Tween 0, 1, 1, tick
 Tween.cancel tween
+```
 
 
 <br>
