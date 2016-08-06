@@ -1,13 +1,22 @@
-## Scope Basics
+### Basic Explanation
+The "scope" is an object that represents a single instance of a symbol. It contains functions and data, and is connected to a single graphic element in the SVG.
 
-When writing the code for a Symbol, most (if not all) of the functions and properties go on the `scope`. Things that go on the scope are "public", in that they can be read, written, and run by other symbols. They are also "instance"-level, which means each instance of the symbol will have its own copy of the scope — changing a property on one instance will not affect any others.
+### How Scopes Are Created
+1. The browser loads your SVGA.
+2. All of your Symbols announce that they exist. The symbols say, *I am a Symbol named X, and I should be paired up with SVG elements named [a,b,c].*
+3. The SVGA system scans the SVG file.
+4. For every element, SVGA looks at the `id` to see if there is a Symbol that has requested to be paired up with it. If not, it'll use a default symbol that doesn't do anything.
+5. SVGA will run the matching Symbol code once per element, which creates a new Scope object.
+6. The SVG element and new Scope object are linked together.
+7. After all the Scopes have been created, SVGA will run all the Scope setup functions. More on that below.
+8. The beatings continue until morale.... I mean, the SVGA is ready to go!
 
-For reference, here's a Symbol definition with comments about the scope:
+For reference, here's a Symbol definition with quick comments about the Scope. Detailed reference to follow.
 
 ```coffee
-Take [], ()->
-  activity.example = (svgElement)->
-
+Take ["Symbol"], (Symbol)->
+  Symbol "SymbolName", ["elementID", "otherElementID"], (element)->
+    
     # Every symbol must return a scope object.
     return scope =
       
@@ -19,30 +28,92 @@ Take [], ()->
       # Standard Practice: put the setup function above all other functions
 
       setup: ()->                # `setup` is a Hook Function provided by SVGA.
-        scope.reset()            # It's safe to refer to stuff defined above AND below.
+        @reset()                 # It's safe to refer to stuff defined above AND below.
       
       # Standard Practice: other scope functions come after setup
       
       reset: ()->
-        scope.setPos(scope.defPos)
+        @setPos @defPos
       
       setPos: (value)->
-        scope.pos = value        # This is how you update a scope property.
-        for c in scope.children  # `children` is a Magic Property.
+        @pos = value             # This is how you update a scope property.
+        for c in @children       # `children` is a Magic Property.
           c.update()             # Call update() on each child scope.
 ```
 
-## Hook Functions
-There are a few special names you can use when declaring a function on the scope. The SVG Activity framework will call these functions in particular circumstances, if they exist. We refer to these functions as "hooks" because they let you _attach_ some custom code to a particular part of the framework, kinda like the framework has little hooks that you can hang your code from. To use these hooks, just create a scope function with the correct name. See `setup: ()->` in the example above. All of these are optional — you don't need to use them unless you want to use them, haha!
 
-| Name                 | What It Does |
-|--------------------- |------------- |
-| scope.setup          | Called when the animation is first being loaded. |
-| scope.animateMode    | Called when the animation enters animateMode. |
-| scope.schematicMode  | Called when the animation enters schematicMode. |
+<br>
+# Hook Functions
+There are a few special names you can use when declaring a function on the scope. The SVG Activity framework will call these functions in particular circumstances, if they exist. We refer to these functions as "hooks" because they let you _attach_ some custom code to a particular part of the framework, kinda like the framework has little hooks that you can hang your code from. To use these hooks, just create a scope function with the correct name. See `setup: ()->` in the example above. All of these are optional — you don't need to use them unless you want to use them.
+
+| Name | What It Does |
+|------- |------- |
+| [animate](#animate) | Called every frame while the SVGA is in animateMode. |
+| animateMode | Called once when the animation enters animateMode. |
+| schematicMode | Called once when the animation enters schematicMode. |
+| [setup](#setup) | Called once when the animation is first being initialized. |
+| [tick](#tick) | Called every frame, with options to turn it off and on. |
 
 
-## Magic Properties
+### Animate
+```coffee
+animate: (time, dt)->
+```
+Called every frame while the SVGA is in animateMode. The function will be given 2 arguments: The time in seconds since the SVGA entered animateMode, and the dt (delta time) since the previous frame. You can use these arguments to do time-based animation, as opposed to frame-based animation.
+
+For a more advanced note about `animate`, see the subsection below named [[Don't Try This At Home]], since it applies to both `animate` and `tick`.
+
+### Setup
+```coffee
+setup: ()->
+```
+Children will be setup before their parents. Therefore, it's safe to refer to your children, but not your parents.
+
+
+### Tick
+```coffee
+tick: (time, dt)->
+```
+Called every frame. The function will be given 2 arguments: The time in seconds since the SVGA entered animateMode, and the dt (delta time) since the previous frame. You can use these arguments to do time-based animation, as opposed to frame-based animation.
+
+You can manually turn the tick on and off.
+```coffee
+tick: (time, dt)-> ...
+
+myOtherFunction: ()->
+  # The tick function will no longer be called each frame.
+  @tick.stop()
+
+  # The tick function will start being called again.
+  # Does not reset the `time` value.
+  @tick.start()
+
+  # Reset the `time` value to 0.
+  @tick.restart()
+
+  # Toggle the tick function on/off.
+  # Does not reset the `time` value.
+  @tick.toggle()
+```
+
+#### Don't Try This At Home
+You should not call the tick function yourself — doing so will produce an error. If you'd like to have a function that is sometimes called by tick, but sometimes called manually, extract that into a separate function:
+```coffee
+tick: ()-> @update()
+update: ()-> ...
+```
+In this example, the `update` function will be called every frame (unless you run `@tick.stop()`), but you can also call `@update()` yourself elsewhere in the code. Be careful, as this can lead to performance problems if you (eg) accidentally call the update() function redundantly each frame:
+```
+# Parent Scope
+tick: ()-> @child0.update()
+
+# Child Scope
+tick: ()-> @update()
+update: ()-> ... # This code will run twice per frame!
+```
+
+<br>
+# Magic Properties
 The `scope` includes a few properties automatically. We call them "magic" because they just _magically appear_ on the scope — you don't need to do anything to include them. Make sure you don't overwrite any of these with your own functions or properties, or something might break.
 
 | Name                | What It Does |
