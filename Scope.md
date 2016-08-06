@@ -147,18 +147,28 @@ You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is t
 
 
 <br>
+# Default Scope
+When an element in your SVG doesn't match any Symbol, it'll be given a **Default Scope** and a default instance name, something like `"child0"`. A Default Scope acts just like any other scope.
+```coffee
+@child0.x = 20
+@child1.fill = "red"
+```
+
+<br>
 # DOM
-Scope instances will add a special attribute to their corresponding DOM element, to ease development. Open your web inspector, and have a look at the Elements tab. Expand the `<object>`, the nested `#document`, and voila, you should see a lot of this:
+Scope instances will add a special attribute to their corresponding element, to ease development. Open your web inspector, and have a look at the Elements tab. Expand the `<object>`, the nested `#document`, and voila, you should see a lot of this:
 
 ```html
-<g x-name="Ins" x-symbol="Sym" ...>
+<g x-name="myInstance" x-symbol="MySymbol" ...>
 ```
 
-This tells you that the element is an instance of the symbol `Sym` with the instance name `Ins`. This makes it easy to figure out the name of a dynamically generated scope.
+This tells you that the element is an instance of the Symbol `MySymbol` with the instance name `myInstance`. This makes it easy to figure out the name of Default Scopes.
 
 ```html
-<g x-name="Child2" x-symbol ...>
+<g x-name="child2" x-symbol ...>
 ```
+
+This element didn't match any Symbol, so it received a [Default Scope](#Default-Scope) with a default child name, and the `x-symbol` attribute has no value.
 
 So if you want to refer to that element (say, to make it a [pilot line](Symbol#hydraulicline)), you now know what name to use.
 
