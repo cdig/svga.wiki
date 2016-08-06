@@ -17,7 +17,7 @@ The GUI is now completely dynamic. The controlPanel, floating panels, and navOve
 If this animation is going to live on LBS, you should remove the Colors Legend and CDIG Live Schematic branding.
 
 ### Masks
-Masks are complex and slow, so this feature has been removed. You'll need to find other ways to achieve the same visual effect. You'll see a message in the console if you have any masks in your SVG. Just delete them from your FLA.
+Masks are complex and slow, so this feature has been removed. You'll need to find other ways to achieve the same visual effect. You'll see a message in the console if you have any masks in your SVG. Just delete them from your FLA. Tip: Open the Library in Flash, and delete anything with "Mask" in the name. Ivan has some code that takes the existing Cylinder (sans mask) and makes it work using scaling, if you want that.
 
 ### Pressure Lines
 In v2, you needed to convert your lines to fills. In v3, we need those lines to be lines. Sorry! We'll need work together to figure out the best strategy for this (since some things, like connection nodes, will need to work a little differently now).
