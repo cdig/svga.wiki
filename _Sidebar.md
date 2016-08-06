@@ -13,6 +13,7 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 * [[Fonts]]
 * [[Highlight]]
 * [[Input]]
+* [[Mimic]]
 * [[Nav]]
 * [[Tween]]
 
