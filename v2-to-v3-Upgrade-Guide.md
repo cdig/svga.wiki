@@ -95,6 +95,10 @@ Instead of using `scope.setPressure()` and `scope.getPressure()` (which were rem
 
 `scope.style.visible` and `scope.style.opacity` are now combined as `@alpha`. You can use numbers `@alpha = 0.5`. You can use booleans — `@alpha = false` is the same as `@alpha = 0`, and `@alpha = true` is the same as `@alpha = 1`. When you read the value, it'll always be a number, but because of [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)/[falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) this is probably fine for all common use cases (eg: you can say `if @alpha`, you don't need to say `if @alpha > 0`). When the alpha value is 0, the element will be automatically removed from the DOM, and then reinserted when the value is non-zero. This *probably* has a net-positive effect on performance (it depends how often you're doing it, since there's a small cost each time). For more, consult the [[Scope]] docs.
 
+#### Global
+`scope.global` has been removed. If you were using it (and you probably weren't), you'll need to remove it and use an alternative approach.
+
+
 ### SVGAnimation
 The way animations are defined and run has been simplified. Calls to `SVGAnimation` have been removed. Every symbol supports two styles of animation by default. The automated upgrade process has *attempted* to migrate your code to use the `animate` form, but it's important to verify that it was successful and that this was the correct choice for your symbol.
 
