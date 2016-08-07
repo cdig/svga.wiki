@@ -17,15 +17,15 @@ Control.slider
   name: "Speed"
   change: (v)=> @arrows.flow = v
 ```
-In the example above, `@arrows` is known as an *Arrows Instance*.
+In the example above, `@arrows` is known as an **arrows instance**.
 
 <br>
 ## Instance Hierarchy
 An arrows instance contains several layers. In order from outer to inner:
 
-1. the arrows instance (also known as a "Set" in advanced usage), encompassing...
-2. one or more *segments*, encompassing...
-3. individual *arrow* objects.
+1. the **arrows instance** (also known as a "Set" in advanced usage), encompassing...
+2. one or more **segments**, encompassing...
+3. individual **arrow** objects.
 
 Both the arrows instance and the segments support all the [instance properties](#instance-properties) listed below. That is, you can adjust the flow for an entire arrows instance (and everything it contains), or just for one segment within it. To figure out the name of a segment, mouse over a flow arrow and look in the browser console to see the name.
 
