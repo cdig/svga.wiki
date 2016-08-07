@@ -3,7 +3,7 @@
 >Take "FlowArrows", (FlowArrows)->
 >```
 
-The FlowArrows system works very much like it did before. You bake your lines in Flash, and paste the result into your Symbol code. In v3, the setup code has been simplified a fair bit, so make sure you're using the new v3 BakeLines tool. (Existing animation's baked lines data will be automatically revised during the [v2-to-v3 upgrade](v2-to-v3-Upgrade-Guide).)
+The FlowArrows system works very much like it did before. You bake your lines in Flash, and paste the result into your Symbol code. In v3, the setup code has been simplified a fair bit, so make sure you're using the new v3 BakeLines tool. Existing animations' baked lines data will be automatically revised during the [v2-to-v3 upgrade](v2-to-v3-Upgrade-Guide).
 
 Here's an example of creating and using flow arrows.
 ```coffee
