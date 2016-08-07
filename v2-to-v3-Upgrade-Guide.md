@@ -70,13 +70,16 @@ If the upgrade completes successfully, gulp will run, a browser window will open
 
 <br>
 # Contents May Have Shifted
+The first place to check is the browser console. You might see some warnings. You might see some errors. If you see an error message with some `^^^` upward pointing arrowheads, that means to look at the line directly above the error for additional context. For instance, if a particular element is related to an error, it'll be logged directly above the error message. This makes it a lot easier to explore the context of an error message, without dipping into advanced features like the debugger.
+
 Now, let's look at what's changed in the code.
+
+### Files You Can Delete
+* If you have any files that create Symbols for controls, you can just delete those entirely. Controls are now dynamic.
+* If your `root` symbol was just used to set up controls and manage state (eg: animate/schematic mode), you can probably delete that file entirely.
 
 ### #X
 You'll see a lot of `#X` comments — those are places where the upgrade script has made changes. Note that it doesn't mark every spot that's changed (because some of them are.. tricky), but it marks as many places as it can.
-
-### Console Errors
-The first place to check is the browser console. You might see some warnings. You might see some errors. If you see an error message with some `^^^` upward pointing arrowheads, that means to look at the line directly above the error for additional context. For instance, if a particular element is related to an error, it'll be logged directly above the error message. This makes it a lot easier to explore the context of an error message, without dipping into advanced features like the debugger.
 
 ### Take
 The `Take` call at the top of your symbol code has been stripped down to a minimum. If you're using anything fancy (eg: Flow Arrows), you'll need to add it back.
@@ -133,6 +136,11 @@ We're now doing controls dynamically. Hopefully, you'll never need to deal with 
 
 ### Flow Arrows
 Yeah, these are different too. The upgrade script should have rewritten all your arrows setup code. There's also a new BakeLines script for use on future animations — make sure Ivan got you set up with that. If all goes well, your existing flow arrows should continue to work just fine.
+
+Note that `FlowArrows.SCALE` is now capitalized, to match the other config props.
+
+### Pressure
+HydraulicPressure is now just `Pressure`, and it conveniently has all the standard pressure values as properties. Your code has been rewritten to use `Pressure.min` instead of, say, `scope.minPressure` (if that's what you were doing).
 
 <br>
 # Enjoy Your Stay
