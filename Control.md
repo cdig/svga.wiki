@@ -22,7 +22,7 @@ Control.button
   name: "The Label"
   click: ()=> ...
 ```
-A button that runs a function when clicked/tapped.
+A button that runs a function when clicked/tapped. The width of the button is based on the length of the name.
 
 <br>
 ### Divider
@@ -38,4 +38,4 @@ Control.button
   name: "The Label"
   change: (v)=> ...
 ```
-A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1.
+A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1. The width of the slider thumb is based on the length of the name. The track width expands to fill the width of the Control Panel.
