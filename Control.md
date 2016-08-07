@@ -5,7 +5,7 @@
 
 Control is the tool you use to add GUI controls to your animation. Each control you create is added in order to the Control Panel. The Control Panel layout is dynamic, and adapts based on the size and shape of the viewport.
 
-Below, you'll find a list of the current controls and how to use them. By all means, request new controls. [Creating controls](Making-Controls) is an advanced topic, so you'll need involve Ivan in the process.
+Below, you'll find a list of the current controls and how to use them. By all means, request new controls. Creating [new kinds of controls](Making-Controls) is an advanced topic, so you'll need involve Ivan in the process.
 
 These controls are the *only* permitted form of interaction with an animation. This restriction is motivated by the fact that dealing with touch input is colossally more difficult than dealing with mouse input (for the time being, until the web standards catch up to Microsoft and Apple).
 
