@@ -2,3 +2,30 @@
 >```coffee
 >Take ["Action", "Reaction"], (Action, Reaction)->
 >```
+
+Action and Reaction allow you to send and receive messages. You use `Reaction` to listen for messages, and `Action` to broadcast them.
+
+```coffee
+Reaction "Help Me Obi-Wan", ()-> console.log "Who is she? She's beautiful."
+
+# Elsewhere
+Action "Help Me Obi-Wan"
+```
+In the above example, we first create a Reaction. It will run a function whenever the message "Help Me Obi-Wan" is broadcasted. Later, we use Action to broadcast that message, which causes the function to run.
+
+You're not crazy for thinking this sounds an awful lot like Events. Action/Reaction *is* an event system, but it has a few benefits over the standard event system in the browser. It's faster, easier to use, and free from cross-browser quirks.
+
+Let's have another example. Imagine each line lives in a wildly separate part of the system, such that you want them to be able to communicate without having to directly call one another.
+```coffee
+Reaction "Do Math", (a, b)-> console.log a + b
+Reaction "Do Math", (a, b)-> console.log a * b
+Action "Do Math", 2, 4
+Action "Do Math", 5, 0
+```
+In the browser console, you'd see:
+```
+6
+8
+5
+0
+```
