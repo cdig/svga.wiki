@@ -3,27 +3,39 @@
 >Take "Control", (Control)->
 >```
 
+Control is the tool you use to add GUI controls to your animation. Each control you create is added in order to the Control Panel. The Control Panel layout is dynamic, and adapts based on the size and shape of the viewport.
+
+Below, you'll find a list of the current controls and how to use them. By all means, request new controls. [Creating controls](Making-Controls) is an advanced topic, so you'll need involve Ivan in the process.
+
+These controls are the *only* permitted form of interaction with an animation. This restriction is motivated by the fact that dealing with touch input is colossally more difficult than dealing with mouse input (for the time being, until the web standards catch up to Microsoft and Apple).
+
+### A Note About Bound Functions
+In the examples below, you'll see `()=>`, which is a special form of function in CoffeeScript known as a "bound function". You need to use bound functions with controls, or else `@` will not work correctly inside the function.
+
 <br>
-## Button
+# Types of Control
+
+<br>
+### Button
 ```coffee
 Control.button
   name: "The Label"
   click: ()=> ...
 ```
-A button that runs a function when clicked/tapped. You must use a `()=>` bound function for the click handler, or `@` scope references won't work.
+A button that runs a function when clicked/tapped.
 
 <br>
-## Divider
+### Divider
 ```coffee
 Control.divider()
 ```
 A visual divider between sections of the control panel. No behaviour.
 
 <br>
-## Slider
+### Slider
 ```coffee
 Control.button
   name: "The Label"
   change: (v)=> ...
 ```
-A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1. You must use a `()=>` bound function for the change handler, or `@` scope references won't work.
+A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1.
