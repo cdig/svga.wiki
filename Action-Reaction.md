@@ -11,7 +11,7 @@ Reaction "Help Me Obi-Wan", ()-> console.log "Who is she? She's beautiful."
 # Elsewhere
 Action "Help Me Obi-Wan"
 ```
-In the above example, we first create a Reaction. It will run a function whenever the message "Help Me Obi-Wan" is broadcasted. Later, we use Action to broadcast that message, which causes the function to run.
+In the above example, we first create a Reaction. It will run a function whenever the message "Help Me Obi-Wan" is broadcast. Later, we use Action to broadcast that message, which causes the function to run.
 
 You're not crazy for thinking this sounds an awful lot like Events. Action/Reaction *is* an event system, but it has a few benefits over the standard event system in the browser. It's faster, easier to use, and free from cross-browser quirks.
 
