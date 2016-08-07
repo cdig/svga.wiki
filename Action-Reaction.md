@@ -30,3 +30,5 @@ In the browser console, you'd see:
 0
 ```
 So unlike normal events, which make it a PAIN to send data, Action and Reaction are designed to make sending data easy. This is a superpower, and for this reason much of SVGA is built on top of Action and Reaction.
+
+Action and Reaction are synchronous and do not offer any temporal guarantees. Take and Make are asynchronous and offer strong temporal guarantees. Action/Reaction and Take/Make are similar in purpose, so it's worthwhile to understand the differences and select which one is most appropriate. For instance, Take/Make have "exactly once" messaging semantics, where Action/Reaction are designed for multiple broadcasts of the same message. Take/Make are order independent, whereas Actions will only trigger preexisting Reactions.
