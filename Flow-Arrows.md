@@ -5,17 +5,78 @@
 
 The FlowArrows system works just like it did before. You bake your lines in Flash, and paste the result into your Symbol code. In v3, the setup code has been simplified a fair bit, so make sure you're using the new v3 BakeLines tool. (Existing animation's baked lines data will be automatically revised during the [v2-to-v3 upgrade](v2-to-v3-Upgrade-Guide).)
 
+Here's an example of creating and using flow arrows.
+```coffee
+@arrows = FlowArrows @line, {x:0,y:0},{x:0,y:100},{x:50,y:0},{x:50,y:100}
+
+Control.button
+  name: "FULL POWER"
+  click: ()=> @arrows.pressure = Pressure.max
+
+Control.slider
+  name: "Speed"
+  change: (v)=> @arrows.flow = v
+```
+
+<br>
+## Arrow Instance Hierarchy
+A FlowArrows instance contains several layers. In order from outer to inner, starting with the arrows instance returned by the `FlowArrows` setup code:
+
+1. the arrows instance (also known as a "Set" in advanced usage)
+2. one or more Segments
+3. individual Arrow objects
+
+Both the arrows instance and the segments support all the [instance properties](#instance-properties) listed below. That is, you can adjust the flow for an entire arrows instance, or just for one segment within it. To figure out the name of a segment, mouse over a flow arrow and look in the browser console to see the name.
+
+
+<br>
+## Instance Properties
+
+```coffee
+@arrows.alpha = 1
+```
+Adjust the opacity of the arrows, or make them invisible. Can be set with numbers or booleans, but always reads as a number.
+
+```coffee
+@arrows.flow = 1
+```
+Adjusts the speed of arrows movement. The typical range is -1 to 1, but you can use any number. Please only use this property to convey the rate of fluid flow. Do not use this just for visual effect/emphasis — it must *mean* "rate of flow".
+
+```coffee
+@arrows.pressure = Pressure.drain
+```
+Adjusts the pressure color of the arrows. Compatible with other pressure features used throughout SVGA, including values from the [[Pressure]] tool and scope [[@pressure]] values.
+
+```coffee
+@arrows.scale = 1
+```
+Adjust the visual scale of the arrows. Please avoid using this property except where absolutely necessary for visual clarity (eg: in a GA where the arrows move through a small space). Using this property for visual effect/emphasis (for instance, making fast arrows big and slow arrows small) suggests a meaning where none exists, which lessens the educational clarity of the animation. This property may be removed in an upcoming version of SVGA.
+
+
+<br>
 ## System Properties
 The FlowArrows system offers a number of configuration options. These options apply to any `FlowArrows` calls that come afterward, so you can use different values for different sets of arrows.
 
-```coffee
-FlowArrows.SCALE: 1 # Visible size of arrows is multiplied by this value — it's not factored in to any of the other size/distance/speed values
-FlowArrows.SPACING: 600 # APPROXIMATELY how far apart should arrows be spaced? (+/-)50%
-FlowArrows.FADE_LENGTH: 50 # Over how great a distance do Arrows fade in/out?
-FlowArrows.MIN_SEGMENT_LENGTH: 200 # How long must a segment be before we put arrows on it?
-FlowArrows.SPEED: 200 # The speed Arrows move per second when flow is 1
-FlowArrows.MIN_EDGE_LENGTH: 8 # How long must an edge be to survive being culled?
-FlowArrows.CONNECTED_DISTANCE: 1 # How close must two physically-disconnected points be to be treated as part of the same line?
-```
+That said, it's *highly* recommend that you stick to the default values. Some of these options are pretty ill-considered, and when FlowArrows was first ported from Flash it... wasn't done with a great deal of care. So the way that they work now might change (or *disappear*) in a future version. Better to ween yourself off these customizations while you can.
 
-## Instance Properties
+<br>
+#### FlowArrows.CONNECTED_DISTANCE
+Default: 1. How close must two physically-disconnected points be to be treated as part of the same line?
+
+#### FlowArrows.FADE_LENGTH
+Default: 50. Over how great a distance do Arrows fade in/out?
+
+#### FlowArrows.MIN_EDGE_LENGTH
+Default: 8. How long must an edge be to survive being culled?
+
+#### FlowArrows.MIN_SEGMENT_LENGTH
+Default: 200. How long must a segment be before we put arrows on it?
+
+#### FlowArrows.SCALE
+Default: 1. Visible size of arrows is multiplied by this value — it's not factored in to any of the other size/distance/speed values.
+
+#### FlowArrows.SPACING
+Default: 600. APPROXIMATELY how far apart should arrows be spaced? (+/-)50%
+
+#### FlowArrows.SPEED
+Default: 200. The speed Arrows move per second when flow is 1.
