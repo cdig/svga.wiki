@@ -29,3 +29,4 @@ In the browser console, you'd see:
 5
 0
 ```
+So unlike normal events, which make it a PAIN to send data, Action and Reaction are designed to make sending data easy. This is a superpower, and for this reason much of SVGA is built on top of Action and Reaction.
