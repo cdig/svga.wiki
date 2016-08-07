@@ -33,11 +33,6 @@ Both the arrows instance and the segments support all the [instance properties](
 ## Instance Properties
 
 ```coffee
-@arrows.alpha = 1
-```
-Adjust the opacity of the arrows, or make them invisible. Can be set with numbers or booleans, but always reads as a number.
-
-```coffee
 @arrows.flow = 1
 ```
 Adjusts the speed of arrows movement. The typical range is -1 to 1, but you can use any number. Please only use this property to convey the rate of fluid flow. Do not use this just for visual effect/emphasis — it must *mean* "rate of flow".
@@ -50,7 +45,18 @@ Adjusts the pressure color of the arrows. Compatible with other pressure feature
 ```coffee
 @arrows.scale = 1
 ```
-Adjust the visual scale of the arrows. Please avoid using this property except where absolutely necessary for visual clarity (eg: in a GA where the arrows move through a small space). Using this property for visual effect/emphasis (for instance, making fast arrows big and slow arrows small) suggests a meaning where none exists, which lessens the educational clarity of the animation. This property may be removed in an upcoming version of SVGA.
+Adjust the visual scale of the arrows. The actual scale value used to size the individual arrow objects is computed as follows:
+```coffee
+FlowArrows.SCALE * arrowsInstance.scale * segment.scale * fade
+```
+Where `fade` is the scale factor applied when the arrow is at the beginning and end of its path.
+
+Please avoid using the scale property except where absolutely necessary for visual clarity (eg: in a GA where the arrows move through a small space). Using this property for visual effect/emphasis (for instance, making fast arrows big and slow arrows small) suggests a meaning where none exists, which lessens the educational clarity of the animation. This property may be removed in an upcoming version of SVGA.
+
+```coffee
+@arrows.visible = false
+```
+Sets whether this arrows instance (or segment) is visible. Only boolean values are allowed (which is why this property isn't named "alpha"). If an arrows instance is invisible, all the segments within it are invisible regardless of their visibility value.
 
 
 <br>
