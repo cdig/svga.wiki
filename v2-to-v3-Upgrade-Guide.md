@@ -82,7 +82,7 @@ Now, let's look at what's changed in the code.
 You'll see a lot of `#X` comments — those are places where the upgrade script has made changes. Note that it doesn't mark every spot that's changed (because some of them are.. tricky), but it marks as many places as it can.
 
 ### Take
-The `Take` call at the top of your symbol code has been stripped down to a minimum. If you're using anything fancy (eg: Flow Arrows), you'll need to add it back.
+The `Take` call at the top of your symbol code has been stripped down to a minimum.
 
 ### Defining Symbols
 Symbols are now defined using the [Symbol](Symbols) function. Your code has been rewritten from the old `activity.mySymbol` and `activity.registerInstance("foo", "foo")` form to the new `Symbol "mySymbol", ["foo"]` form. See the [Symbol](Symbols) docs for more info.
