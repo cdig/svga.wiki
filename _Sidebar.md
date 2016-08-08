@@ -12,6 +12,7 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 * [[Symbols]]
 * [[Scopes]]
 <br><br>
+* [[Config]]
 * [[Control]]
 * [[Flow Arrows]]
 * [[Pressure]]
