@@ -63,7 +63,7 @@ If any of these are deal-breakers, talk to Ivan!
 ### Upgrade
 Let's do this! Triple-click to select the entire line, copy, and paste into Terminal.
 
-    clear && pwd && rm -rf bower_components node_modules node_modules.zip npm-shrinkwrap.json public system && rm -rf source/activity/activity.scss source/activity/materials.kit source/index.kit source/libs.js source/standalone source/svg-activity.json && mv source/**/* source/ && rm -rf source/activity source/assets && cp "`cat ~/.dropbox/info.json | ruby -e "require 'JSON'; puts JSON.parse(ARGF.read)['business']['path'] + '/System/node_modules/svga_v3.zip'"`" node_modules.zip && unzip -oqq node_modules.zip && rm -rf __MACOSX node_modules.zip && for FILE in .gitignore bower.json gulpfile.coffee package.json; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v3/dist/$FILE"; done && bower update && curl -fsSO https://raw.githubusercontent.com/cdig/svga/v3/v2-to-v3.coffee && gulp --gulpfile v2-to-v3.coffee && rm v2-to-v3.coffee && gulp
+    clear && pwd && rm -rf bower_components node_modules node_modules.zip npm-shrinkwrap.json public system && rm -rf source/activity/activity.scss source/activity/materials.kit source/index.kit source/libs.js source/standalone source/svg-activity.json && mv source/**/* source/ && rm -rf source/activity source/assets && cp "`cat ~/.dropbox/info.json | ruby -e "require 'JSON'; puts JSON.parse(ARGF.read)['business']['path'] + '/System/node_modules/svga_v3.zip'"`" node_modules.zip && unzip -oqq node_modules.zip && rm -rf __MACOSX node_modules.zip && for FILE in .gitignore bower.json gulpfile.coffee package.json source/config.coffee; do curl -fsSO "https://raw.githubusercontent.com/cdig/svga-starter/v3/dist/$FILE"; done && bower update && curl -fsSO https://raw.githubusercontent.com/cdig/svga/v3/v2-to-v3.coffee && gulp --gulpfile v2-to-v3.coffee && rm v2-to-v3.coffee && gulp
 
 If the upgrade completes successfully, gulp will run, a browser window will open, and it'll almost certainly be blank or glitchy. Thus ends the automated portion of the upgrade process.
 
@@ -153,6 +153,9 @@ Note that `FlowArrows.SCALE` is now capitalized, to match the other config props
 
 ### Pressure
 HydraulicPressure is now just `Pressure`, and it conveniently has all the standard pressure values as properties. Your code has been rewritten to use `Pressure.min` instead of, say, `scope.minPressure` (if that's what you were doing).
+
+### Config
+There's a new file in your project source folder named `config.coffee`. This file allows you to customize the GUI of the SVGA. For more, see [[Config]].
 
 <br>
 # Enjoy Your Stay
