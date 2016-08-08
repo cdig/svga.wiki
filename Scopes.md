@@ -113,7 +113,7 @@ The `scope` includes a few properties automatically. We call them "magic" becaus
 We'll look at them in two groups.
 
 ## Scene Graph Properties
-These deal with a Scope's place in your scene graph (that is, the hierarchy of scopes that matches the hierarchy of elements in your SVG).
+These deal with a Scope's place in your scene graph (that is, the hierarchy of scopes that mirrors the hierarchy of elements in your SVG).
 
 | Name | What It Does |
 |--------- |------------- |
@@ -123,14 +123,116 @@ These deal with a Scope's place in your scene graph (that is, the hierarchy of s
 | @parent | The parent of this scope, if it has one. Null if it doesn't. |
 | @root | The root scope, from which all* other scopes descend. |
 
-*Well, most. There are exceptions, but you won't encounter them until you get into some more [advanced topics](#Okay-but-why-have-Scope-at-all?).
+**Well, most. There are exceptions, but you won't encounter them until you get into some more [advanced topics](#Okay-but-why-have-Scope-at-all?).*
 
-## Other Properties
-For lack of a better term. These properties are added to 
+### Child Scope ID Properties
+In addition to the above scene graph properties, a scope property will be added with the [id](#-id) of each child scope, so you can access it by name. This mirrors the behaviour in Flash for accessing child symbols using their instance name.
 
+## Effect Properties
+These properties add all the behaviour that makes scopes useful. These are the properties you'll use to manipulate your SVG graphics and produce animation.
+
+| Name | Quick Description (if it isn't obvious) |
+|--------- |------------- |
+| @alpha | Transparency |
+| @dash | Sets the dash pattern of lines |
+| @debug | A selection of debug tools |
+| @fill | Solid color |
+| @linearGradient | Set a linear gradient fill |
+| @pressure | Set the color using standard pressure numbers |
+| @radialGradient | Set a circular gradient fill |
+| @rotation | The angle of rotation in degrees |
+| @scale | Set scaleX and scaleY to the same value |
+| @scaleX | Horizontal scale in the local space |
+| @scaleY | Vertical scale in the local space |
+| @stroke | Line color |
+| @text | Set the textContent of a child `<text>` or `<tspan>` element. |
+| @x | Horizontal position in the parent space |
+| @y | Vertical position in the parent space |
+
+## Property Details
 
 ### @alpha
 You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is the same as `@alpha = 0`, and `@alpha = true` is the same as `@alpha = 1`. When you read the value, it'll always be a number, but because of [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)/[falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) this is probably fine for all common use cases (eg: you can say `if @alpha`, you don't need to say `if @alpha > 0`). When the alpha value is 0, the element will be automatically removed from the DOM, and then reinserted when the value is non-zero. This *probably* has a net-positive effect on performance (it depends how often you're doing it, since there's a small cost each time).
+
+### @children
+An array of child scopes inside the current scope. You shouldn't ever make changes to this array, but it's fine to loop over it and do something with each child.
+
+### @dash
+The `dash` property sets a dash pattern on any lines in this scope. Note that `dash` and the preset dash pattens are *functions*, not assignable properties. These functions do not return a value.
+```coffee
+@dash "3 4 5 6" # Set a custom dash pattern
+@dash.manifold() # Set a manifold line pattern
+@dash.pilot() # Set a pilot line pattern
+```
+Please note that the manifold pattern is incorrect — I (Ivan) didn't have an example to look at when I coded it, so I just guessed randomly. You, person reading this, should help me figure out the right values to use.
+
+### @debug
+A collection of tools that is useful for debugging symbols. Currently there's just `point`, but we'll have more tools here in the future.
+
+#### @debug.point
+Creates a child element that is useful for figuring out position, scale, and rotation.
+```coffee
+p = @debug.point() # Creates a simple debug point
+p.x = 50 # Points can be moved, rotated, and scaled
+
+q = @debug.point "#FF0" # Creates a debug point with a yellow center
+r = @debug.point "#0FF" # Colored points are useful when tracking several values at once
+```
+The point is created as a child of the current scope. Thus, creating a simple debug point is a great way to see where your origin point is at runtime. When you move, scale, and rotate your scope, the point transforms with it (because it's a child). Make as many points as you need, give them colors to tell them apart, and move them around as needed.
+
+### @element
+A reference to the SVG DOM element that this scope was matched/created with. It's highly recommended that you *never* do anything using this property, since reading or writing the DOM is a major source of cross-browser and performance problems. If you have a situation where you need direct access to the element for a scope, talk to Ivan and he'll point you to the right tool to use or, if you need to do something especially crazy, get you started with the [advanced tools](SVG).
+
+### @fill
+Set/get the fill color.
+
+### @id
+A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash.
+
+### @linearGradient
+Set the fill color to a linear gradient. This feature has been temporarily disabled, but should be back very soon.
+
+### @parent
+The parent scope contains this scope as a child. Be careful using @parent, since parents are initialized after children. Thus, using @parent inside the setup hook function is probably dangerous. In normal situations (see note under [@root](#-root)), if you call @parent.parent.parent.parent... eventually you'll reach the @root. @root.parent is null, so be careful.
+
+### @pressure
+Set the fill or stroke color (depending on the Symbol) based on a standard [[Pressure]] number. When read, gives the most recently used pressure value.
+
+### @radialGradient
+Set the fill color to a radial gradient. This feature has been temporarily disabled, but should be back very soon.
+
+### @root
+The very top of the scope tree. Corresponds to the `#root` element (advanced note: this is not the same as `document.rootElement`). All scopes generated from the Flash-exported SVG file will have a reference to this root scope. Scopes created in other places (eg: GUI, dynamic drawings) might have a null root property, depending.
+
+### @rotation
+Set/get the element's angle of rotation in degrees.
+
+### @scale
+Sets the value for both scaleX and scaleY to the given value. When read, gives the average of scaleX and scaleY.
+
+### @scaleX
+Horizontal scale, local to the coordinate space of the element.
+
+### @scaleY
+Vertical scale, local to the coordinate space of the element.
+
+### @skewX
+Skew along the local horizontal axis.
+
+### @skewY
+Skew along the local vertical axis.
+
+### @stroke
+Set/get the fill color.
+
+### @text
+If this scope's element contains a `<text>` or `<tspan>` element, this property will let you set the text content of that element.
+
+### @x
+Horizontal position of the element within the *parent's* coordinate space. Note the difference between this and the scale/skew properties, which work on the *local* coordinate space.
+
+### @y
+Vertical position of the element within the *parent's* coordinate space. Note the difference between this and the scale/skew properties, which work on the *local* coordinate space.
 
 
 <br>
