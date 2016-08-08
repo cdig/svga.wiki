@@ -87,6 +87,18 @@ The `Take` call at the top of your symbol code has been stripped down to a minim
 ### Defining Symbols
 Symbols are now defined using the [Symbol](Symbols) function. Your code has been rewritten from the old `activity.mySymbol` and `activity.registerInstance("foo", "foo")` form to the new `Symbol "mySymbol", ["foo"]` form. See the [Symbol](Symbols) docs for more info.
 
+In some v2 symbols, you'd see this...
+```coffee
+# In the root.coffee file
+activity.registerInstance("root", "root")
+activity.registerInstance("otherThing", "otherThing")
+```
+The automated upgrade script will have turned that into..
+```coffee
+Symbol "root", ["root", "otherThing"], (element)->
+```
+... which is wrong, because it'll try to make the "otherThing" element into a "root" instance. You should move the "otherThing" instance name over to the "otherThing" symbol file.
+
 ### Scope
 Instead of `scope.thing` you now say `@thing`. Your code has been rewritten to use this new syntax.
 
