@@ -34,7 +34,7 @@ A visual divider between sections of the control panel. No behaviour.
 <br>
 ### Slider
 ```coffee
-Control.button
+Control.slider
   name: "The Label"
   change: (v)=> ...
 ```
