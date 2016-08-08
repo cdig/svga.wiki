@@ -117,19 +117,19 @@ Instead of using `scope.setPressure()` and `scope.getPressure()` (which were rem
 
 
 ### SVGAnimation
-The way animations are defined and run has been simplified. Calls to `SVGAnimation` have been removed. Every symbol supports two styles of animation by default. The automated upgrade process has *attempted* to migrate your code to use the `animate` form, but it's important to verify that it was successful and that this was the correct choice for your symbol.
+The way animations are defined and run has been simplified. Calls to `SVGAnimation` have been removed. The automated upgrade process has *attempted* to migrate your code to use the [animate](Scopes#animate) scope hook, but it's important to verify that it was successful and that this was the correct choice for your symbol. The other choice is the [tick](Scopes#tick) scope hook. Here's a quick look at the two styles:
 
 ```coffee
-animate: ()->
+animate: (time, dt)->
 ```
 The animate function will run every frame, so long as the system is in Animate Mode. When it flips over to Schematic Mode, this function will stop being called.
 
 ```coffee
-tick: ()->
+tick: (time, dt)->
 ```
 The tick function will run every frame, regardless of mode.
 
-There's no guarantee of which animation function will run first, or whether parents will run before or after their children. If you need this level of coordination, talk to Ivan. You should also never call these functions yourself (doing so will result in a helpful error). For more detailed documentation, see the [Scope](Scopes) page.
+There's no guarantee of which animation function will run first, or whether parents will run before or after their children. If you need this level of coordination, talk to Ivan. You should also never call these functions yourself (doing so will result in a helpful error). Also note that the argument order is now `time, dt`, whereas it was the reverse in v2. For more detailed documentation, see the [Scope](Scopes#hook-functions) page. 
 
 ### Pointer Input
 We're now doing controls dynamically. Hopefully, you'll never need to deal with input yourself (because it's f#cking impossible to do properly.. thanks Microsoft & Apple, you uncooperative jerks). Calls to PointerInput have been commented out, so that you can look at what you were trying to accomplish and decide the right way to migrate to [[Control]] calls.
