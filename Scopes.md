@@ -216,12 +216,6 @@ Horizontal scale, local to the coordinate space of the element.
 ### @scaleY
 Vertical scale, local to the coordinate space of the element.
 
-### @skewX
-Skew along the local horizontal axis.
-
-### @skewY
-Skew along the local vertical axis.
-
 ### @stroke
 Set/get the fill color.
 
