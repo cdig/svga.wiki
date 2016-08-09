@@ -5,12 +5,12 @@ The config file lets you customize the GUI of your SVGA, allowing you to selecti
 background: true
 ```
 With the default `true` setting, the animation will have a grey background, and a control for adjusting the background color will be added to the GUI. 
-<br>
+<br><br>
 ```coffee
 background: false
 ```
 By setting the background to `false`, the animation will have a static white background, suitable for embedding in a cd-module.
-<br>
+<br><br>
 ```coffee
 background: "#0063be"
 ```
