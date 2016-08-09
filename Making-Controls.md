@@ -2,5 +2,5 @@ Making your own controls is a very advanced topic, and should not be undertaken 
 
 Common gotchas and helpful tips will be collected here.
 
-### TypeError: Control.foo is not a function
+## TypeError: Control.foo is not a function
 If you get `TypeError: Control.foo is not a function`, that means the Control didn't instantiate fast enough. Counterintuitively, Controls don't use The Registry because they're not instantiated with a string name (which is required for the Registry) — they're instantiated by property access on the Control object. So you need to watch out for slow inits, and revise accordingly.
