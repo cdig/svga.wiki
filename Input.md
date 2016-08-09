@@ -22,7 +22,7 @@ dragOther    |   down           | **p->p'**  |   out       | position | yes
 moveIn       |   up             |   p        | **out->in** | location | yes
 dragIn       |   down           |   p        | **out->in** | location | yes
 click        | **up->down->up** | **p->p'?** |   in        | multiple | yes
-miss         | **up->down->up** | **p->p'**  | **out->in** | multiple | yes
+miss         | **up->down->up** | **p->p'**  | **in->out** | multiple | yes
 
 These events are all mutually exclusive. For instance, `move` will not fire when a `drag` occurs. That said, here are some edge cases to watch out for:
 
