@@ -1,1 +1,35 @@
-The config file
+The config file lets you customize the GUI of your SVGA, allowing you to selectively enable or disable features. Below, we'll look at each of the options in this file, what it does, and what you can do with it.
+
+### Background
+```coffee
+background: true
+```
+With the default `true` setting, the animation will have a grey background, and a control for adjusting the background color will be added to the GUI. 
+```coffee
+background: false
+```
+By setting the background to `false`, the animation will have a static white background, suitable for embedding in a cd-module.
+```coffee
+background: "#0063be"
+```
+You can also use a string value to set the background to a specific color.
+
+### Nav
+```coffee
+nav: true
+```
+With Nav enabled, the animation will move and scale your graphic to fit within the view, and then add GUI controls for navigation.
+```coffee
+nav: false
+```
+With Nav disabled, the animation use the bounds established by your stage size in Flash, zoomed to fit as large as possible in the viewport. If there is extra height available, the upper and lower edges will be expanded. If there is extra width available, the left and right edges will be expanded. No cropping or aspect-distortion will occur.
+
+### TopBar
+```coffee
+topBar: true
+```
+With this enabled, the SVGA will show the LBS-standard TopBar.
+```coffee
+topBar: false
+```
+The SVGA will not show the LBS-standard TopBar.
