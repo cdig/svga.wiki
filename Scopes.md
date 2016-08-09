@@ -187,7 +187,7 @@ A reference to the SVG DOM element that this scope was matched/created with. It'
 Set/get the fill color.
 
 ### @id
-A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash.
+A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash. If two (or more) siblings have the same instance name, we'll add an incrementing number to the end of the ID, so that each sibling has its own ID.
 
 ### @linearGradient
 Set the fill color to a linear gradient. This feature has been temporarily disabled, but should be back very soon.
