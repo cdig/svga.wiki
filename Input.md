@@ -3,7 +3,7 @@
 >Take "Input", (Input)->
 >```
 
-Here's a table showing all the different Input handlers, and what state transition (indicated by `->`) they represent.
+Here's a table showing all the different Input handlers, and what state transition (indicated with a `->`) they represent.
 
 Name         | Changed  | Button        | Position | Location | Touch?
 -------------|----------|---------------|----------|----------|------
