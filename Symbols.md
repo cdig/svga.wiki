@@ -27,6 +27,8 @@ Here's where you put your instance names. These are the IDs of elements in the S
 Symbol "Cylinder", ["leftCylinder", "rightCylinder"], (element)->
 ```
 
+If you have more than one graphic element with the same instance name in Flash, they'll all be matched to this Symbol. If any of them are siblings, they'll be given slightly tweaked scope IDs so that they each have a unique ID. See the [Scopes](Scopes#-id) docs for more.
+
 
 <br>
 # Built-in Symbols
