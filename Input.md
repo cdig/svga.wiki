@@ -43,5 +43,5 @@ downOther
 upOther
 ```
 
-# Up Before Click
+### Up Before Click
 The `click` and `miss` events fire *after* the `up` and `upOther` events.
