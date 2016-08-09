@@ -3,7 +3,7 @@
 >Take "Input", (Input)->
 >```
 
-Because there are so many different Input states you might want to respond to, Input supports a ton of handlers. Here's a table showing all the different handlers, and what state transition (indicated with a **a->b**) they represent.
+Because there are so many different Input states you might want to respond to, Input supports a ton of handlers. Here's a table showing all the different handlers, and what state transition (indicated with **a->b**) they represent.
 
 Name         |   Button         |   Position |   Location  | Changed  | Touch?
 -------------|------------------|------------|-------------|----------|-------
