@@ -106,7 +106,7 @@ update: ()-> ... # This code will run twice per frame! Very bad.
 
 <br>
 # Magic Properties
-The `scope` includes a few properties automatically. We call them "magic" because they just _magically appear_ on the scope — you don't need to do anything to include them.
+The scope includes a few properties automatically. We call them "magic" because they just _magically appear_ on the scope — you don't need to do anything to include them.
 
 We'll look at them in two groups.
 
