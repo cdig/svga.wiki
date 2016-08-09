@@ -26,11 +26,11 @@ miss         | **up->down->up** | **p->p'**  | **out->in** | multiple | yes
 
 These events are all mutually exclusive. For instance, `move` will not fire when a `drag` occurs. That said, here are some edge cases to watch out for:
 
-### move & moveOther
-These two don't fire on touch devices. However, `moveIn` and `moveOut` do fire. When the user taps a button, and then taps outside the button, the button will fire a `moveOut` event on the second tap. Here's what that'd look like:
+### Move Events on Touch Devices
+The `move` and `moveOther` events don't ever fire on touch input, but `moveIn` and `moveOut` do. When the user taps a element, and then taps outside the element, the button will fire a `moveOut` event on the second tap. Here's what that'd look like:
 
 ```
-# User presses down on the button with their finger
+# User presses down on the element with their finger
 moveIn
 down
 # User lifts their finger up
@@ -39,9 +39,9 @@ click
 # User presses their finger elsewhere on the screen
 moveOut
 downOther
-# User lifts their finger up
+# User lifts their finger
 upOther
 ```
 
-# up then click, upOther then miss
-The `click` and `miss` events fire AFTER the `up` and `upOther` events.
+# Up Before Click
+The `click` and `miss` events fire *after* the `up` and `upOther` events.
