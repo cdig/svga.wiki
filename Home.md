@@ -15,4 +15,4 @@ You'll find a lot of pages that start with something like this:
 >Take "Tween", (Tween)->
 >```
 
-First, the header shows where this feature sits on the ease-power spectrum. The number of black dots gives you a relative sense of how much this feature does (more dots = more functionality), and the position of the dots shows how much programming experience you'll need to make effective use of that functionality. Second, the header shows you the name to use with [Take](https://github.com/cdig/take-and-make#take--make) so you can reference this feature in your code.
+First, the header shows where this tool sits on the ease-power spectrum. The number of black dots gives you a relative sense of how much this tool does (more dots = more functionality), and the position of the dots shows you how much rope you're being given (left of center = enough to hang yourself). Second, the header shows you the name to add to [Take](https://github.com/cdig/take-and-make#take--make) so you can use this tool in your code.
