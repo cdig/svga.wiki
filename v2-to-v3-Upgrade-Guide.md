@@ -157,6 +157,11 @@ HydraulicPressure is now just `Pressure`, and it conveniently has all the standa
 ### Config
 There's a new file in your project source folder named `config.coffee`. This file allows you to customize the GUI of the SVGA. For more, see [[Config]].
 
+### Direct Element Access
+If you have `@element` or `@thing.element` anywhere in your code, you'll need to talk to Ivan and figure out something else to use. `element` directly accesses the DOM (which is the active representation of your SVG file in memory in the browser), and this direct access is what causes performance problems. In v3, all DOM access is managed by the Scope system, guaranteeing that it happens in the most performant way possible.
+
+One case where you might see direct `element` access is if you have `element.style` somewhere in your code. For instance, `@thing.element.style["stroke-dasharray"] = "6 6"`. Be on the lookout!
+
 <br>
 # Enjoy Your Stay
 Hopefully your animation is working nicely again. If not, please talk to Ivan so that he can help you get it all working and then update this guide accordingly.
