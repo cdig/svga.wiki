@@ -22,7 +22,7 @@ You can also use a string value to set the background to a specific color.
 ```coffee
 nav: true
 ```
-With Nav enabled, the animation will move and scale your graphic to fit within the view, and then add GUI controls for navigation.
+With Nav enabled, the animation will move and scale your graphic to fit within the view, and then add GUI controls for navigation. Usage note: You should **not** enable Nav for an SVGA in a cd-module. Otherwise, users on a touch device might get stuck and not be able to scroll past it. There'll be a workaround for this in the future.
 <br><br>
 ```coffee
 nav: false
