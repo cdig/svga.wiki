@@ -13,17 +13,15 @@ Take ["Symbol"], (Symbol)->
     # Every symbol must return a scope object.
     return scope =
       
-      # Standard Practice: put scope properties first
+      # Standard Practice: properties at the top, functions down below
 
       pos: 0                     # You can add as many properties as you want.
       defPos: 0                  # Remember to use colon, not equals.
       
-      # Standard Practice: put the setup function above all other functions
+      # Standard Practice: the setup function comes before other functions
 
       setup: ()->                # `setup` is a Hook Function provided by SVGA.
         @reset()                 # It's safe to refer to stuff defined above AND below.
-      
-      # Standard Practice: other scope functions come after setup
       
       reset: ()->
         @setPos @defPos
