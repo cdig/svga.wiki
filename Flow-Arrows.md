@@ -36,7 +36,7 @@ Both the arrows instance and the segments support all the [instance properties](
 ```coffee
 @arrows.flow = 1
 ```
-Adjusts the speed of arrows movement. The typical range is -1 to 1, but you can use any number. Please only use this property to convey the rate of fluid flow. Do not use this just for visual effect/emphasis — it must *mean* "rate of flow".
+Adjusts the speed of arrows movement. The typical range is -1 to 1, but you can use any number. Please only use this property to convey the speed of fluid flow. Do not use this just for visual effect/emphasis — it must *mean* "rate of flow".
 
 ### pressure
 ```coffee
@@ -44,24 +44,21 @@ Adjusts the speed of arrows movement. The typical range is -1 to 1, but you can 
 ```
 Adjusts the pressure color of the arrows. Compatible with other pressure features used throughout SVGA, including values from the [[Pressure]] tool and scope [[@pressure]] values.
 
-### scale
-```coffee
-@arrows.scale = 1
-```
-Adjust the visual scale of the arrows. The actual scale value used to size the individual arrow objects is computed as follows:
-```coffee
-FlowArrows.SCALE * arrowsInstance.scale * segment.scale * fade
-```
-Where `fade` is the scale factor applied when the arrow is at the beginning and end of its path.
-
-Please avoid using the scale property except where absolutely necessary for visual clarity (eg: in a GA where the arrows move through a small space). Using this property for visual effect/emphasis (for instance, making fast arrows big and slow arrows small) suggests a meaning where none exists, which lessens the educational clarity of the animation. This property may be removed in an upcoming version of SVGA.
-
 ### visible
 ```coffee
 @arrows.visible = false
 ```
 Sets whether this arrows instance (or segment) is visible. Only boolean values are allowed (which is why this property isn't named "alpha"). If an arrows instance is invisible, all the segments within it are invisible regardless of their visibility value.
 
+### volume
+```coffee
+@arrows.volume = 1
+```
+Adjusts the size of the arrows, representing the volume of flow.
+
+<br>
+### Deprecated
+There's also an `@arrows.scale` property, but it's deprecated in favour of @arrows.volume.
 
 <br>
 ## System Properties
@@ -96,9 +93,9 @@ How long must a segment be before we put arrows on it?
 
 #### SCALE
 ```coffee
-FlowArrows.SCALE = 1
+FlowArrows.SCALE = 0.5 # Note: The default is now 0.5, not 1
 ```
-Visible size of arrows is multiplied by this value — it's not factored in to any of the other size/distance/speed values.
+Visible size of arrows is multiplied by this value. It's not factored in to any of the other size/distance/speed values.
 
 #### SPACING
 ```coffee
