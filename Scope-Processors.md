@@ -1,4 +1,4 @@
-The [[Scopes]] system has a very nifty extension mechanism called Scope Processors. Many of the [Magic Properties](Scopes#magic-properties) and [Hook Functions](Scopes#hook-functions) are implemented as Scope Processors. If you'd like to add a new feature to all Scopes, a Scope Processor is probably the best way to do it.
+The [[Scopes]] system has a very nifty extension mechanism called Scope Processors. Almost all of the [Magic Properties](Scopes#magic-properties) and [Hook Functions](Scopes#hook-functions) are implemented as Scope Processors. If you'd like to add a new feature to all Scopes, a Scope Processor is probably the best way to do it.
 
 You can declare a Scope Processor anywhere. The built-in processors are defined in the SVGA framework of course, but a processor could also be added as part of the code of a single SVGA project. Processors register themselves with the [[Registry]], and then each scope that's created is passed through all registered processors.
 
