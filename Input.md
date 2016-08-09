@@ -45,3 +45,6 @@ upOther
 
 ### Up Before Click
 The `click` and `miss` events fire *after* the `up` and `upOther` events.
+
+### ClickOutside? MissOutside?
+If you can think of good names for the inverse of `click` and `miss` — that is, a click that starts outside and then either ends outside or ends inside — then we can also add those events.
