@@ -24,6 +24,14 @@ dragIn       |   down           |   p        | **out->in** | location | yes
 click        | **up->down->up** | **p->p'?** |   in        | multiple | yes
 miss         | **up->down->up** | **p->p'**  | **in->out** | multiple | yes
 
+To add one of these events, you'd use the names like this:
+```coffee
+Input elm,
+  down: ()-> console.log "down"
+  click: ()-> console.log "click"
+  moveOther: ()-> console.log "moveOther"
+```
+
 These events are all mutually exclusive. For instance, `move` will not fire when a `drag` occurs. That said, here are some edge cases to watch out for:
 
 ### Move Events on Touch Devices
