@@ -239,21 +239,21 @@ When an element in your SVG doesn't match any Symbol, it'll be given a **Default
 
 <br>
 # DOM
-Scope instances will add a special attribute to their corresponding element, to ease development. Open your web inspector, and have a look at the Elements tab. Expand the `<object>`, the nested `#document`, and voila, you should see a lot of this:
+Scope instances will add one or two special attributes to their element, to ease development. Open your web inspector, and have a look at the Elements tab. Expand the `<object>`, the nested `#document`, the `<svg>`, and voila, you should see a lot of this:
 
 ```html
-<g x-name="myInstance" x-symbol="MySymbol" ...>
+<g scope="myInstance" symbol="MySymbol" ...>
 ```
 
 This tells you that the element is an instance of the Symbol `MySymbol` with the instance name `myInstance`. This makes it easy to figure out the name of Default Scopes.
 
 ```html
-<g x-name="child2" x-symbol ...>
+<g scope="child2" ...>
 ```
 
-This element didn't match any Symbol, so it received a [Default Scope](#Default-Scope) with a default child name, and the `x-symbol` attribute has no value.
+This element didn't match any Symbol, so it received a [Default Scope](#Default-Scope) with a default child name, and does not have a `symbol` attribute.
 
-So if you want to refer to that element (say, to make it a [pilot line](Symbols#hydraulicline)), you now know what name to use.
+So if you want to refer to that element (say, to make it a [pilot line](Symbols#hydraulicline)), you now know what name to use: "child2".
 
 Note that these attributes only exist in development. Don't write any code that depends on them.
 
