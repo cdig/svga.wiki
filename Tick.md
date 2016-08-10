@@ -15,7 +15,8 @@ Both `time` and `dt` are measured in seconds. `time` starts at 0 when the browse
 If you know what those words mean, then it's probably enough for you to know this:
 * Tick is imperative
 * [[Tween]] is declarative
-Therefore, you should use Tween 😄.
+
+If you don't know what this means, take a look at [[Types of Animation]].
 
 ### dt Upper Limit
 If the frame rate drops below 10FPS, `dt` will be capped at 0.1 seconds, so the rate of motion will start to degrade. `time` will advance in 0.1 second intervals to preserve sanity, so the simulation time will drift relative to wall time.
