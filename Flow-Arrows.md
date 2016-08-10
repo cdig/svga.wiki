@@ -62,7 +62,7 @@ Adjusts the size of the arrows, representing the volume of flow.
 
 <br>
 ### Deprecated
-There's also an `@arrows.scale` property, but it's deprecated in favour of @arrows.volume.
+There's also an `@arrows.scale` property, but it's deprecated in favour of `@arrows.volume`.
 
 <br>
 ## System Properties
