@@ -6,4 +6,4 @@ It's highly recommended that processors do not have mutual dependencies. There's
 
 Processors should use ScopeCheck to make sure they don't cause a silent name collision.
 
-Scope Processors are so bloody simple that you should just go read the source code for a handful of processors, and then write your own based on what you see. They all live in the [source/scope-processors](https://github.com/cdig/svga/tree/v3/source/scope-processors) folder of the SVGA framework.
+Scope Processors are so bloody simple that you should just go read the source code for a handful of processors, and then write your own based on what you see. They all live in the [source/scope-processors/](https://github.com/cdig/svga/tree/v3/source/scope-processors) folder of the SVGA framework.
