@@ -105,7 +105,8 @@ FlowArrows.SCALE = 0.5 # Note: The default is now 0.5, not 1
 ```
 Visible size of arrows is multiplied by this value. It's not factored in to any of the other size/distance/speed values.
 
-#### SPACING
+<br>
+### SPACING
 ```coffee
 FlowArrows.SPACING = 600
 ```
