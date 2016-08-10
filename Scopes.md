@@ -160,9 +160,9 @@ An array of child scopes inside the current scope. You shouldn't ever make chang
 ### @dash
 The `dash` property sets a dash pattern on any lines in this scope. Note that `dash` and the preset dash pattens are *functions*, not assignable properties. These functions do not return a value.
 ```coffee
-@dash "3 4 5 6" # Set a custom dash pattern
-@dash.manifold() # Set a manifold line pattern
 @dash.pilot() # Set a pilot line pattern
+@dash.manifold() # Set a manifold line pattern
+@dash "3 4 5 6" # Set a custom dash pattern
 ```
 Please note that the manifold pattern is incorrect — I (Ivan) didn't have an example to look at when I coded it, so I just guessed randomly. You, person reading this, should help me figure out the right values to use.
 
