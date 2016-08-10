@@ -3,10 +3,17 @@
 >Take "Input", (Input)->
 >```
 
-Input offers normalized Mouse and Touch event handling.
+Input offers normalized Mouse and Touch event handling. Use it like this.
 
-## Supported Handlers
+```coffee
+Input elm,
+  down: ()-> console.log "down"
+  click: ()-> console.log "click"
+  moveOther: ()-> console.log "moveOther"
+```
 
+<br>
+# Supported Handlers
 Because there are so many different input states you might want to respond to, Input offers a ton of events that you can attach a handler to. Here's a table showing all the different events, and what state transition (indicated with **a->b**) they each represent.
 
 Event Name   |   Button         |   Position |   Location  | Changed  | Touch?
@@ -26,17 +33,13 @@ dragIn       |   down           |   p        | **out->in** | location | yes
 click        | **up->down->up** | **p->p'?** |   in        | multiple | yes
 miss         | **up->down->up** | **p->p'**  | **in->out** | multiple | yes
 
-To add one of these events, you'd use the names like this:
-```coffee
-Input elm,
-  down: ()-> console.log "down"
-  click: ()-> console.log "click"
-  moveOther: ()-> console.log "moveOther"
-```
-
 These events are all mutually exclusive. For instance, `move` will not fire when a `drag` occurs.
 
-## Quirks & Bjorks
+# State Object
+Each Input handler is given the event object dispatched by the browser for the current event, plus a state object. The state object holds a ton of useful data about the state that has been built-up over the entirety of the current interaction. To see what this map contains, check the source code.
+
+<br>
+# Quirks & Bjorks
 
 Here are some edge cases to watch out for:
 
@@ -67,6 +70,3 @@ The `click` and `miss` events fire *after* the `up` and `upOther` events.
 
 ### ClickOutside? MissOutside?
 If you can think of good names for the inverse of `click` and `miss` — that is, a click that starts outside and then either ends outside or ends inside — then we can also add those events.
-
-## State Object
-Each Input handler is given the event object dispatched by the browser for the current event, plus a state object. The state object holds a ton of useful data about the state that has been built-up over the entirety of the current interaction. To see what this map contains, check the source code.
