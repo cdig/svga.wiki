@@ -40,27 +40,14 @@ SVGA includes a few built-in symbols. These will be automatically paired up with
 ### HydraulicLine
 This Symbol will automatically match any element with `"Line"` in the instance name.
 
-HydraulicLine instances automatically turn black in schematic mode, by setting `@pressure = Pressure.black`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
-
-They also offer a `@pilot()` function. Here's how you use it.
-* In your FLA, create your line symbol and give it an instance name, something like `supplyLine`, since that contains the word `Line` so it'll automatically become a HydraulicLine instance.
-* Inside your line symbol, select the paths that should be drawn as pilot lines, and group them.
-* Export the SVG.
-* In the parent of `supplyLine`, add the following code:
-
-```coffee
-setup: ()->
-  @supplyLine.pilot "child3"
-```
-
-You'd use the web inspector to [figure out the name of the pilot line group](Scopes#dom).
+HydraulicLine instances start out with a default pressure of 0, and automatically turn black in schematic mode by setting `@pressure = Pressure.black`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
 
 
 <br>
 ### HydraulicField
 This Symbol will automatically match any element with `"Field"` in the instance name.
 
-HydraulicField instances automatically turn white in schematic mode, by setting `@pressure = Pressure.white`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
+HydraulicField instances start out with a default pressure of 0, and automatically turn white in schematic mode by setting `@pressure = Pressure.white`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
 
 
 <br>
