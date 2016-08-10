@@ -9,13 +9,9 @@ Here's an example of creating and using flow arrows.
 ```coffee
 @arrows = FlowArrows @line, {x:0,y:0},{x:0,y:100},{x:50,y:0},{x:50,y:100}
 
-Control.button
-  name: "FULL POWER"
-  click: ()=> @arrows.pressure = Pressure.max
-
-Control.slider
-  name: "Speed"
-  change: (v)=> @arrows.flow = v
+Control.slider name: "Pressure", change: (v)=> @arrows.pressure = v * 100
+Control.slider name: "Flow",     change: (v)=> @arrows.flow = v
+Control.slider name: "Volume",   change: (v)=> @arrows.volume = v
 ```
 In the example above, `@arrows` is known as an **arrows instance**.
 
