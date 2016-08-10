@@ -1,4 +1,4 @@
-Making your own controls is a very advanced topic, and should not be undertaken without allocating quite a bit of time for design and cross-device testing. It's also expected that you be very familiar with the workings of the SVG DOM, and all the other tools outlined under the Advanced section of the SVGA docs. Most controls will need to use the [[SVG]] tool, [[TRS]] or [[Scope]], [[Input]] and [[KeyMe]], [[Tween]], and more.
+Making your own controls is a very advanced topic, and should not be undertaken without allocating quite a bit of time for design and cross-device testing. It's also expected that you be very familiar with the workings of the SVG DOM, and all the tools outlined under the Advanced section of the SVGA docs. Most controls will need to use the [[SVG]] tool, [[TRS]] or [[Scope]], [[Input]] and [[KeyMe]], [[Tween]], and more.
 
 Common gotchas and helpful tips will be collected here.
 
