@@ -32,24 +32,28 @@ Both the arrows instance and the segments support all the [instance properties](
 <br>
 ## Instance Properties
 
+<br>
 ### flow
 ```coffee
 @arrows.flow = 1
 ```
 Adjusts the speed of arrows movement. The typical range is -1 to 1, but you can use any number. Please only use this property to convey the speed of fluid flow. Do not use this just for visual effect/emphasis — it must *mean* "rate of flow".
 
+<br>
 ### pressure
 ```coffee
 @arrows.pressure = Pressure.drain
 ```
 Adjusts the pressure color of the arrows. Compatible with other pressure features used throughout SVGA, including values from the [[Pressure]] tool and scope [[@pressure]] values.
 
+<br>
 ### visible
 ```coffee
 @arrows.visible = false
 ```
 Sets whether this arrows instance (or segment) is visible. Only boolean values are allowed (which is why this property isn't named "alpha"). If an arrows instance is invisible, all the segments within it are invisible regardless of their visibility value.
 
+<br>
 ### volume
 ```coffee
 @arrows.volume = 1
@@ -73,25 +77,29 @@ FlowArrows.CONNECTED_DISTANCE = 1
 ```
 How close must two physically-disconnected points be to be treated as part of the same line?
 
-#### FADE_LENGTH
+<br>
+### FADE_LENGTH
 ```coffee
 FlowArrows.FADE_LENGTH = 50
 ```
 Over how great a distance do Arrows fade in/out?
 
-#### MIN_EDGE_LENGTH
+<br>
+### MIN_EDGE_LENGTH
 ```coffee
 FlowArrows.MIN_EDGE_LENGTH = 8
 ```
 How long must an edge be to survive being culled?
 
-#### MIN_SEGMENT_LENGTH
+<br>
+### MIN_SEGMENT_LENGTH
 ```coffee
 FlowArrows.MIN_SEGMENT_LENGTH = 200
 ```
 How long must a segment be before we put arrows on it?
 
-#### SCALE
+<br>
+### SCALE
 ```coffee
 FlowArrows.SCALE = 0.5 # Note: The default is now 0.5, not 1
 ```
@@ -103,7 +111,8 @@ FlowArrows.SPACING = 600
 ```
 APPROXIMATELY how far apart should arrows be spaced? (+/-)50%
 
-#### SPEED
+<br>
+### SPEED
 ```coffee
 FlowArrows.SPEED = 200
 ```
