@@ -27,7 +27,11 @@ Config:
     x: 0
     y: 0
 ```
-The `controlPanel` property isn't included by default, so if you want to customize the panel you need to add this property. Then, inside the `controlPanel` property, you can add any of the three sub properties `vertical`, `x`, and or `y`. The `vertical` property lets you control which layout mode to use. The `vertical: true` mode stacks the rows of controls one on top of the other, which is normally used when the control panel is on the right edge of the screen. The `vertical: false` mode stacks the rows of controls in short groups, then places them side-by-size, which is the mode normally used when the control panel is at the bottom of the screen. The `x` and `y` properties, if specified, will set the position of the control panel. These properties are experimental, so just try different values and see what works. In the future, we'll nail down the behaviour a little more precisely.
+The `controlPanel` property isn't included by default, so if you want to customize the panel you need to add this property. Then, inside the `controlPanel` property, you can add any of the three sub properties `vertical`, `x`, and/or `y`.
+
+The `vertical` property lets you control which layout mode to use. The `vertical: true` mode stacks the rows of controls one on top of the other, which is normally used when the viewport is wide. The `vertical: false` mode stacks the rows of controls in short groups, then places them side-by-size, which is the mode normally used when the viewport is narrow.
+
+The `x` and `y` properties, if specified, will set the position of the control panel. The values range from -1 to 1. -1 for x and y will put the panel in the top left, while 1 for x and y will put the panel in the bottom right. You can use decimal values to pull the panel a bit away from the edges/corners, if you'd like. Any exposed corners of the panel will be rounded.
 
 <br>
 ## Nav
