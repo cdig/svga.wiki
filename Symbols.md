@@ -1,7 +1,9 @@
-## Basic Explanation
+<br>
+# Basic Explanation
 A **Symbol** is the code that describes how one kind of element in your scene should behave. They're meant to be reusable, applying to many graphics within a single SVGA and easily copied from one SVGA to another.
 
-## Creating A Symbol
+<br>
+# Creating A Symbol
 Create a new coffee file in your project folder. Add the following template:
 ```coffee
 Take ["Symbol"], (Symbol)->
