@@ -56,3 +56,6 @@ The `click` and `miss` events fire *after* the `up` and `upOther` events.
 
 ### ClickOutside? MissOutside?
 If you can think of good names for the inverse of `click` and `miss` — that is, a click that starts outside and then either ends outside or ends inside — then we can also add those events.
+
+### TouchMove Performance
+In order to make dragOut, dragIn, and a bunch of related events work on touch devices, we need to do a DOM query on every single `touchmove`. Also, Input doesn't currently do any event delegation, so we might end up doing a metric ton of queries per `touchmove`. This.. uhh... *might* be terrible for perf? It'll be super-important to keep an eye on this.
