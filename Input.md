@@ -61,3 +61,6 @@ The `click` and `miss` events fire *after* the `up` and `upOther` events.
 
 ### ClickOutside? MissOutside?
 If you can think of good names for the inverse of `click` and `miss` — that is, a click that starts outside and then either ends outside or ends inside — then we can also add those events.
+
+## State Object
+Each Input handler is given the event object dispatched by the browser for the current event, plus a state object. The state object holds a ton of useful data about the state that has been built-up over the entirety of the current interaction. To see what this map contains, check the source code.
