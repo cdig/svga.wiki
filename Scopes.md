@@ -135,6 +135,7 @@ These properties add all the behaviour that makes scopes useful. These are the p
 | @dash | Sets the dash pattern of lines |
 | @debug | A selection of debug tools |
 | @fill | Solid color |
+| @hide | Run a fade-out animation |
 | @linearGradient | Set a linear gradient fill |
 | @pressure | Set the color using standard pressure numbers |
 | @radialGradient | Set a circular gradient fill |
@@ -142,6 +143,7 @@ These properties add all the behaviour that makes scopes useful. These are the p
 | @scale | Set scaleX and scaleY to the same value |
 | @scaleX | Horizontal scale in the local space |
 | @scaleY | Vertical scale in the local space |
+| @show | Run a fade-in animation |
 | @stroke | Line color |
 | @text | Set the textContent of a child `<text>` or `<tspan>` element. |
 | @x | Horizontal position in the parent space |
@@ -184,6 +186,12 @@ A reference to the SVG DOM element that this scope was matched/created with. It'
 ### @fill
 Set/get the fill color.
 
+### @hide
+```coffee
+@hide 1
+```
+`@hide` is a function that runs a fade-out animation on the element, taking it from the current alpha down to 0. The default duration is 1 second, but a custom duration can be given as an argument.
+
 ### @id
 A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash. If two (or more) siblings have the same instance name, we'll add an incrementing number to the end of the ID, so that each sibling has its own ID.
 
@@ -213,6 +221,12 @@ Horizontal scale, local to the coordinate space of the element.
 
 ### @scaleY
 Vertical scale, local to the coordinate space of the element.
+
+### @show
+```coffee
+@show 1
+```
+`@show` is a function that runs a fade-in animation on the element, taking it from the current alpha up to 1. The default duration is 1 second, but a custom duration can be given as an argument.
 
 ### @stroke
 Set/get the fill color.
