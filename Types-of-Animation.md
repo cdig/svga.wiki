@@ -1,0 +1,1 @@
+This page will described the different types of animation — Imperative (every-frame) vs Declarative (tween) — and offer suggestions for when one or the other is appropriate.
