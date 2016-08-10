@@ -27,7 +27,7 @@ Config:
     x: 0
     y: 0
 ```
-The `controlPanel` property isn't included by default, so if you want to customize the panel you need to add this property. Then, inside the `controlPanel` property, you can add any of the three sub properties `vertical`, `x`, and/or `y`.
+The `controlPanel` property isn't included by default, so if you want to customize the panel you need to add this property. Then, inside the `controlPanel` property, you can add any of the three sub-properties `vertical`, `x`, and/or `y`.
 
 The `vertical` property lets you control which layout mode to use. The `vertical: true` mode stacks the rows of controls one on top of the other, which is normally used when the viewport is wide. The `vertical: false` mode stacks the rows of controls in short groups, then places them side-by-size, which is the mode normally used when the viewport is narrow.
 
