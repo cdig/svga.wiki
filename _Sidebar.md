@@ -18,6 +18,8 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 * [[Pressure]]
 
 ### Intermediate
+* [[Types of Animation]]
+<br><br>
 * [[Action/Reaction]]
 * [[Gradient]]
 * [[RAF]]
