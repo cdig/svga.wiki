@@ -24,11 +24,9 @@ After the Symbol name, you'll see an empty array.
 Symbol "SYMBOL_NAME", [], (element)->
 ```
 Here's where you put your instance names. These are the IDs of elements in the SVG that should be instances of this symbol. Typically, they'll be the same as the instance names you added in Flash. Here's an example of a Cylinder symbol with two instances:
-
 ```coffee
 Symbol "Cylinder", ["leftCylinder", "rightCylinder"], (element)->
 ```
-
 If you have more than one graphic element with the same instance name in Flash, they'll all be matched to this Symbol. If any of them are siblings, they'll be given slightly tweaked scope IDs so that they each have a unique ID. See the [Scopes](Scopes#id) docs for more.
 
 
