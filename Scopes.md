@@ -129,7 +129,7 @@ In addition to the above scene graph properties, a scope property will be added 
 ## Effect Properties
 These properties add all the behaviour that makes scopes useful. These are the properties you'll use to manipulate your SVG graphics and produce animation.
 
-| Name | Function or Value? | Quick Description (if it isn't obvious) |
+| Name | Type | Quick Description (if it isn't obvious) |
 |----------|-----|--------------|
 | [@alpha](#alpha) | Value | Transparency |
 | [@dash](#dash) | Function | Sets the dash pattern of lines |
@@ -149,6 +149,8 @@ These properties add all the behaviour that makes scopes useful. These are the p
 | [@x](#x) | Value | Horizontal position in the parent space |
 | [@y](#y) | Value | Vertical position in the parent space |
 
+If a property is a Value type, you'll set it with `=`. If a property is a Function type, you'll call it (or access a sub-property). See the examples for more examples and usage info.
+
 ## Property Details
 
 ### @alpha
@@ -157,14 +159,19 @@ You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is t
 ### @children
 An array of child scopes inside the current scope. You shouldn't ever make changes to this array, but it's fine to loop over it and do something with each child.
 
+```coffee
+# Move all the children to x=0
+for child in @children
+  child.x = 0
+```
+
 ### @dash
-The `dash` property sets a dash pattern on any lines in this scope. Note that `dash` and the preset dash pattens are *functions*, not assignable properties. These functions do not return a value.
+The `dash` function sets a dashed pattern on any lines in this scope.
 ```coffee
 @dash.pilot() # Set a pilot line pattern
 @dash.manifold() # Set a manifold line pattern
 @dash "3 4 5 6" # Set a custom dash pattern
 ```
-Please note that the manifold pattern is incorrect — I (Ivan) didn't have an example to look at when I coded it, so I just guessed randomly. You, person reading this, should help me figure out the right values to use.
 
 ### @debug
 A collection of tools that is useful for debugging symbols. Currently there's just `point`, but we'll have more tools here in the future.
@@ -185,6 +192,9 @@ A reference to the SVG DOM element that this scope was matched/created with. It'
 
 ### @fill
 Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
+```coffee
+@fill = "#F00"
+```
 
 ### @hide
 ```coffee
@@ -194,6 +204,10 @@ Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hyd
 
 ### @id
 A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash. If two (or more) siblings have the same instance name, we'll add an incrementing number to the end of the ID, so that each sibling has its own ID.
+```coffee
+console.log @id
+```
+The [DOM `SCOPE` attribute](#dom) is the ID, making it easy to tell which scope corresponds with which element.
 
 ### @linearGradient
 Sets the fill color to a linear gradient. In the simplest form, you call it as a function, giving it a list of colors to use as stops.
@@ -217,8 +231,16 @@ You don't have any control over the size and position of the gradient. It is str
 ### @parent
 The parent scope contains this scope as a child. Be careful using @parent, since parents are initialized after children. Thus, using @parent inside the setup hook function is probably dangerous. In normal situations (see note under [@root](#-root)), if you call @parent.parent.parent.parent... eventually you'll reach the @root. @root.parent is null, so be careful.
 
+```coffee
+@x = @defPos + @parent.spacing
+```
+
 ### @pressure
 Set the fill or stroke color (depending on the Symbol) based on a standard [[Pressure]] number. When read, gives the most recently used pressure value.
+
+```coffee
+@pressure = Pressure.min
+```
 
 #### HydraulicLine Warning
 Warning: Setting @stroke or @fill on a HydraulicLine will break @pressure. This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
@@ -251,17 +273,35 @@ The radial gradient isn't actually a oval — it's a conic (remember high schoo
 ### @root
 The very top of the scope tree. Corresponds to the `#root` element (advanced note: this is not the same as `document.rootElement`). All scopes generated from the Flash-exported SVG file will have a reference to this root scope. Scopes created in other places (eg: GUI, dynamic drawings) might have a null root property, depending.
 
+```coffee
+@drain() if @root.draining
+```
+
 ### @rotation
 Set/get the element's angle of rotation in degrees.
+
+```coffee
+@rotation = 45
+```
 
 ### @scale
 Sets the value for both scaleX and scaleY to the given value. When read, gives the average of scaleX and scaleY.
 
+```coffee
+@scale = 0.5
+```
+
 ### @scaleX
 Horizontal scale, local to the coordinate space of the element.
+```coffee
+@scaleX = 2
+```
 
 ### @scaleY
 Vertical scale, local to the coordinate space of the element.
+```coffee
+@scaleY = 1/@scaleX # Squash & stretch anyone?
+```
 
 ### @show
 ```coffee
@@ -271,16 +311,27 @@ Vertical scale, local to the coordinate space of the element.
 
 ### @stroke
 Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
+```coffee
+@stroke = "#FFF"
+```
 
 ### @text
 If this scope's element contains a `<text>` or `<tspan>` element, this property will let you set the text content of that element.
+```coffee
+@text = "I am Excellent!"
+```
 
 ### @x
 Horizontal position of the element within the *parent's* coordinate space. Note the difference between this and the scale/skew properties, which work on the *local* coordinate space.
+```coffee
+@x = 10
+```
 
 ### @y
 Vertical position of the element within the *parent's* coordinate space. Note the difference between this and the scale/skew properties, which work on the *local* coordinate space.
-
+```coffee
+@y += @speed
+```
 
 <br>
 # Default Scope
