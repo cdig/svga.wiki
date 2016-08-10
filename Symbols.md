@@ -42,7 +42,7 @@ This Symbol will automatically match any element with `"Line"` in the instance n
 
 HydraulicLine instances start out with a default pressure of 0, and automatically turn black in schematic mode by setting `@pressure = Pressure.black`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
 
-Warning: Setting @stroke or @fill on a HydraulicLine will break @pressure. This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
+Also, be sure to take heed of this [HydraulicLine Warning](Scopes#hydraulicline-warning).
 
 <br>
 ### HydraulicField
