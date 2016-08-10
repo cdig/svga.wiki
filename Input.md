@@ -35,7 +35,7 @@ Input elm,
 These events are all mutually exclusive. For instance, `move` will not fire when a `drag` occurs. That said, here are some edge cases to watch out for:
 
 ### Move Events on Touch Devices
-The `move` and `moveOther` events don't ever fire on touch input, but `moveIn` and `moveOut` do. When the user taps a element, and then taps outside the element, the button will fire a `moveOut` event on the second tap. Here's what that'd look like:
+The `move` and `moveOther` events don't ever fire on touch input (obviously), but `moveIn` and `moveOut` might (be sure to test). Why? When the user taps a element, and then taps outside the element, the element might fire a `moveOut` event on the second tap. Here's what that'd look like:
 
 ```
 # User presses down on the element with their finger
@@ -51,11 +51,13 @@ downOther
 upOther
 ```
 
+Again, be sure to test. This behaviour may have changed due to recent revisions to Input.
+
+### TouchMove Performance
+In order to make dragOut, dragIn, and a bunch of related events work on touch devices, we need to do a DOM query on every single `touchmove`. Also, Input doesn't currently do any event delegation, so we might end up doing a metric ton of queries per `touchmove`. This.. uhh... *might* be terrible for perf? It'll be super-important to keep an eye on this.
+
 ### Up Before Click
 The `click` and `miss` events fire *after* the `up` and `upOther` events.
 
 ### ClickOutside? MissOutside?
 If you can think of good names for the inverse of `click` and `miss` — that is, a click that starts outside and then either ends outside or ends inside — then we can also add those events.
-
-### TouchMove Performance
-In order to make dragOut, dragIn, and a bunch of related events work on touch devices, we need to do a DOM query on every single `touchmove`. Also, Input doesn't currently do any event delegation, so we might end up doing a metric ton of queries per `touchmove`. This.. uhh... *might* be terrible for perf? It'll be super-important to keep an eye on this.
