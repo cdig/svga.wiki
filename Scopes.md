@@ -115,11 +115,11 @@ These deal with a Scope's place in your scene graph (that is, the hierarchy of s
 
 | Name | What It Does |
 |--------- |------------- |
-| @children | An array of child scopes. It might be empty, but never null. |
-| @element | The SVG graphic element corresponding to this scope. Useful for debugging. |
-| @id | This is the instance name of the scope. Useful for debugging. |
-| @parent | The parent of this scope, if it has one. Null if it doesn't. |
-| @root | The root scope, from which all* other scopes descend. |
+| [@children](#children) | An array of child scopes. It might be empty, but never null. |
+| [@element](#element) | The SVG graphic element corresponding to this scope. Useful for debugging. |
+| [@id](#id) | This is the instance name of the scope. Useful for debugging. |
+| [@parent](#parent) | The parent of this scope, if it has one. Null if it doesn't. |
+| [@root](#root) | The root scope, from which all* other scopes descend. |
 
 **Well, most. There are exceptions, but you won't encounter them until you get into some more [advanced topics](#Okay-but-why-have-Scope-at-all?).*
 
@@ -131,23 +131,23 @@ These properties add all the behaviour that makes scopes useful. These are the p
 
 | Name | Quick Description (if it isn't obvious) |
 |--------- |------------- |
-| @alpha | Transparency |
-| @dash | Sets the dash pattern of lines |
-| @debug | A selection of debug tools |
-| @fill | Solid color |
-| @hide | Run a fade-out animation |
-| @linearGradient | Set a linear gradient fill |
-| @pressure | Set the color using standard pressure numbers |
-| @radialGradient | Set a circular gradient fill |
-| @rotation | The angle of rotation in degrees |
-| @scale | Set scaleX and scaleY to the same value |
-| @scaleX | Horizontal scale in the local space |
-| @scaleY | Vertical scale in the local space |
-| @show | Run a fade-in animation |
-| @stroke | Line color |
-| @text | Set the textContent of a child `<text>` or `<tspan>` element. |
-| @x | Horizontal position in the parent space |
-| @y | Vertical position in the parent space |
+| [@alpha](#alpha) | Transparency |
+| [@dash](#dash) | Sets the dash pattern of lines |
+| [@debug](#debug) | A selection of debug tools |
+| [@fill](#fill) | Solid color |
+| [@hide](#hide) | Run a fade-out animation |
+| [@linearGradient](#linearGradient) | Set a linear gradient fill |
+| [@pressure](#pressure) | Set the color using standard pressure numbers |
+| [@radialGradient](#radialGradient) | Set a circular gradient fill |
+| [@rotation](#rotation) | The angle of rotation in degrees |
+| [@scale](#scale) | Set scaleX and scaleY to the same value |
+| [@scaleX](#scaleX) | Horizontal scale in the local space |
+| [@scaleY](#scaleY) | Vertical scale in the local space |
+| [@show](#show) | Run a fade-in animation |
+| [@stroke](#stroke) | Line color |
+| [@text](#text) | Set the textContent of a child `<text>` or `<tspan>` element. |
+| [@x](#x) | Horizontal position in the parent space |
+| [@y](#y) | Vertical position in the parent space |
 
 ## Property Details
 
