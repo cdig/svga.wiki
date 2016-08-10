@@ -184,7 +184,7 @@ The point is created as a child of the current scope. Thus, creating a simple de
 A reference to the SVG DOM element that this scope was matched/created with. It's highly recommended that you *never* do anything using this property, since reading or writing the DOM is a major source of cross-browser and performance problems. If you have a situation where you need direct access to the element for a scope, talk to Ivan and he'll point you to the right tool to use or, if you need to do something especially crazy, get you started with the [advanced tools](SVG).
 
 ### @fill
-Set/get the fill color.
+Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 
 ### @hide
 ```coffee
@@ -203,6 +203,9 @@ The parent scope contains this scope as a child. Be careful using @parent, since
 
 ### @pressure
 Set the fill or stroke color (depending on the Symbol) based on a standard [[Pressure]] number. When read, gives the most recently used pressure value.
+
+#### HydraulicLine Warning
+Warning: Setting @stroke or @fill on a HydraulicLine will break @pressure. This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
 
 ### @radialGradient
 Set the fill color to a radial gradient. This feature has been temporarily disabled, but should be back very soon.
@@ -229,7 +232,7 @@ Vertical scale, local to the coordinate space of the element.
 `@show` is a function that runs a fade-in animation on the element, taking it from the current alpha up to 1. The default duration is 1 second, but a custom duration can be given as an argument.
 
 ### @stroke
-Set/get the fill color.
+Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 
 ### @text
 If this scope's element contains a `<text>` or `<tspan>` element, this property will let you set the text content of that element.
