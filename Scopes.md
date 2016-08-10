@@ -124,8 +124,14 @@ These deal with a Scope's place in your scene graph (that is, the hierarchy of s
 
 **Well, most. There are exceptions, but you won't encounter them until you get into some more [advanced topics](#Okay-but-why-have-Scope-at-all?).*
 
-### Child Scope ID Properties
-In addition to the above scene graph properties, a scope property will be added with the [id](#-id) of each child scope, so you can access it by name. This mirrors the behaviour in Flash for accessing child symbols using their instance name.
+### Child IDs
+In addition to the above scene graph properties, a scope property will be added with the name (aka [id](#-id)) of each child scope, so you can access it directly from the parent. This mirrors the behaviour in Flash for accessing child symbols using their instance name.
+
+In this example, we're accessing two child scopes by name, and then setting the `x` on those scopes.
+```coffee
+@leftSpring.x = 0
+@rightSpring.x = 100
+```
 
 <br>
 ## Effect Properties
