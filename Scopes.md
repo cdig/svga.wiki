@@ -196,7 +196,23 @@ Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hyd
 A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash. If two (or more) siblings have the same instance name, we'll add an incrementing number to the end of the ID, so that each sibling has its own ID.
 
 ### @linearGradient
-Set the fill color to a linear gradient. This feature has been temporarily disabled, but should be back very soon.
+Sets the fill color to a linear gradient. In the simplest form, you call it as a function, giving it a list of colors to use as stops.
+```coffee
+@linearGradient "red", "green"
+```
+The colors will be evenly spaced, so if you use three colors there will be one at the start, one in the middle, and one at the end. You can use any valid CSS2 colors.
+```coffee
+@linearGradient "#F00", "teal", "rgb(200,100,0)"
+```
+CSS3 colors won't work, sadly — that includes rgba and hsl.
+
+You can also add an angle of rotation at the end.
+```coffee
+@linearGradient "red", "orange", "yellow", 90
+```
+The default angle is 0, which makes a horizontal gradient. 90 creates a vertical gradient. You can use any value in between 0 and 90. Sure, you could also use values above 90 or below 0, but the behaviour is unusual.
+
+You don't have any control over the size and position of the gradient. It is stretched across the entirety of the element. So however big your element is.. that's how big the gradient will be.
 
 ### @parent
 The parent scope contains this scope as a child. Be careful using @parent, since parents are initialized after children. Thus, using @parent inside the setup hook function is probably dangerous. In normal situations (see note under [@root](#-root)), if you call @parent.parent.parent.parent... eventually you'll reach the @root. @root.parent is null, so be careful.
@@ -208,7 +224,29 @@ Set the fill or stroke color (depending on the Symbol) based on a standard [[Pre
 Warning: Setting @stroke or @fill on a HydraulicLine will break @pressure. This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
 
 ### @radialGradient
-Set the fill color to a radial gradient. This feature has been temporarily disabled, but should be back very soon.
+Set the fill color to a radial gradient. In the simplest form, you call it as a function, giving it a list of colors to use as stops.
+```coffee
+@linearGradient "red", "green"
+```
+The colors will be evenly spaced and follow a center-to-outside order, so if you use three colors there will be one in the center, one in between, and one at the outside edge. You can use any valid CSS2 colors.
+```coffee
+@linearGradient "#F00", "teal", "rgb(200,100,0)"
+```
+CSS3 colors won't work, sadly — that includes rgba and hsl.
+
+You can also add a radius.
+```coffee
+@linearGradient "red", "orange", "yellow", 0.3
+```
+The default radius is 0.5, which makes the gradient just large enough to fill the bounding box of the element. The is stretched to evenly cover the element, so if your element is rectangular then the gradient will be an oval.
+
+In the next more-advanced form, you specify both the radius and position of the gradient.
+```coffee
+@linearGradient "red", "orange", "yellow", r: 0.5, cx: 0, cy: 0.5
+```
+In this form, you add three properties to the end of the function call: `r`, `cx` and `cy`. The default value for each is 0.5. `r` is the radius value as described above. `cx` and `cy` set the center position for the gradient. Values range from 0 to 1 (since gradient positions/sizes are normalized to the size of the element), but you might be able to specify values outside that range for extra weird effects.
+
+The radial gradient isn't actually a oval — it's a conic (remember high school math?) — and there are additional properties you can set to manipulate the angle of the cone as it intersects with the plane of your element, creating parabolic gradients of varying steepness. This is super advanced, and if you want to do this you should talk to Ivan, but it's totally possible just by specifying the right properties when calling the radialGradient function.
 
 ### @root
 The very top of the scope tree. Corresponds to the `#root` element (advanced note: this is not the same as `document.rootElement`). All scopes generated from the Flash-exported SVG file will have a reference to this root scope. Scopes created in other places (eg: GUI, dynamic drawings) might have a null root property, depending.
