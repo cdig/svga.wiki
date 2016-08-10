@@ -3,8 +3,9 @@
 >Take "Input", (Input)->
 >```
 
-Input offers normalized Mouse and Touch event handling. Use it like this.
+Input offers normalized Mouse and Touch event handling. This is a low-level tool, intended for advanced use only. It's strongly recommended that this tool not be used directly in content, for a number of reasons (perf, discoverability, cross-browser quirks, etc). When it doubt, ask Ivan.
 
+For cases where this tool should be used (eg: when [making a new Control](Making-Controls), here's how you'd use it.
 ```coffee
 Input elm,
   down: ()-> console.log "down"
