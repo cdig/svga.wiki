@@ -14,7 +14,7 @@ Input elm,
 ```
 
 <br>
-# Supported Handlers
+# Handlers
 Because there are so many different input states you might want to respond to, Input offers a ton of events that you can attach a handler to. Here's a table showing all the different events, and what state transition (indicated with **a->b**) they each represent.
 
 Event Name   |   Button         |   Position |   Location  | Changed  | Touch?
@@ -36,13 +36,13 @@ miss         | **up->down->up** | **p->p'**  | **in->out** | multiple | yes
 
 These events are all mutually exclusive. For instance, `move` will not fire when a `drag` occurs.
 
+<br>
 # State Object
 Each Input handler is given the event object dispatched by the browser for the current event, plus a state object. The state object holds a ton of useful data about the state that has been built-up over the entirety of the current interaction. To see what this map contains, check the source code.
 
 <br>
 # Quirks & Bjorks
-
-Here are some edge cases to watch out for:
+Here's some stuff to think about.
 
 ### Move Events on Touch Devices
 The `move` and `moveOther` events don't ever fire on touch input (obviously), but `moveIn` and `moveOut` might (be sure to test). Why? When the user taps a element, and then taps outside the element, the element might fire a `moveOut` event on the second tap. Here's what that'd look like:
