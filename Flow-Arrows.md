@@ -27,7 +27,7 @@ An arrows instance contains several layers. In order from outer to inner:
 2. one or more **segments**, encompassing...
 3. individual **arrow** objects.
 
-Both the arrows instance and the segments support all the [instance properties](#instance-properties) listed below. That is, you can adjust the flow for an entire arrows instance (and everything it contains), or just for one segment within it. To figure out the name of a segment, mouse over a flow arrow and look in the browser console to see the name.
+Both the arrows instance and the segments support all the [instance properties](#instance-properties) listed below. That is, you can adjust the flow for an entire arrows instance (and everything it contains), or just for one segment within it. To figure out the name of a segment, mouse over an arrow and look in the browser console.
 
 <br>
 ## Instance Properties
