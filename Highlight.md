@@ -1,6 +1,6 @@
 > ### Power ---------• Ease
 >```coffee
->Take "Pressure", (Pressure)->
+>Take "Highlight", (Highlight)->
 >```
 
 The Highlight tool creates a group of elements light up when you tap or hover any one of the elements.
