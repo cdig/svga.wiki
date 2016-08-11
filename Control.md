@@ -39,3 +39,11 @@ Control.slider
   change: (v)=> ...
 ```
 A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1. The width of the slider thumb is based on the length of the name. The track width expands to fill the width of the Control Panel.
+
+If you'd like to start the slider at a specific position, use the `value` property.
+```coffee
+Control.slider
+  name: "The Label"
+  value: 0.5
+  change: (v)=> ...
+```
