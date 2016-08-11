@@ -39,7 +39,7 @@ Once all the scope objects have been built, SVGA will run the `setup: ()->` func
 After all your scopes are ready, SVGA will run through a similar process to set up the GUI. It activates a few subsystems, like Flow Arrows and Controls.
 
 #### Controls
-When your scope was set up, you may have added a few `Control` instances. The Controls system now builds GUI elements for them. These work very similarly to the element->symbol->scope process described above. Control SVG graphics and symbol code is created in a separate project. When Gulp compiles your SVGA it injects the graphics and code from that project into your SVG, so that they're readily available.
+When your scope was set up, you may have added a few `Control` instances. The [Controls](Control) system now builds GUI elements for them, adds input handlers, and places them above your content.
 
 #### Finished
 The scopes and GUI have been built. SVGA starts running a requestAnimationFrame loop to drive your code, and finally sets the SVG graphic to be visible on screen.
