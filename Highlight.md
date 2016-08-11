@@ -1,1 +1,19 @@
-Highlight
+> ### Power ---------• Ease
+>```coffee
+>Take "Pressure", (Pressure)->
+>```
+
+The Highlight tool creates a group of elements light up when you tap or hover any one of the elements.
+
+```coffee
+Highlight @child1, @child2
+```
+
+You can use it to light up a Control instance, too.
+
+```coffee
+button = Control.button name: "Button" ...
+Highlight button, @child1, @child2
+```
+
+The Highlight attaches a few [[Input]] handlers to the scopes (or raw elements) you provide, and scans for any nested `<path>`s or `<rect>`s. The nested paths or rects will be given an animated gradient stroke on hover, and then restored to their original stroke after.
