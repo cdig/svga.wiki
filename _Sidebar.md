@@ -7,6 +7,7 @@ Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Conten
 * [[v2 to v3 Upgrade Guide]]
 * [[How SVGA Works]]
 * [[Feature Status]]
+* [[Deploy]]
 
 ### Basic
 * [[Symbols]]
