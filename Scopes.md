@@ -144,6 +144,8 @@ These properties add all the behaviour that makes scopes useful. These are the p
 | [@debug](#debug) | Value | A selection of debug tools |
 | [@fill](#fill) | Value | Solid color |
 | [@hide](#hide) | Function | Run a fade-out animation |
+| [@initialHeight](#initialHeight) | Value | The height of the element when the animation started |
+| [@initialWidth](#initialWidth) | Value | The width of the element when the animation started |
 | [@linearGradient](#linearGradient) | Function | Set a linear gradient fill |
 | [@pressure](#pressure) | Value | Set the color using standard pressure numbers |
 | [@radialGradient](#radialGradient) | Function | Set a circular gradient fill |
@@ -225,6 +227,22 @@ A cleaned-up version of the instance name, or a dynamically generated name if th
 console.log @id
 ```
 The [DOM `SCOPE` attribute](#dom) is the ID, making it easy to tell which scope corresponds with which element.
+
+
+<br>
+### @initialHeight
+See initialWidth:
+
+<br>
+### @initialWidth
+This gives you the width of the element, as it was when the animation first started. Unlike the `width` value in Flash, the `initialWidth` value is not updated as you transform the element and its children.
+```coffee
+console.log @initialWidth
+console.log @initialHeight
+@scaleX = 2
+console.log @initialWidth # Same as before
+```
+The reason that this value is not updated is that computing the size of an element requires either reading from the DOM (which is slow) or doing matrix math (which is hard).
 
 <br>
 ### @linearGradient
