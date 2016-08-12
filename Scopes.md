@@ -246,27 +246,27 @@ The reason that this value is not updated is that computing the size of an eleme
 
 <br>
 ### @linearGradient
-Sets the fill color to a linear gradient. In the simplest form, you call it as a function, giving it a list of colors to use as stops.
+Sets the fill color to a linear gradient. In the simplest form, you call it as a function, giving it an angle of rotation and a list of colors to use as stops.
 ```coffee
-@linearGradient "red", "green"
+@linearGradient 0, "red", "green"
 ```
-You can also convert hydraulic pressure values to colour values for use in your gradient.
+You can also use hydraulic pressure values, and they'll automatically be converted to the right color.
 ```
-@chokeSection.linearGradient Pressure(@pilotLeft.pressure), Pressure(@chokeB2.pressure)
+@chokeSection.linearGradient 0, @pilotLeft.pressure, @chokeB2.pressure
 ```
 The colors will be evenly spaced, so if you use three colors there will be one at the start, one in the middle, and one at the end. You can use any valid CSS2 colors.
 ```coffee
-@linearGradient "#F00", "teal", "rgb(200,100,0)"
+@linearGradient 90, "#F00", "teal", "rgb(200,100,0)", @suctionLine.pressure
 ```
 CSS3 colors won't work, sadly — that includes rgba and hsl.
 
-You can also add an angle of rotation at the end.
+More about that angle of rotation...
 ```coffee
-@linearGradient "red", "orange", "yellow", 90
+@linearGradient 90, "red", "orange", "yellow"
 ```
-The default angle is 0, which makes a horizontal gradient. 90 creates a vertical gradient. You can use any value in between 0 and 90. Sure, you could also use values above 90 or below 0, but the behaviour is unusual.
+0 makes a horizontal gradient, 90 makes a vertical gradient. You can use any value in between 0 and 90. Sure, you could also use values above 90 or below 0, but the behaviour is unusual.
 
-You don't have any control over the size and position of the gradient. It is stretched across the entirety of the element. So however big your element is.. that's how big the gradient will be.
+You generally don't have any control over the size and position of the gradient. It is stretched across the entirety of the element. So however big your element is.. that's how big the gradient will be. (Though legend tells of a secret way to manually control the size and position...)
 
 #### Gotchas
 If you put a gradient on an element, and the element disappears, it might be because the element had 0 width or 0 height (eg: a perfectly vertical or horizontal line). If this happens, you'll need to get Ivan's help. There's totally a workaround for this, but it's a bit complicated.
@@ -296,28 +296,28 @@ Set the fill color to a radial gradient. In the simplest form, you call it as a 
 ```coffee
 @radialGradient "red", "green"
 ```
-The colors will be evenly spaced and follow a center-to-outside order, so if you use three colors there will be one in the center, one in between, and one at the outside edge. You can use any valid CSS2 colors.
-```coffee
-@radialGradient "#F00", "teal", "rgb(200,100,0)"
+You can also use hydraulic pressure values, and they'll automatically be converted to colors.
 ```
-CSS3 colors won't work, sadly — that includes rgba and hsl.
+@chokeSection.radialGradient @pilotLeft.pressure, @chokeB2.pressure
+```
 
-You can also convert hydraulic pressure values to colour values for use in your gradient.
+The colors will be evenly spaced and follow a center-to-outside order, so if you use three colors there will be one in the center, one in between, and one at the outside edge.
+```coffee
+@radialGradient "#F00", "rgb(200,100,0)", @pumpLine.pressure
 ```
-@chokeSection.radialGradient Pressure(@pilotLeft.pressure), Pressure(@chokeB2.pressure)
-```
+You can use any valid CSS2 colors. CSS3 colors won't work, sadly — that includes rgba and hsl.
 
 You can also add a radius.
 ```coffee
-@radialGradient "red", "orange", "yellow", 0.3
+@radialGradient r: 0.5, "red", "orange", "yellow"
 ```
-The default radius is 0.5, which makes the gradient just large enough to fill the bounding box of the element. The is stretched to evenly cover the element, so if your element is rectangular then the gradient will be an oval.
+The default radius is 0.5, which makes the gradient just large enough to fill the bounding box of the element. The gradient is stretched to evenly cover the element, so if your element is rectangular then the gradient will be an oval.
 
 In the next more-advanced form, you specify both the radius and position of the gradient.
 ```coffee
-@radialGradient "red", "orange", "yellow", r: 0.5, cx: 0, cy: 0.5
+@radialGradient r: 0.5, cx: 0, cy: 0.5, "red", "orange", "yellow"
 ```
-In this form, you add three properties to the end of the function call: `r`, `cx` and `cy`. The default value for each is 0.5. `r` is the radius value as described above. `cx` and `cy` set the center position for the gradient. Values range from 0 to 1 (since gradient positions/sizes are normalized to the size of the element), but you might be able to specify values outside that range for extra weird effects.
+In this form, you add three properties to the start of the function call: `r`, `cx` and `cy`. The default value for each is 0.5. `r` is the radius value as described above. `cx` and `cy` set the center position for the gradient. Values range from 0 to 1 (since gradient positions/sizes are normalized to the size of the element), but you might be able to specify values outside that range for extra weird effects.
 
 #### Gotchas
 If you put a gradient on an element, and the element disappears, it might be because the element had 0 width or 0 height (eg: a perfectly vertical or horizontal line). If this happens, you'll need to get Ivan's help. There's totally a workaround for this, but it's a bit complicated.
