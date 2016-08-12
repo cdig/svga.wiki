@@ -3,7 +3,7 @@
 >Take "Highlight", (Highlight)->
 >```
 
-The Highlight tool creates a group of elements that light up when you tap or hover any one of them.
+The Highlight tool creates a group of elements that light up when you tap or hover any one of them. The highlight effect is shown for a few seconds, then turns itself off.
 
 ```coffee
 Highlight @child1, @child2
