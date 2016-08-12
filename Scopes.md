@@ -144,15 +144,15 @@ These properties add all the behaviour that makes scopes useful. These are the p
 | [@debug](#debug) | Value | A selection of debug tools |
 | [@fill](#fill) | Value | Solid color |
 | [@hide](#hide) | Function | Run a fade-out animation |
-| [@initialHeight](#initialHeight) | Value | The height of the element when the animation started |
-| [@initialWidth](#initialWidth) | Value | The width of the element when the animation started |
-| [@linearGradient](#linearGradient) | Function | Set a linear gradient fill |
+| [@initialHeight](#initialheight) | Value | The height of the element when the animation started |
+| [@initialWidth](#initialwidth) | Value | The width of the element when the animation started |
+| [@linearGradient](#lineargradient) | Function | Set a linear gradient fill |
 | [@pressure](#pressure) | Value | Set the color using standard pressure numbers |
-| [@radialGradient](#radialGradient) | Function | Set a circular gradient fill |
+| [@radialGradient](#radialgradient) | Function | Set a circular gradient fill |
 | [@rotation](#rotation) | Value | The angle of rotation in degrees |
 | [@scale](#scale) | Value | Set scaleX and scaleY to the same value |
-| [@scaleX](#scaleX) | Value | Horizontal scale in the local space |
-| [@scaleY](#scaleY) | Value | Vertical scale in the local space |
+| [@scaleX](#scalex) | Value | Horizontal scale in the local space |
+| [@scaleY](#scaley) | Value | Vertical scale in the local space |
 | [@show](#show) | Function | Run a fade-in animation |
 | [@stroke](#stroke) | Value | Line color |
 | [@text](#text) | Value | Set the textContent of a child `<text>` or `<tspan>` element. |
