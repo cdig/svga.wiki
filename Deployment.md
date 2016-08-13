@@ -1,4 +1,4 @@
-When you're just finishing work on an SVGA, here are the things you'll want to do and double-check to ensure the user has the best learning experience.
+When you're just finishing work on an SVGA, here are the things you'll want to do and double-check to ensure the user has the best learning experience, and to ensure you're not breaking any of the technical rules for LBS content.
 
 <br>
 # Quality Assurance
