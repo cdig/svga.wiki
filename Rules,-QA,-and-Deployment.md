@@ -1,12 +1,14 @@
 When you're just finishing work on an SVGA, here are the things you'll want to do and double-check to ensure the user has the best learning experience, and to ensure you're not breaking any of the technical rules for LBS content.
 
-> Rule: No deployed SVGA may be larger than 500kb
+<br>
+# Rules
+> File Size: No deployed SVGA may be larger than 500kb
 
-> Rule: No deployed SVGA may drop below 5 FPS on the office iPad.
+> Performance: No deployed SVGA may drop below 5 FPS on the office iPad.
 
-> Rule: No touchable element may be smaller than 48 pixels on a side.
+> Touch Size: No touchable element may be smaller than 48 pixels on a side.
 
-> Rule: All touchable elements must be obviously touchable.
+> Touch Affordance: All touchable elements must be obviously touchable.
 
 <br>
 # Quality Assurance
