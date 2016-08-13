@@ -3,17 +3,17 @@ When you're just finishing work on an SVGA, here are the things you'll want to d
 <br>
 # Rules
 
-#### File Size
+### File Size
 No deployed SVGA may be larger than 500kb. [More info](#help-my-svga-is-too-big).
 
-#### Performance
+### Performance
 No deployed SVGA may drop below 5 FPS on the office iPad. [More info](#help-my-svga-is-too-slow).
 
-#### Touch Size
+### Touch Size
 No touchable element may be smaller than 48 pixels on a side. [More info](Input#restrictions-on-touch-input).
 
-#### Touch Affordance
-All touchable elements must be obviously touchable. [More info](Input#restrictions-on-touch-input)
+### Touch Affordance
+All touchable elements must be obviously touchable. [More info](Input#restrictions-on-touch-input).
 
 <br>
 # Quality Assurance
