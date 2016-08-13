@@ -33,7 +33,7 @@ Stop gulp, then run `gulp deploy`. The command will run for a second or two, the
 There are some very powerful optimizations that can be applied to your project, but they reshape your code beyond all recognition. If gulp were applying these optimizations all the time, then whenever you hit an error the message would be totally nonsensical. So instead, we have the optimizations off while you work so that you get more helpful errors, and then you run this command when you've finished work and are ready to deploy.
 
 <br>
-# Do Not Pass Go
+# Do Not Collect $200
 If your SVGA is breaking the rules, here are some recommendations for how to fix it.
 
 ### Help: My SVGA is Too Slow
