@@ -20,7 +20,7 @@ These rules aren't arbitrary — they're thoroughly researched. They also err o
 # Quality Assurance
 In addition to the above rules, here are a few things to check or do just before you put a fork in your SVGA.
 
-1. Spend a bit of time playing with your SVGA on the iPad *and* on the Windows touchscreen. It should be as easy to figure-out when using touch as it is when using a mouse. Chances are good that by the time you next update this animation, the majority of people will be using it on a touchscreen (if not a smartphone).
+1. Spend a bit of time playing with your SVGA on the iPad *and* on the Windows touchscreen — the way they each work is quite a bit different. Your SVGA should be as easy to figure-out when using touch as it is when using a mouse. Chances are good that by the time you next update this animation, the majority of people will be using it on a touchscreen (if not a smartphone).
 1. Remove all `console.log` statements.
 1. Run `gulp deploy`, detailed below.
 1. Follow the [Deploy](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle#pre-deploy) steps in the Content Lifecycle.
