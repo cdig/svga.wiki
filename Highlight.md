@@ -22,5 +22,5 @@ If a given element (or any descendant) has a stroke or fill, then when the highl
 ## Rules
 Please keep in mind the [restrictions on touch input](Input#restrictions-on-touch-input).
 
-### Exception
+#### Exceptions
 So long as each highlight group has at least one element that is obviously touchable and large enough to touch, then the entire group gets a pass. It's only when the entire group is untouchably small, or does not have an obviously touchable element, that the group is violating the restrictions.
