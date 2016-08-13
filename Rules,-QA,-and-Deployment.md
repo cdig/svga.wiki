@@ -1,6 +1,6 @@
 <br>
 # Rules
-If you deploy an SVGA that breaks these rules, you will be asked to remove it from LBS until it is fixed.
+If you deploy an SVGA that breaks these rules, you'll be asked to pull it from LBS until it's fixed.
 
 ### File Size
 No deployed SVGA may be larger than 500kb. [More info](#help-my-svga-is-too-big).
