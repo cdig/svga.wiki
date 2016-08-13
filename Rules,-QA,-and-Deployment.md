@@ -4,7 +4,7 @@ When you're just finishing work on an SVGA, here are the things you'll want to d
 # Rules
 
 ### File Size
-No deployed SVGA may be larger than 600kb. [More info](#help-my-svga-is-too-big).
+No deployed SVGA may be larger than 500kb. [More info](#help-my-svga-is-too-big).
 
 ### Performance
 No deployed SVGA may drop below 5 FPS on the office iPad. [More info](#help-my-svga-is-too-slow).
@@ -25,7 +25,7 @@ These rules aren't arbitrary — they're thoroughly researched. They also err o
 1. While playing with your animation on the office iPad, keep an eye on the FPS indicator in the top left. If it ever drops below 10 FPS, your animation is too complex and should be simplified. **If it drops below 5 FPS at all, it is not fit for deployment to LBS and must be simplified.** No exceptions.
 1. Remove all `console.log` statements.
 1. Run `gulp deploy`, detailed below.
-1. After running `gulp deploy`, check the size of the .svg file in your public folder. **It must be less than 600kb**. Animations which are greater than 600kb are not fit for deployment to LBS and must be simplified. No exceptions.
+1. After running `gulp deploy`, check the size of the .svg file in your public folder. **It must be less than 500kb**. Animations which are greater than 500kb are not fit for deployment to LBS and must be simplified. No exceptions.
 
 ### Help: My SVGA is Too Slow
 Ivan can help by analyzing the graphic and code and telling you which aspects should be simplified. (It's a good idea to reach out to me as early in the process as possible, since I might be able to find places in the framework where a bit of extra performance can be squeezed out, freeing you from the pain of redoing your art or code).
