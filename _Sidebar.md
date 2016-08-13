@@ -8,7 +8,7 @@ Jump to [SVGA Starter](https://github.com/cdig/svga-starter)
 * [[v2 to v3 Upgrade Guide]]
 * [[How SVGA Works]]
 * [[Feature Status]]
-* [[Deploy]]
+* [[Rules, QA, and Deployment]]
 
 ### Basic
 * [[Symbols]]
