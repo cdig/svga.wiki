@@ -54,8 +54,9 @@ You can easily gauge this size visually by looking at a button in the Control Pa
 
 There are a thousand ways to do this, and if you spend any amount of time playing around in the iOS user interface you'll see a ton of great examples. What you will not see is a giant arrow labeled "Tap Here", pointing to the interactive element. That paradigm is bad; let's not do that. If you have a choice between...
 * making something look like a real world object, but in a way that doesn't make it obviously touchable, and
-* making something look like a standard GUI element like a button or slider
-you must choose the latter. It's not good enough to pick the former, and then add some textual annotation that tells the user what to do.
+* making something look like a standard GUI element like a button or slider...
+
+...you must choose the latter. It's not good enough to pick the former, and then add some textual annotation that tells the user what to do.
 
 
 <br>
