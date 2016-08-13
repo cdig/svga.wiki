@@ -47,7 +47,9 @@ Each Input handler is given the event object dispatched by the browser for the c
 ### Size
 **Elements must be 48 pixels wide and tall, or greater, in order to be reliably tappable.**
 
-You can easily gauge this size visually by looking at a button in the Control Panel, which will be 48 pixels tall. In addition to making an element greater than 48 units wide and tall, you should also leave a bit of extra space around the element so that the user is less likely to accidentally interact with the wrong element. 
+You can easily gauge this size visually by looking at a button in the Control Panel, which will be 48 pixels tall. In addition to making an element greater than 48 units wide and tall, you should also leave a bit of extra space around the element so that the user is less likely to accidentally interact with the wrong element.
+
+Highlight elements are granted a [slight exception](Highlight#exceptions) to this rule.
 
 ### Affordance
 **The correct way to teach the user that a GUI element is interactive is by making it look like it will respond when touched.**
@@ -58,6 +60,7 @@ There are a thousand ways to do this, and if you spend any amount of time playin
 
 ...you must choose the latter. It's not good enough to pick the former, and then add some textual annotation that tells the user what to do.
 
+Highlight elements are granted a [slight exception](Highlight#exceptions) to this rule.
 
 <br>
 # Quirks & Bjorks
