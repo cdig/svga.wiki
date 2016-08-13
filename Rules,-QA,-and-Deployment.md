@@ -21,7 +21,7 @@ These rules aren't arbitrary — they're thoroughly researched. They also err o
 In addition to the above rules, here are a few things to check or do just before you put a fork in your SVGA.
 
 1. Spend a bit of time playing with your SVGA on the iPad *and* on the Windows touchscreen — the way they each work is quite a bit different. Your SVGA should be as easy to figure out when using touch as it is when using a mouse. Chances are good that by the time you next update this animation, the majority of people will be using it on a touchscreen (if not a smartphone).
-1. Remove all `console.log` statements.
+1. Remove your `console.log` statements. They have a slight performance cost, and they make it harder for Ivan to work on other systems in and around your content.
 1. Run `gulp deploy`, detailed below.
 1. Follow the [Deploy](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle#pre-deploy) steps in the Content Lifecycle.
 
@@ -40,4 +40,4 @@ If your SVGA is breaking the rules, here are some recommendations for how to fix
 Ivan can help by analyzing the graphic and code and telling you which aspects should be simplified. (It's a good idea to reach out to me as early in the process as possible, since I might be able to find places in the framework where a bit of extra performance can be squeezed out, freeing you from the pain of redoing your art or code). That said, the most likely culprit is a lot of visually small elements that contain an excessive amount of geometric detail. Be on the lookout for tiny rounded shapes that could be drawn more simply. Flash does a poor job of generating efficient SVG files, so the sooner you switch to Illustrator the better.
 
 ### Help: My SVGA is Too Big
-Ivan can help by analyzing the graphic, telling you which elements should be simplified. Perhaps Flash included some extra junk in your SVG file that can be stripped out entirely. Perhaps there's a graphical effect you've drawn by hand that could be more efficiently be generated dynamically at runtime. That said, the most likely culprit is a lot of visually small elements that contain an excessive amount of geometric detail. Be on the lookout for tiny rounded shapes that could be drawn more simply.
+First, make sure you're measuring the size of the SVG in your public folder *after* running `gulp deploy`. If you're still over the 500kb limit, Ivan can help by analyzing the graphic, telling you which elements should be simplified. Perhaps Flash included some extra junk in your SVG file that can be stripped out entirely. Perhaps there's a graphical effect you've drawn by hand that could be more efficiently be generated dynamically at runtime. That said, the most likely culprit is a lot of visually small elements that contain an excessive amount of geometric detail. Be on the lookout for tiny rounded shapes that could be drawn more simply.
