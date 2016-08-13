@@ -4,10 +4,14 @@ When you're just finishing work on an SVGA, here are the things you'll want to d
 
 > Rule: No deployed SVGA may drop below 5 FPS on the office iPad.
 
+> Rule: No touchable element may be smaller than 48 pixels on a side.
+
+> Rule: All touchable elements must be obviously touchable.
+
 <br>
 # Quality Assurance
 
-1. Make sure your Highlights and any custom GUI elements conform to the (restrictions on touch input)[Input#restrictions-on-touch-input].
+1. Make sure your Highlights and any custom GUI elements conform to the [restrictions on touch input](Input#restrictions-on-touch-input).
 1. Spend a bit of time playing with your SVGA on the iPad *and* on the Windows touchscreen. It should be as easy to figure-out when using touch as it is when using a mouse. Chances are good that by the time you next update this animation, the majority of people will be using it on a touchscreen (if not a smartphone).
 1. While playing with your animation on the office iPad, keep an eye on the FPS indicator in the top left. If it ever drops below 10 FPS, your animation is too complex and should be simplified. **If it drops below 5 FPS at all, it is not fit for deployment to LBS and must be simplified.** No exceptions.
 1. Remove all `console.log` statements.
