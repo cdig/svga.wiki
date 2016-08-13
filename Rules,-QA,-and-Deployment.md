@@ -2,7 +2,7 @@ When you're just finishing work on an SVGA, here are the things you'll want to d
 
 <br>
 # Rules
-> File Size: No deployed SVGA may be larger than 500kb
+> File Size: No deployed SVGA may be larger than 500kb.
 
 > Performance: No deployed SVGA may drop below 5 FPS on the office iPad.
 
