@@ -44,7 +44,7 @@ Each Input handler is given the event object dispatched by the browser for the c
 <br>
 # Restrictions on Touch Input
 
-#### Size
+### Size
 **Elements must be 48 pixels wide and tall, or greater, in order to be reliably tappable.**
 
 You can easily gauge this size visually by looking at a button in the Control Panel, which will be 48 pixels tall. In addition to making an element greater than 48 units wide and tall, you should also leave a bit of extra space around the element so that the user is less likely to accidentally interact with the wrong element. 
