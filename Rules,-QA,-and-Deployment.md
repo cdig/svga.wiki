@@ -15,6 +15,7 @@ All touchable elements must be obviously touchable. [More info](Input#restrictio
 ### Touch Size
 No touchable element may be smaller than 48 pixels on a side. [More info](Input#restrictions-on-touch-input).
 
+These rules aren't arbitrary — they're thoroughly researched. They also err on the side of being too lenient. If we really wanted to ensure a *passably good* user experience, then (eg) the minimum frame rate would be 15 FPS. If you author content that comes right up to the line on these rules, your content is going to be technically unusable for a portion of our customers. If you deploy an SVGA that breaks these rules, it will be pulled from LBS.
 
 <br>
 # Quality Assurance
