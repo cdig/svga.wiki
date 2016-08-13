@@ -2,7 +2,7 @@ When you're just finishing work on an SVGA, here are the things you'll want to d
 
 > Rule: No deployed SVGA may be larger than 500kb
 
-> Rule: No deployed SVGA may drop below 5FPS on the office iPad.
+> Rule: No deployed SVGA may drop below 5 FPS on the office iPad.
 
 <br>
 # Quality Assurance
