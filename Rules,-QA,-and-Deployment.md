@@ -3,16 +3,16 @@
 If you deploy an SVGA that breaks these rules, you'll be asked to pull it from LBS until it's fixed.
 
 ### File Size
-No deployed SVGA may be larger than 500kb. [More info](#help-my-svga-is-too-big).
+> No deployed SVGA may be larger than 500kb. [More info](#help-my-svga-is-too-big).
 
 ### Performance
-No deployed SVGA may drop below 5 FPS on the office iPad. [More info](#help-my-svga-is-too-slow).
+> No deployed SVGA may drop below 5 FPS on the office iPad. [More info](#help-my-svga-is-too-slow).
 
 ### Touch Affordance
-All touchable elements must be obviously touchable. [More info](Input#restrictions-on-touch-input).
+> All touchable elements must be obviously touchable. [More info](Input#restrictions-on-touch-input).
 
 ### Touch Size
-No touchable element may be smaller than 48 pixels on a side. [More info](Input#restrictions-on-touch-input).
+> No touchable element may be smaller than 48 pixels on a side. [More info](Input#restrictions-on-touch-input).
 
 These rules aren't arbitrary — they're thoroughly researched. They also err on the side of being lenient. If we really wanted to ensure a *passably good* user experience, then (eg) the minimum frame rate would be 15 FPS. If you author content that comes right up to the line on these rules, your content is going to be unusable for a portion of our customers.
 
