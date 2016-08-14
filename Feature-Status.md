@@ -5,10 +5,10 @@ Here's a breakdown of features that are still in flux.
 * Schematic/Animate
 * Mimic
 * Pause
+* TopBar with Settings and Help
 
 <br>
 ## 💬 Might be in v3 eventually, pending feedback and R&D.
-* TopBar with Settings and Help
 * SVGA compilation inside cd-module
 
 <br>
@@ -16,7 +16,7 @@ Here's a breakdown of features that are still in flux.
 * POI
 * BOM
 * Picture-to-Symbol
-* custom Arrows
+* Custom flow arrow symbols
 
 <br>
 ## ☠️ Gone & probably not coming back.
