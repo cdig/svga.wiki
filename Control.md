@@ -40,8 +40,10 @@ First, you create the selector element.
 solSelector = Control.selector
   name: "Active Solenoid"
 ```
-The name is an optional label that will be placed above the button. Just omit that property if you don't want it.
-
+The name is an optional label that will be placed above the button. Just omit that property if you don't want it:
+```coffee
+blankSelector = Control.selector()
+```
 Next, you add any number of modes that the selector can be in. It's recommended that you have three or four modes total. For two modes, you should use a toggle button (coming soon). More than four modes, you'll run out of space — talk to Ivan to figure out what to do in this case.
 
 In this example, we add three modes.
