@@ -44,15 +44,3 @@ With Nav enabled, the animation will move and scale your graphic to fit within t
 nav: false
 ```
 With Nav disabled, the animation use the bounds established by your stage size in Flash, zoomed to fit as large as possible in the viewport. If there is extra height available, the upper and lower edges will be expanded. If there is extra width available, the left and right edges will be expanded. No cropping or aspect-distortion will occur.
-
-<br>
-## TopBar
-```coffee
-topBar: true
-```
-With this enabled, the SVGA will show the LBS-standard TopBar.
-<br><br>
-```coffee
-topBar: false
-```
-The SVGA will not show the LBS-standard TopBar.
