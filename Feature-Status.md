@@ -5,7 +5,8 @@ Here's a breakdown of features that are still in flux.
 * Schematic/Animate
 * Mimic
 * Pause
-* TopBar with Settings and Help
+* User-adjustable background color
+* Pressure color chart
 
 <br>
 ## 💬 Might be in v3 eventually, pending feedback and R&D.
@@ -20,6 +21,7 @@ Here's a breakdown of features that are still in flux.
 
 <br>
 ## ☠️ Gone & probably not coming back.
+* TopBar
 * Masks
 * Filters
 * Days of yore
