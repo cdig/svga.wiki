@@ -85,8 +85,10 @@ upOther
 
 Again, be sure to test. This behaviour may have changed due to recent revisions to Input.
 
-### TouchMove Performance
-In order to make dragOut, dragIn, and a bunch of related events work on touch devices, we need to do a DOM query on every single `touchmove`. Also, Input doesn't currently do any event delegation, so we might end up doing a metric ton of queries per `touchmove`. This.. uhh... *might* be terrible for perf? It'll be super-important to keep an eye on this.
+### TouchMove Queries
+In order to make dragOut, dragIn, and a bunch of related events work on touch devices, we need to do a DOM query on every single `touchmove`. To make this not *utterly* terrible, we restrict the behaviour of dragIn to only apply to the element that was initially tapped. During the first touchMove, we determine which element is being tapped, and "capture" that element. On subsequent moves, we only do the DOM query on that element. This means you *can* tap, dragOut of the element, then dragIn to the same element, and then (say) release for a click. This means you *cannot* tap, and then dragIn to some other element — that element's dragIn callback just won't fire.
+
+This behaviour is only minimally tested, and might not be optimal, so beware of bugs and undocumented recent revisions to Input.
 
 ### Up Before Click
 The `click` and `miss` events fire *after* the `up` and `upOther` events.
