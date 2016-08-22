@@ -35,6 +35,7 @@ Jump to [SVGA Starter](https://github.com/cdig/svga-starter)
 * [[Making Controls]]
 * [[Scope Processors]]
 * [[Dynamic Drawing]]
+* [[SVG CSS Properties]]
 <br><br>
 * [[Input]]
 * [[KeyMe]]
