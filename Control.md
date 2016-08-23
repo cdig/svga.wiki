@@ -34,7 +34,7 @@ A visual divider between sections of the control panel. No behaviour.
 <br>
 ### Push Button
 ```coffee
-Control.button
+Control.pushButton
   name: "The Label"
   on: ()=> ...
   off: ()=> ...
