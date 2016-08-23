@@ -32,6 +32,16 @@ Control.divider()
 A visual divider between sections of the control panel. No behaviour.
 
 <br>
+### Push Button
+```coffee
+Control.button
+  name: "The Label"
+  on: ()=> ...
+  off: ()=> ...
+```
+A button that runs a function when pressed down, and then another function when released.
+
+<br>
 ### Selector
 A segmented button-like element that can be placed in one of several modes. Kinda like a radio input.
 
