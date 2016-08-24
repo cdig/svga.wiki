@@ -2,8 +2,8 @@ Here's a breakdown of features that are still in flux.
 
 <br>
 ## ✅ Will be in v3, not ready yet.
-* Schematic/Animate
-* Pause
+* Schematic/Animate mode
+* Pause mode
 * User-adjustable background color
 * Pressure color chart
 * Schematic info / revision
