@@ -16,3 +16,6 @@ RAF myFn, true
 By passing `true` as the second argument, you are asking RAF to just ignore duplicate back-to-back calls with the same function. This is useful if you don't know whether the same function might be given to RAF in two different places in the system, or if a higher-frequency event (like mousemove) might try to add a callback to RAF multiple times before RAF has a chance to run.
 
 RAF isn't particularly useful outside of low-level system code, so you'll probably want to take a look at [[Tick]] instead.
+
+### Low-level details for nerds
+https://medium.com/@paul_irish/requestanimationframe-scheduling-for-nerds-9c57f7438ef4#.58jg7eqr5
