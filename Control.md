@@ -13,6 +13,11 @@ These controls are the *only* permitted form of interaction with an animation. T
 In the examples below, you'll see `()=>`, which is a special form of function in CoffeeScript known as a "bound function". You need to use bound functions with controls, or else `@` will not work correctly inside the function.
 
 <br>
+# Setting Up A Control
+If you want to use a Control, your Take statement must, at minimum, take Symbol and Control.
+`Take ["Symbol", "Control"], (Symbol, Control)->`
+
+<br>
 # Types of Control
 
 <br>
