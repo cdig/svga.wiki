@@ -16,7 +16,7 @@ Control.slider name: "Volume",   change: (v)=> @arrows.volume = v
 In the example above, `@arrows` is an **arrows instance**. `@line` will be referred to as the **arrows container**, and it will be used as the parent scope of the arrows instance.
 
 ### markerBox
-If there is a markerBox anywhere inside the arrows container, this indicates that you are using invisible lines. When you call setup, the system will remove all the children of the arrows container. One gotcha: make sure you use the arrows container when you call `FlowArrows`, otherwise you might find that portions of your schematic suddenly disappear — if you're using a markerBox, then the arrows container should contain only invisible lines and the markerBox.
+If there is a markerBox anywhere inside the arrows container, this indicates that you are using invisible lines, and the system will hide all children of the arrows container. One gotcha: make sure you use the right arrows container when you call `FlowArrows`, otherwise you might find that portions of your schematic suddenly disappear — if you're using a markerBox, then the arrows container should contain only invisible lines and the markerBox.
 
 <br>
 ## Instance Hierarchy
