@@ -27,7 +27,7 @@ In addition to the above rules, here are a few things to check or do just before
 
 <br>
 # Gulp Deploy
-Stop gulp, then run `gulp deploy`. The command will run for a second or two, then finish unceremoniously. The .svg file in your public folder will now be around 30% smaller than it was before!
+Stop gulp, then run `gulp deploy`. The command will run for a second or two, then finish unceremoniously. The file in your public folder will now be around 30% smaller than it was before! It'll have a `.min.html` extension, so that you know it's been "minified" by the deploy process.
 
 ### Why?
 There are some very powerful optimizations that can be applied to your project, but they reshape your code beyond all recognition. If gulp were applying these optimizations all the time, then whenever you hit an error the message would be totally nonsensical. So instead, we have the optimizations off while you work so that you get more helpful errors, and then you run this command when you've finished work and are ready to deploy.
