@@ -351,14 +351,14 @@ Sets the value for both scaleX and scaleY to the given value. When read, gives t
 
 <br>
 ### @scaleX
-Horizontal scale, local to the coordinate space of the element.
+Horizontal scale. Scaling is *local* to the coordinate space of the element, so if you rotate the element, the scale direction will rotate as well.
 ```coffee
 @scaleX = 2
 ```
 
 <br>
 ### @scaleY
-Vertical scale, local to the coordinate space of the element.
+Vertical scale. Scaling is *local* to the coordinate space of the element, so if you rotate the element, the scale direction will rotate as well.
 ```coffee
 @scaleY = 1/@scaleX # Squash & stretch anyone?
 ```
@@ -386,14 +386,14 @@ If this scope's element contains a `<text>` or `<tspan>` element, this property 
 
 <br>
 ### @x
-Horizontal position of the element within the *parent's* coordinate space. Note the difference between this and the scale/skew properties, which work on the *local* coordinate space.
+Horizontal position of the element within the *parent's* coordinate space. Note the difference between this and the scale properties, which work on the *local* coordinate space. The difference being that scale is affected by the element's rotation, position is not.
 ```coffee
 @x = 10
 ```
 
 <br>
 ### @y
-Vertical position of the element within the *parent's* coordinate space. Note the difference between this and the scale/skew properties, which work on the *local* coordinate space.
+Vertical position of the element within the *parent's* coordinate space. Note the difference between this and the scale properties, which work on the *local* coordinate space. The difference being that scale is affected by the element's rotation, position is not.
 ```coffee
 @y += @speed
 ```
