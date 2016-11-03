@@ -379,13 +379,9 @@ Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hyd
 
 <br>
 ### @text
-If this scope's element contains a `<text>` or `<tspan>` element, this property will let you set the text content of that element.
+If this scope's element contains a `<text>` or `<tspan>` element, this property will let you set the text content of that element. Just place some text inside the text field before exporting the SVG.
 ```coffee
 @text = "I am Excellent!"
-```
-Make sure to use a dynamic text box in flash and give it an instance name. Place text inside the box before exporting the SVG otherwise it won't export with the `<t-span>`. Example:
-```coffee
-@gauge.text = @thePressure + " PSI"
 ```
 
 <br>
