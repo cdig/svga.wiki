@@ -139,6 +139,7 @@ These properties add all the behaviour that makes scopes useful. These are the p
 
 | Name | Type | Quick Description (if it isn't obvious) |
 |----------|-----|--------------|
+| [@align](#align) | Value | Text alignment for the .text property |
 | [@alpha](#alpha) | Value | Transparency |
 | [@dash](#dash) | Function | Sets the dash pattern of lines |
 | [@debug](#debug) | Value | A selection of debug tools |
@@ -163,6 +164,10 @@ If a property is a Value type, you'll set it with `=`. If a property is a Functi
 
 <br>
 ## Property Details
+
+<br>
+### @align
+This property lets you set text alignment, like so: `@align = "center"`. Valid values are `"left"`, `"center"`, and `"right"`. Like the [text](#text) property, this only works if the current element contains a `<text>` or `<tspan>`.
 
 <br>
 ### @alpha
