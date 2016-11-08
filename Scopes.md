@@ -389,6 +389,8 @@ If this scope's element contains a `<text>` or `<tspan>` element, this property 
 @text = "I am Excellent!"
 ```
 
+See also: [align](#align)
+
 <br>
 ### @x
 Horizontal position of the element within the *parent's* coordinate space. Note the difference between this and the scale properties, which work on the *local* coordinate space. The difference being that scale is affected by the element's rotation, position is not.
