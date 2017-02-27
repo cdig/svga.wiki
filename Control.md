@@ -29,7 +29,7 @@ Control.button
 ```
 A button that runs a function when clicked/tapped. The width of the button is based on the length of the name.
 
-If you are using click to toggle a boolean (@something = !@something), you have to set a timeout for iOS as click fires 2 events immediately undoing the change of state:
+If you are using the button to toggle a boolean (@something = !@something), you have to set a timeout for iOS as click fires 2 events immediately undoing the change of state:
 ```coffee
 blocked = false
 Control.button
