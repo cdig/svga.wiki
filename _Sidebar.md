@@ -16,6 +16,7 @@ Jump to [SVGA Starter](https://github.com/cdig/svga-starter)
 <br><br>
 * [[Config]]
 * [[Control]]
+* [[Ease]]
 * [[Flow Arrows]]
 * [[Highlight]]
 * [[Pressure]]
