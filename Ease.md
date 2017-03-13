@@ -13,7 +13,9 @@ Take "Ease", (Ease)->
   Ease.linear(5, 0, 10, 0, 100) # The result will be 50
 ```
 
-There's a bunch of other easing functions you can read about here: https://github.com/cdig/ease
+For full docs go here: https://github.com/cdig/ease
+
+## Ramp
 
 There's one special easing function unique to SVGA, for easing from one value to another at a certain rate.
 
