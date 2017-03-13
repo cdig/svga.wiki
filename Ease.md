@@ -9,7 +9,7 @@ They take in a number somewhere between A and B, and remap that number to the sa
 
 ```coffee
 Take "Ease", (Ease)->
-# Ease.linear(@input, inputMin, inputMax, outputMin, outputMax)
+# Ease.linear(input, inputMin, inputMax, outputMin, outputMax)
   Ease.linear(5, 0, 10, 0, 100) # The result will be 50
 ```
 
