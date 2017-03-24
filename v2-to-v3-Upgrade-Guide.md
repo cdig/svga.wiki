@@ -7,6 +7,7 @@ The goals of the v3 upgrade:
 
 
 <br>
+
 # Pack Your Bags
 ### Upgrade Node
 First, make sure you're running the [current version of Node](https://github.com/cdig/lunchboxsessions/wiki/Upgrading-Node). You only need to do this once.
@@ -24,6 +25,7 @@ Next, we'll run The v2 Daily Command. Triple-click to select the entire line, co
 
 
 <br>
+
 # Preflight Checks
 A good place to start the manual portion of the upgrade process is in the FLA. Here is a list of things you'll need to delete, redraw, or tweak.
 
@@ -47,6 +49,7 @@ You don't need to worry about the size of the Stage. You don't need to worry abo
 
 
 <br>
+
 # Takeoff
 
 ### Breaking Changes
@@ -69,6 +72,7 @@ If the upgrade completes successfully, gulp will run, a browser window will open
 
 
 <br>
+
 # Contents May Have Shifted
 The first place to check is the browser console. You might see some warnings. You might see some errors. If you see an error message with some `^^^` upward pointing arrowheads, that means to look at the line directly above the error for additional context. For instance, if a particular element is related to an error, it'll be logged directly above the error message. This makes it a lot easier to explore the context of an error message, without dipping into advanced features like the debugger.
 
@@ -163,6 +167,7 @@ If you have `@element` or `@thing.element` anywhere in your code, you'll need to
 One case where you might see direct `element` access is if you have `element.style` somewhere in your code. For instance, `@thing.element.style["stroke-dasharray"] = "6 6"`. Be on the lookout!
 
 <br>
+
 # Enjoy Your Stay
 Hopefully your animation is working nicely again. If not, please talk to Ivan so that he can help you get it all working and then update this guide accordingly.
 
