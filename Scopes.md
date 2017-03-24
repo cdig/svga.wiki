@@ -1,6 +1,7 @@
 *The second argument is its description, and after that is a very old town full of witch legends.* <br> - [The Doom that Came to Puppet](http://thedoomthatcametopuppet.tumblr.com)
 
 <br>
+
 # Basic Explanation
 A **Scope** is an object that represents a single instance of a [Symbol](Symbols). It contains functions and data, and is directly connected to a single graphic element in the SVG.
 
@@ -34,6 +35,7 @@ Take ["Symbol"], (Symbol)->
 
 
 <br>
+
 # Hook Functions
 There are a few special names you can use when declaring a function on the scope. The SVG Activity framework will call these functions in particular circumstances, if they exist. We refer to these functions as "hooks" because they let you _attach_ some custom code to a particular part of the framework, kinda like the framework has little hooks that you can hang your code from. To use these hooks, just create a scope function with the correct name. See `setup: ()->` in the example above. All of these are totally optional — you don't need to use any of them.
 
@@ -46,6 +48,7 @@ There are a few special names you can use when declaring a function on the scope
 | [tick](#tick) | Called every frame, with options to turn it off and on. |
 
 <br>
+
 ### @animate
 ```coffee
 animate: (time, dt)->
@@ -55,6 +58,7 @@ Called every frame while the SVGA is in animateMode. The function will be given 
 For a more advanced note about `animate`, see the subsection below named [Don't Try This At Home](#Don-t-Try-This-At-Home), since it applies to both `animate` and `tick`.
 
 <br>
+
 ### @setup
 ```coffee
 setup: ()->
@@ -62,6 +66,7 @@ setup: ()->
 Children will be setup before their parents. Therefore, it's safe to refer to your children, but not your parents.
 
 <br>
+
 ### @tick
 ```coffee
 tick: (time, dt)->
@@ -105,12 +110,14 @@ update: ()-> ... # This code will run twice per frame! Very bad.
 ```
 
 <br>
+
 # Magic Properties
 The scope includes a few properties automatically. We call them "magic" because they just _magically appear_ on the scope — you don't need to do anything to include them.
 
 We'll look at them in two groups.
 
 <br>
+
 ## Scene Graph Properties
 These deal with a Scope's place in your scene graph (that is, the hierarchy of scopes that mirrors the hierarchy of elements in your SVG).
 
@@ -134,6 +141,7 @@ In this example, we're accessing two child scopes by name, and then setting the 
 ```
 
 <br>
+
 ## Effect Properties
 These properties add all the behaviour that makes scopes useful. These are the properties you'll use to manipulate your SVG graphics and produce animation.
 
@@ -163,17 +171,21 @@ These properties add all the behaviour that makes scopes useful. These are the p
 If a property is a Value type, you'll set it with `=`. If a property is a Function type, you'll call it (or access a sub-property). See the examples for more examples and usage info.
 
 <br>
+
 ## Property Details
 
 <br>
+
 ### @align
 This property lets you set text alignment, like so: `@align = "center"`. Valid values are `"left"`, `"center"`, and `"right"`. Like the [text](#text) property, this only works if the current element contains a `<text>` or `<tspan>`.
 
 <br>
+
 ### @alpha
 You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is the same as `@alpha = 0`, and `@alpha = true` is the same as `@alpha = 1`. When you read the value, it'll always be a number, but because of [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)/[falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) this is probably fine for all common use cases (eg: you can say `if @alpha`, you don't need to say `if @alpha > 0`). When the alpha value is 0, the element will be automatically removed from the DOM, and then reinserted when the value is non-zero. This *probably* has a net-positive effect on performance (it depends how often you're doing it, since there's a small cost each time).
 
 <br>
+
 ### @children
 An array of child scopes inside the current scope. You shouldn't ever make changes to this array, but it's fine to loop over it and do something with each child.
 
@@ -184,6 +196,7 @@ for child in @children
 ```
 
 <br>
+
 ### @dash
 The `dash` function sets a dashed pattern on any lines in this scope.
 ```coffee
@@ -193,6 +206,7 @@ The `dash` function sets a dashed pattern on any lines in this scope.
 ```
 
 <br>
+
 ### @debug
 A collection of tools that is useful for debugging symbols. Currently there's just `point`, but we'll have more tools here in the future.
 
@@ -208,10 +222,12 @@ r = @debug.point "#0FF" # Colored points are useful when tracking several values
 The point is created as a child of the current scope. Thus, creating a simple debug point is a great way to see where your origin point is at runtime. When you move, scale, and rotate your scope, the point transforms with it (because it's a child). Make as many points as you need, give them colors to tell them apart, and move them around as needed.
 
 <br>
+
 ### @element
 A reference to the SVG DOM element that this scope was matched/created with. It's highly recommended that you *never* do anything using this property, since reading or writing the DOM is a major source of cross-browser and performance problems. If you have a situation where you need direct access to the element for a scope, talk to Ivan and he'll point you to the right tool to use or, if you need to do something especially crazy, get you started with the [advanced tools](SVG).
 
 <br>
+
 ### @fill
 Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 ```coffee
@@ -219,6 +235,7 @@ Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hyd
 ```
 
 <br>
+
 ### @hide
 ```coffee
 @hide 1
@@ -226,6 +243,7 @@ Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hyd
 `@hide` is a function that runs a fade-out animation on the element, taking it from the current alpha down to 0. The default duration is 1 second, but a custom duration can be given as an argument.
 
 <br>
+
 ### @id
 A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash. If two (or more) siblings have the same instance name, we'll add an incrementing number to the end of the ID, so that each sibling has its own ID.
 ```coffee
@@ -235,10 +253,12 @@ The [DOM `SCOPE` attribute](#dom) is the ID, making it easy to tell which scope 
 
 
 <br>
+
 ### @initialHeight
 See initialWidth:
 
 <br>
+
 ### @initialWidth
 This gives you the width of the element, as it was when the animation first started. Unlike the `width` value in Flash, the `initialWidth` value is not updated as you transform the element and its children.
 ```coffee
@@ -250,6 +270,7 @@ console.log @initialWidth # Same as before
 The reason that this value is not updated is that computing the size of an element requires either reading from the DOM (which is slow) or doing matrix math (which is hard).
 
 <br>
+
 ### @linearGradient
 Sets the fill color to a linear gradient. In the simplest form, you call it as a function, giving it an angle of rotation and a list of colors to use as stops.
 ```coffee
@@ -277,6 +298,7 @@ You generally don't have any control over the size and position of the gradient.
 If you put a gradient on an element, and the element disappears, it might be because the element had 0 width or 0 height (eg: a perfectly vertical or horizontal line). If this happens, you'll need to get Ivan's help. There's totally a workaround for this, but it's a bit complicated.
 
 <br>
+
 ### @parent
 The parent scope contains this scope as a child. Be careful using @parent, since parents are initialized after children. Thus, using @parent inside the setup hook function is probably dangerous. In normal situations (see note under [@root](#-root)), if you call @parent.parent.parent.parent... eventually you'll reach the @root. @root.parent is null, so be careful.
 
@@ -285,6 +307,7 @@ The parent scope contains this scope as a child. Be careful using @parent, since
 ```
 
 <br>
+
 ### @pressure
 Set the fill or stroke color (depending on the Symbol) based on a standard [[Pressure]] number. When read, gives the most recently used pressure value.
 
@@ -296,6 +319,7 @@ Set the fill or stroke color (depending on the Symbol) based on a standard [[Pre
 Warning: Setting @stroke or @fill on a HydraulicLine will break @pressure. This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
 
 <br>
+
 ### @radialGradient
 Set the fill color to a radial gradient. In the simplest form, you call it as a function, giving it a list of colors to use as stops.
 ```coffee
@@ -331,6 +355,7 @@ If you put a gradient on an element, and the element disappears, it might be bec
 The radial gradient isn't actually a oval — it's a conic (remember high school math?) — and there are additional properties you can set to manipulate the angle of the cone as it intersects with the plane of your element, creating parabolic gradients of varying steepness. This is super advanced, and if you want to do this you should talk to Ivan, but it's totally possible just by specifying the right properties when calling the radialGradient function.
 
 <br>
+
 ### @root
 The very top of the scope tree. Corresponds to the `#root` element (advanced note: this is not the same as `document.rootElement`). All scopes generated from the Flash-exported SVG file will have a reference to this root scope. Scopes created in other places (eg: GUI, dynamic drawings) might have a null root property, depending.
 
@@ -347,6 +372,7 @@ Set/get the element's angle of rotation in degrees.
 ```
 
 <br>
+
 ### @scale
 Sets the value for both scaleX and scaleY to the given value. When read, gives the average of scaleX and scaleY.
 
@@ -355,6 +381,7 @@ Sets the value for both scaleX and scaleY to the given value. When read, gives t
 ```
 
 <br>
+
 ### @scaleX
 Horizontal scale. Scaling is *local* to the coordinate space of the element, so if you rotate the element, the scale direction will rotate as well.
 ```coffee
@@ -362,6 +389,7 @@ Horizontal scale. Scaling is *local* to the coordinate space of the element, so 
 ```
 
 <br>
+
 ### @scaleY
 Vertical scale. Scaling is *local* to the coordinate space of the element, so if you rotate the element, the scale direction will rotate as well.
 ```coffee
@@ -369,6 +397,7 @@ Vertical scale. Scaling is *local* to the coordinate space of the element, so if
 ```
 
 <br>
+
 ### @show
 ```coffee
 @show 1
@@ -376,6 +405,7 @@ Vertical scale. Scaling is *local* to the coordinate space of the element, so if
 `@show` is a function that runs a fade-in animation on the element, taking it from the current alpha up to 1. The default duration is 1 second, but a custom duration can be given as an argument.
 
 <br>
+
 ### @stroke
 Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 ```coffee
@@ -383,6 +413,7 @@ Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hyd
 ```
 
 <br>
+
 ### @text
 If this scope's element contains a `<text>` or `<tspan>` element, this property will let you set the text content of that element. Just place some text inside the text field before exporting the SVG.
 ```coffee
@@ -392,6 +423,7 @@ If this scope's element contains a `<text>` or `<tspan>` element, this property 
 See also: [align](#align)
 
 <br>
+
 ### @x
 Horizontal position of the element within the *parent's* coordinate space. Note the difference between this and the scale properties, which work on the *local* coordinate space. The difference being that scale is affected by the element's rotation, position is not.
 ```coffee
@@ -399,6 +431,7 @@ Horizontal position of the element within the *parent's* coordinate space. Note 
 ```
 
 <br>
+
 ### @y
 Vertical position of the element within the *parent's* coordinate space. Note the difference between this and the scale properties, which work on the *local* coordinate space. The difference being that scale is affected by the element's rotation, position is not.
 ```coffee
@@ -406,6 +439,7 @@ Vertical position of the element within the *parent's* coordinate space. Note th
 ```
 
 <br>
+
 # Default Scope
 When an element in your SVG doesn't match any Symbol, it'll be given a **Default Scope** and a default instance name, something like `"child0"`. A Default Scope acts just like any other scope.
 ```coffee
@@ -414,6 +448,7 @@ When an element in your SVG doesn't match any Symbol, it'll be given a **Default
 ```
 
 <br>
+
 # DOM
 Scope instances will add one or two special attributes to their element, to make it easier to figure out where they are in the running SVG. Open the Web Inspector, and have a look at the Elements tab. Expand the `<object>`, the nested `#document`, the `<svg>`, and voila, you should see a lot of this:
 
@@ -432,6 +467,7 @@ This element didn't match any Symbol, so it received a [Default Scope](#Default-
 Note that these attributes only exist in development, and they don't show up in IE (*of course*). Don't write any code that depends on them.
 
 <br>
+
 # Okay, but, why have Scope at all?
 The concept a Scope object gives us a ton of power, because it cleanly separates the SVG graphic and the code/data that controls it. In Flash, the graphics and code were very tightly connected in a 1-to-1 relationship. This made it impossible to do some of the super-advanced things that SVGA now does.
 
