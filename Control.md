@@ -13,14 +13,17 @@ These controls are the *only* permitted form of interaction with an animation. T
 In the examples below, you'll see `()=>`, which is a special form of function in CoffeeScript known as a "bound function". You need to use bound functions with controls, or else `@` will not work correctly inside the function.
 
 <br>
+
 # Setting Up A Control
 If you want to use a Control, your Take statement must, at minimum, take Symbol and Control.
 `Take ["Symbol", "Control"], (Symbol, Control)->`
 
 <br>
+
 # Types of Control
 
 <br>
+
 ### Button
 ```coffee
 Control.button
@@ -42,6 +45,7 @@ Control.button
 ```
 
 <br>
+
 ### Divider
 ```coffee
 Control.divider()
@@ -49,6 +53,7 @@ Control.divider()
 A visual divider between sections of the control panel. No behaviour.
 
 <br>
+
 ### Push Button
 ```coffee
 Control.pushButton
@@ -59,6 +64,7 @@ Control.pushButton
 A button that runs a function when pressed down, and then another function when released.
 
 <br>
+
 ### Selector
 A segmented button-like element that can be placed in one of several modes. Kinda like a radio input.
 
@@ -94,6 +100,7 @@ We've created a variable to hold each of the three mode buttons so that they can
 The selector control is still rough. It might not work as intended. As always, just file bugs in the SVGA repo [issue tracker](https://github.com/cdig/svga/issues).
 
 <br>
+
 ### Slider
 ```coffee
 Control.slider
