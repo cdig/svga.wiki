@@ -1,4 +1,5 @@
 <br>
+
 # Rules
 If you deploy an SVGA that breaks these rules, you'll be asked to pull it from LBS until it's fixed.
 
@@ -17,6 +18,7 @@ If you deploy an SVGA that breaks these rules, you'll be asked to pull it from L
 These rules aren't arbitrary — they're thoroughly researched. They also err on the side of being lenient. If we really wanted to ensure a *passably good* user experience, then (eg) the minimum frame rate would be 15 FPS. If you author content that comes right up to the line on these rules, your content is going to be unusable for a portion of our customers.
 
 <br>
+
 # Quality Assurance
 In addition to the above rules, here are a few things to check or do just before you put a fork in your SVGA.
 
@@ -26,6 +28,7 @@ In addition to the above rules, here are a few things to check or do just before
 1. Follow the [Deploy](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle#pre-deploy) steps in the Content Lifecycle.
 
 <br>
+
 # Gulp Deploy
 Stop gulp, then run `gulp deploy`. The command will run for a second or two, then finish unceremoniously. The file in your public folder will now be around 30% smaller than it was before! It'll have a `.min.html` extension, so that you know it's been "minified" by the deploy process.
 
@@ -33,6 +36,7 @@ Stop gulp, then run `gulp deploy`. The command will run for a second or two, the
 There are some very powerful optimizations that can be applied to your project, but they reshape your code beyond all recognition. If gulp were applying these optimizations all the time, then whenever you hit an error the message would be totally nonsensical. So instead, we have the optimizations off while you work so that you get more helpful errors, and then you run this command when you've finished work and are ready to deploy.
 
 <br>
+
 # Do Not Collect $200
 If your SVGA is breaking the rules, here are some recommendations for how to fix it.
 
