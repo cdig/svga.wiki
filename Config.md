@@ -1,17 +1,20 @@
 The config file lets you customize the GUI of your SVGA, allowing you to selectively enable or disable features. Below, we'll look at each of the options in this file, what it does, and what you can do with it.
 
 <br>
+
 ## Background
 ```coffee
 background: true
 ```
 With the default `true` setting, the animation will have a grey background, and a control for adjusting the background color will be added to the GUI. 
 <br><br>
+
 ```coffee
 background: false
 ```
 By setting the background to `false`, the animation will have a static white background, suitable for embedding in a cd-module.
 <br><br>
+
 ```coffee
 background: "#0063be"
 ```
@@ -19,6 +22,7 @@ You can also use a string value to set the background to a specific color.
 
 
 <br>
+
 ## ControlPanel
 ```coffee
 Config:
@@ -34,12 +38,14 @@ The `vertical` property lets you control which layout mode to use. The `vertical
 The `x` and `y` properties, if specified, will set the position of the control panel. The values range from -1 to 1. -1 for x and y will put the panel in the top left, while 1 for x and y will put the panel in the bottom right. You can use decimal values to pull the panel a bit away from the edges/corners, if you'd like. Any exposed corners of the panel will be rounded. If you only specify one of `x` or `y`, the other will default to 0 (center). If you specify neither, the panel will position itself based on the panel layout mode — center right when using the vertical layout, and bottom center when using the horizontal layout.
 
 <br>
+
 ## Nav
 ```coffee
 nav: true
 ```
 With Nav enabled, the animation will move and scale your graphic to fit within the view, and then add GUI controls for navigation. Usage note: You should **not** enable Nav for an SVGA in a cd-module. Otherwise, users on a touch device might get stuck and not be able to scroll past it. There'll be a workaround for this in the future.
 <br><br>
+
 ```coffee
 nav: false
 ```
