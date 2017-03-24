@@ -1,4 +1,5 @@
 <br>
+
 Here's a quick summary of what SVGA does when you run The Daily Command. We skip a lot of unimportant details, naturally.
 
 ## Fetch Dev Dependencies
