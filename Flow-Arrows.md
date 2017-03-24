@@ -19,6 +19,7 @@ In the example above, `@arrows` is an **arrows instance**. `@line` will be refer
 If there is a markerBox anywhere inside the arrows container, this indicates that you are using invisible lines, and the system will hide all children of the arrows container. One gotcha: make sure you use the right arrows container when you call `FlowArrows`, otherwise you might find that portions of your schematic suddenly disappear — if you're using a markerBox, then the arrows container should contain only invisible lines and the markerBox.
 
 <br>
+
 ## Instance Hierarchy
 An arrows instance contains several layers. In order from outer to inner:
 
@@ -29,9 +30,11 @@ An arrows instance contains several layers. In order from outer to inner:
 Both the arrows instance and the segments support all the [instance properties](#instance-properties) listed below. That is, you can adjust the flow for an entire arrows instance (and everything it contains), or just for one segment within it. To figure out the name of a segment, mouse over an arrow and look in the browser console.
 
 <br>
+
 ## Instance Properties
 
 <br>
+
 ### flow
 ```coffee
 @arrows.flow = 1
@@ -39,6 +42,7 @@ Both the arrows instance and the segments support all the [instance properties](
 Adjusts the speed of arrows movement. The typical range is -1 to 1, but you can use any number. Please only use this property to convey the speed of fluid flow. Do not use this just for visual effect/emphasis — it must *mean* "rate of flow".
 
 <br>
+
 ### pressure
 ```coffee
 @arrows.pressure = Pressure.drain
@@ -46,6 +50,7 @@ Adjusts the speed of arrows movement. The typical range is -1 to 1, but you can 
 Adjusts the pressure color of the arrows. Compatible with other pressure features used throughout SVGA, including values from the [[Pressure]] tool and scope [[@pressure]] values.
 
 <br>
+
 ### visible
 ```coffee
 @arrows.visible = false
@@ -53,6 +58,7 @@ Adjusts the pressure color of the arrows. Compatible with other pressure feature
 Sets whether this arrows instance (or segment) is visible. Only boolean values are allowed (which is why this property isn't named "alpha"). If an arrows instance is invisible, all the segments within it are invisible regardless of their visibility value.
 
 <br>
+
 ### volume
 ```coffee
 @arrows.volume = 1
@@ -60,16 +66,19 @@ Sets whether this arrows instance (or segment) is visible. Only boolean values a
 Adjusts the size of the arrows, representing the volume of flow.
 
 <br>
+
 ### Deprecated
 There's also an `@arrows.scale` property, but it's deprecated in favour of `@arrows.volume`.
 
 <br>
+
 ## System Properties
 The FlowArrows system offers a number of configuration options. These options apply to any `FlowArrows` calls that come afterward, so you can use different values for different sets of arrows.
 
 That said, it's *highly* recommend that you stick to the default values. Some of these options are pretty ill-considered, and when FlowArrows was first ported from Flash it... wasn't done with a great deal of care. So the way that they work now might change (or *disappear*) in a future version. Better to ween yourself off these customizations while you can.
 
 <br>
+
 ### CONNECTED_DISTANCE
 ```coffee
 FlowArrows.CONNECTED_DISTANCE = 1
@@ -77,6 +86,7 @@ FlowArrows.CONNECTED_DISTANCE = 1
 How close must two physically-disconnected points be to be treated as part of the same line?
 
 <br>
+
 ### FADE_LENGTH
 ```coffee
 FlowArrows.FADE_LENGTH = 50
@@ -84,6 +94,7 @@ FlowArrows.FADE_LENGTH = 50
 Over how great a distance do Arrows fade in/out?
 
 <br>
+
 ### MIN_EDGE_LENGTH
 ```coffee
 FlowArrows.MIN_EDGE_LENGTH = 8
@@ -91,6 +102,7 @@ FlowArrows.MIN_EDGE_LENGTH = 8
 How long must an edge be to survive being culled?
 
 <br>
+
 ### MIN_SEGMENT_LENGTH
 ```coffee
 FlowArrows.MIN_SEGMENT_LENGTH = 200
@@ -98,6 +110,7 @@ FlowArrows.MIN_SEGMENT_LENGTH = 200
 How long must a segment be before we put arrows on it?
 
 <br>
+
 ### SCALE
 ```coffee
 FlowArrows.SCALE = 0.5 # Note: The default is now 0.5, not 1
@@ -105,6 +118,7 @@ FlowArrows.SCALE = 0.5 # Note: The default is now 0.5, not 1
 Visible size of arrows is multiplied by this value. It's not factored in to any of the other size/distance/speed values.
 
 <br>
+
 ### SPACING
 ```coffee
 FlowArrows.SPACING = 600
@@ -112,6 +126,7 @@ FlowArrows.SPACING = 600
 APPROXIMATELY how far apart should arrows be spaced? (+/-)50%
 
 <br>
+
 ### SPEED
 ```coffee
 FlowArrows.SPEED = 200
