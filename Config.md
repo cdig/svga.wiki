@@ -1,4 +1,4 @@
-The config file lets you customize the GUI of your SVGA, allowing you to selectively enable or disable features. Below, we'll look at each of the options in this file, what it does, and what you can do with it.
+The config file lets you customize some aspects of your SVGA, allowing you to selectively enable or disable features. Below, we'll look at each of the options in this file, what it does, and what you can do with it.
 
 <br>
 
