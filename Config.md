@@ -50,3 +50,26 @@ With Nav enabled, the animation will move and scale your graphic to fit within t
 nav: false
 ```
 With Nav disabled, the animation use the bounds established by your stage size in Flash, zoomed to fit as large as possible in the viewport. If there is extra height available, the upper and lower edges will be expanded. If there is extra width available, the left and right edges will be expanded. No cropping or aspect-distortion will occur.
+
+<br>
+
+## Custom Options
+```coffee
+quality: "superb"
+```
+You can add your own custom variables to the config file. To access them in your animation, you'll need to add `Mode` to your Takes. Then, in your code, you can say:
+
+```coffee
+customQuality = Mode.get "quality"
+console.log customQuality # "superb"
+```
+
+You can use this to pass in any string, number, or boolean. You can also pass these values in via the HTML where your SVGA is loaded. For instructions on that, [see here](https://github.com/cdig/lunchboxsessions/wiki/Module-Embedded-Content). If you pass in a numeric value through HTML, you might need to convert it from a string to a number. Here's the recommended way to do that (note the `+` operator in the coffeescript code):
+
+```html
+<object data="animations/my-svga.min.html" x-power-level="9001"></object>
+```
+
+```coffee
+powerLevel = +Mode.get "power-level"
+```
