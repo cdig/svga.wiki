@@ -64,7 +64,9 @@ customQuality = Mode.get "quality"
 console.log customQuality # "superb"
 ```
 
-You can use this to pass in any string, number, or boolean. You can also pass these values in via the HTML where your SVGA is loaded. For instructions on that, [see here](https://github.com/cdig/lunchboxsessions/wiki/Module-Embedded-Content). If you pass in a numeric value through HTML, you might need to convert it from a string to a number. Here's the recommended way to do that (note the `+` operator in the coffeescript code):
+You can use this to pass in any primitive value (string, number, boolean), or a nested object containing primitives. Arrays aren't supported yet, but if you need them just ask.
+
+You can also pass these values in via the HTML where your SVGA is loaded. For instructions on that, [see here](https://github.com/cdig/lunchboxsessions/wiki/Module-Embedded-Content). If you pass in a numeric value via HTML, you might need to convert it from a string to a number. Here's the recommended way to do that (note the `+` operator in the coffeescript code):
 
 ```html
 <object data="animations/my-svga.min.html" x-power-level="9001"></object>
@@ -73,3 +75,5 @@ You can use this to pass in any string, number, or boolean. You can also pass th
 ```coffee
 powerLevel = +Mode.get "power-level"
 ```
+
+In HTML, the naming convention for custom attributes is `x-lowercase-with-dashes`. You must have the `x-` prefix in your HTML, and you must _not_ have it in your coffee code when calling `Mode.get`.
