@@ -77,3 +77,5 @@ powerLevel = +Mode.get "power-level"
 ```
 
 In HTML, the naming convention for custom attributes is `x-lowercase-with-dashes`. You must have the `x-` prefix in your HTML, and you must _not_ have it in your coffee code when calling `Mode.get`.
+
+`Mode.get` will load from the HTML first, and then fall back to the config.coffee file second. If neither match, the value will be `undefined`.
