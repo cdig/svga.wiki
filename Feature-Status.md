@@ -1,8 +1,6 @@
-Here's a breakdown of features that are still in flux.
-
 <br>
 
-## 💬 Might be in SVGA eventually, pending feedback and R&D.
+## 💬 Plz
 * Schematic/Animate mode
 * Pause mode
 * User-adjustable background color
@@ -14,11 +12,4 @@ Here's a breakdown of features that are still in flux.
 * BOM
 * Picture-to-Symbol
 * Custom flow arrow symbols
-
-<br>
-
-## ☠️ Gone & probably not coming back.
-* TopBar
-* Masks
-* Filters
-* Days of yore
+* Ability to disable controls
