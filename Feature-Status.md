@@ -1,4 +1,4 @@
-### 💬 Plz
+### 💬 Desired Features
 * Schematic/Animate mode
 * Pause mode
 * User-adjustable background color
