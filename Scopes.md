@@ -55,7 +55,7 @@ animate: (time, dt)->
 ```
 Called every frame while the SVGA is in animateMode. The function will be given 2 arguments: The time in seconds since the SVGA entered animateMode, and the dt (delta time) since the previous frame. You can use these arguments to do time-based animation, as opposed to frame-based animation.
 
-For a more advanced note about `animate`, see the subsection below named [Don't Try This At Home](#don-t-try-this-at-home), since it applies to both `animate` and `tick`.
+For a more advanced note about `animate`, see the subsection below named [Don't Try This At Home](#dont-try-this-at-home), since it applies to both `animate` and `tick`.
 
 <br>
 
