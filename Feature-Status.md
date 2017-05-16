@@ -1,7 +1,7 @@
 - [ ] Schematic/Animate mode
 - [ ] Pause mode
 - [ ] User-adjustable background color
-- [ ] Pressure color chart
+- [ ] Pressure/voltage color chart
 - [ ] Schematic info / revision
 - [ ] Floating mimics
 - [ ] SVGA compilation inside cd-module
