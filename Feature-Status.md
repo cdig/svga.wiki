@@ -4,7 +4,6 @@
 - [ ] Pressure/voltage color chart
 - [ ] Schematic info / revision
 - [ ] Floating mimics
-- [ ] SVGA compilation inside cd-module
 - [ ] POI
 - [ ] BOM
 - [ ] Picture-to-Symbol
