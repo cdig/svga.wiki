@@ -1,6 +1,5 @@
-Jump to [LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)<br>
-Jump to [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle)<br>
-Jump to [SVGA Starter](https://github.com/cdig/svga-starter)
+[LBS Wiki](https://github.com/cdig/lunchboxsessions/wiki)<br>
+[Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle)<br>
 
 # [SVGA Wiki](Home)
 
