@@ -1,9 +1,12 @@
 ### SVGA WIKI
 
----
-#### This wiki has not been updated for v4
----
+<br>
 
+#### This wiki has not been updated for v4
+
+<br>
+
+#### Links To External Resources
 #### [WTFunction](http://wtfunction.surge.sh)
 
 <br><br>
