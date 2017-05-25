@@ -4,6 +4,8 @@
 ### This wiki has not been updated for v4
 ---
 
+#### [WTFunction](http://wtfunction.surge.sh)
+
 <br><br>
 You'll find a lot of pages that start with something like this:
 > ### Power ----•••••- Ease
