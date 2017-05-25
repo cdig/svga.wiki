@@ -1,7 +1,5 @@
 ### SVGA WIKI
 
-<br>
-
 #### This wiki has not been updated for v4
 
 <br>
