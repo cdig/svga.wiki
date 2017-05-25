@@ -1,4 +1,4 @@
-### Note: The SVGA wiki is in the process of being updated for v4.
+### This wiki has not been updated for v4
 
 <br><br>
 You'll find a lot of pages that start with something like this:
