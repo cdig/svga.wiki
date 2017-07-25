@@ -6,7 +6,7 @@ Jump to [cd-module Wiki](https://github.com/cdig/cd-module/wiki)<br>
 
 ### Overview
 * [[How SVGA Works]]
-* [[Feature Status]]
+* [[Things That Suck]]
 * [[Rules, QA, and Deployment]]
 
 ### Basic
