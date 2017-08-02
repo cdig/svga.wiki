@@ -13,7 +13,7 @@ Jump to [cd-module Wiki](https://github.com/cdig/cd-module/wiki)<br>
 * [[Symbols]]
 * [[Scopes]]
 <br><br>
-* [[Config]]
+* [Config & Mode](Config)
 * [[Control]]
 * [[Ease]]
 * [[Flow Arrows]]
