@@ -5,9 +5,8 @@ Jump to [cd-module](https://github.com/cdig/cd-module/wiki)<br>
 # SVGA
 
 ### Overview
-* [[How SVGA Works]]
+* [[Rules & Quality Assurance]]
 * [[Things That Suck]]
-* [[Rules, QA, and Deployment]]
 
 ### Basic
 * [[Symbols]]
