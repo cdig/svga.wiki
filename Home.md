@@ -1,6 +1,4 @@
-### SVGA v3 Developer Documentation Wiki
-
-#### Note: This wiki has not been updated for v4
+### SVGA v4.1 Developer Documentation Wiki
 
 Use the right sidebar to find your way around.
 
