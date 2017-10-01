@@ -14,6 +14,7 @@ Input elm,
 ```
 
 <br>
+
 # Handlers
 Because there are so many different input states you might want to respond to, Input offers a ton of events that you can attach a handler to. Here's a table showing all the different events, and what state transition (indicated with **a->b**) they each represent.
 
@@ -37,11 +38,13 @@ miss         | **up->down->up** | **p->p'**  | **in->out** | multiple | yes
 These events are all mutually exclusive. For instance, `move` will not fire when a `drag` occurs.
 
 <br>
+
 # State Object
 Each Input handler is given the event object dispatched by the browser for the current event, plus a state object. The state object holds a ton of useful data about the state that has been built-up over the entirety of the current interaction. To see what this map contains, check the source code.
 
 
 <br>
+
 # Restrictions on Touch Input
 
 ### Size
@@ -63,6 +66,7 @@ There are a thousand ways to do this, and if you spend any amount of time playin
 Highlight elements are granted a [slight exception](Highlight#exceptions) to this rule.
 
 <br>
+
 # Quirks & Bjorks
 Here's some stuff to think about.
 
