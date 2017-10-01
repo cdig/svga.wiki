@@ -20,8 +20,6 @@ Jump to [cd-module](https://github.com/cdig/cd-module/wiki)<br>
 * [[Pressure]]
 
 ### Intermediate
-* [[Types of Animation]]
-<br><br>
 * [[Action/Reaction]]
 * [[Gradient]]
 * [[RAF]]
