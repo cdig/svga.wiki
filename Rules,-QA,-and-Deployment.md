@@ -4,7 +4,7 @@
 If you deploy an SVGA that breaks these rules, you'll be asked to pull it from LBS until it's fixed.
 
 ### File Size
-> No deployed SVGA may be larger than 500kb. [More info](#help-my-svga-is-too-big).
+> No deployed SVGA may be larger than 800kb. [More info](#help-my-svga-is-too-big).
 
 ### Performance
 > No deployed SVGA may drop below 5 FPS on the office iPad. [More info](#help-my-svga-is-too-slow).
@@ -29,14 +29,6 @@ In addition to the above rules, here are a few things to check or do just before
 
 <br>
 
-# Gulp Deploy
-Stop gulp, then run `gulp deploy`. The command will run for a second or two, then finish unceremoniously. The file in your public folder will now be around 30% smaller than it was before! It'll have a `.min.html` extension, so that you know it's been "minified" by the deploy process.
-
-### Why?
-There are some very powerful optimizations that can be applied to your project, but they reshape your code beyond all recognition. If gulp were applying these optimizations all the time, then whenever you hit an error the message would be totally nonsensical. So instead, we have the optimizations off while you work so that you get more helpful errors, and then you run this command when you've finished work and are ready to deploy.
-
-<br>
-
 # Do Not Collect $200
 If your SVGA is breaking the rules, here are some recommendations for how to fix it.
 
@@ -44,4 +36,4 @@ If your SVGA is breaking the rules, here are some recommendations for how to fix
 Ivan can help by analyzing the graphic and code and telling you which aspects should be simplified. (It's a good idea to reach out to me as early in the process as possible, since I might be able to find places in the SVGA framework where a bit of extra performance can be squeezed out, freeing you from the pain of redoing your art or code). That said, the most likely culprit is a lot of visually small elements that contain an excessive amount of geometric detail. Be on the lookout for tiny rounded shapes that could be drawn more simply. Flash does a poor job of generating efficient SVG files, so the sooner you switch to Illustrator the better.
 
 ### Help: My SVGA is Too Big
-First, make sure you're measuring the size of the `.min.html` file created by a `gulp deploy`. If you're still over the 500kb limit, Ivan can help by analyzing the graphic and telling you which elements should be simplified. Perhaps Flash included some extra junk in your SVG file that can be stripped out entirely. Perhaps there's a graphical effect you've drawn by hand that could be more efficiently be generated dynamically at runtime. That said, the most likely culprit is a lot of visually small elements that contain an excessive amount of geometric detail. Be on the lookout for tiny rounded shapes that could be drawn more simply.
+First, make sure you're measuring the size of the `.html` file in your public folder, not the entire public folder. If you're still over the 800kb limit, Ivan can help by analyzing the graphic and telling you which elements should be simplified. Perhaps Flash included some extra junk in your SVG file that can be stripped out entirely. Perhaps your drawing operations resulted in too many messy shapes with useless bezier points. That said, the most likely culprit is a lot of visually small elements that contain an excessive amount of geometric detail. Be on the lookout for tiny rounded shapes that could be drawn more simply.
