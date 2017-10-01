@@ -8,7 +8,7 @@ Use the right sidebar to find your way around.
 #### [WTFunction](http://wtfunction.surge.sh)
 
 <br><br>
-You'll find a lot of pages that start with something like this:
+You'll find a lot of pages start with something like this:
 > ### Power ----•••••- Ease
 >```coffee
 >Take "Tween", (Tween)->
