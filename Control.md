@@ -30,17 +30,6 @@ Control.button
 ```
 A button that runs a function when clicked/tapped. The width of the button is based on the length of the name.
 
-If you are using the button to toggle a boolean (@something = !@something), you have to set a timeout for iOS, as click fires 2 events immediately undoing the change of state:
-```coffee
-blocked = false
-Control.button
-  name: "Name"
-  click: ()=>
-    return if blocked
-    blocked = true
-    setTimeout (()-> blocked = false), 100
-    # YOUR CODE....
-```
 
 <br>
 
@@ -67,7 +56,7 @@ The name is an optional label that will be placed above the button. Just omit th
 ```coffee
 blankSelector = Control.selector()
 ```
-Next, you add any number of modes that the selector can be in. It's recommended that you have three or four modes total. For two modes, you should use a toggle button (coming soon). More than four modes, you'll run out of space — talk to Ivan to figure out what to do in this case.
+Next, you add any number of modes that the selector can be in.
 
 In this example, we add three modes.
 
@@ -87,8 +76,6 @@ rightSol = solSelector.button
 ```
 We've created a variable to hold each of the three mode buttons so that they can be accessed later on (eg: if you want to add them to Highlight). This is not required. Also notice that the "None" mode is marked as active by default. It's a good idea to mark one of your modes as active.
 
-The selector control is still rough. It might not work as intended. As always, just file bugs in the SVGA repo [issue tracker](https://github.com/cdig/svga/issues).
-
 <br>
 
 ### Slider
@@ -97,7 +84,7 @@ Control.slider
   name: "The Label"
   change: (v)=> ...
 ```
-A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1. The width of the slider thumb is based on the length of the name. The track width expands to fill the width of the Control Panel.
+A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1.
 
 If you'd like to start the slider at a specific position, use the `value` property.
 ```coffee
