@@ -37,13 +37,6 @@ A button that runs a function when pressed down, and then another function when 
 
 <br>
 
-### Group
-A container for grouping controls.
-
-Not sure how it works yet.
-
-<br>
-
 ### Selector
 A segmented button-like element that can be placed in one of several modes. Kinda like a radio input.
 
