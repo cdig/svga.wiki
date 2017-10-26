@@ -6,7 +6,6 @@ Jump to [cd-module](https://github.com/cdig/cd-module/wiki)<br>
 
 ### Overview
 * [Rules & Quality Assurance](Rules-&-Quality-Assurance)
-* [[Things That Suck]]
 
 ### Basic
 * [[Symbols]]
