@@ -10,7 +10,9 @@ This page is a technical reference for everything in SVGA. Do a "find on page" i
 * [Features](#features)
   * [Dev Mode](#dev-mode)
   * [HUD](#hud)
-
+* [Deployment Requirements](#deployment-requirements)
+	* [Recommendations](#additional-recommendations)
+	* [Tips](#performance-tips)
 
 
 <br><br>
@@ -129,3 +131,56 @@ The Nodes count gives you a _rough_ indication of how complex your SVG graphic i
 
 #### FPS
 This shows you how quickly or slowly your animation is running.
+
+
+<br><br>
+
+# Deployment Requirements
+Here are the technical requirements your SVGA needs to follow in order to be fit for deployment.
+
+Please don't wait until you've finished building your animation to check this stuff.
+
+Remember, these requirements are determined based on the needs of our most disadvantaged users — people with low-end devices, people in countries with unreliable internet, people with poor eyesight or who have trouble with fine motor skills, people with limited access to computers or who are unfamiliar with technology.
+
+<br>
+
+### File Size
+> No deployed SVGA may be larger than 800kb.
+
+### Performance
+> No deployed SVGA may drop below 5 FPS on the office iPad.
+
+### Touch Affordance
+> All touchable things must be obviously touchable. [More info](#restrictions-on-touch-input).
+
+### Touch Size
+> No touchable thing may have a tap area smaller than 44 pixels on any axis. [More info](#restrictions-on-touch-input).
+
+<br>
+
+### Recommendations
+In addition to the above hard requirements, here are a few things to check or do just before you put a fork in your SVGA.
+
+1. Spend a bit of time playing with your SVGA on the iPad, on your iPhone, and on the Windows touchscreen — the way they each work is quite a bit different. Your SVGA should be as easy to figure out when using touch as it is when using a mouse.
+1. Remove your `console.log` statements. They have a slight performance cost, and they make it harder for Ivan to work on other systems in and around your content.
+
+### Tips
+
+<br>
+
+Here are some things that are known to be slow, many of which will also bloat up your SVG file and push you over that 800kb limit.
+
+* Excessive geometric detail
+	* Keep your GA graphics simple. Don't draw lots of little fiddly bits. Just convey the overall shape.
+	* If you've made a lot of edits to a shape, it probably has a lot of useless vertices, which will slow down your animation. Clean up your drawings by removing those verts, or by finding ways to avoid them in the first place, or by doing a clean redraw of a shape you poked-and-prodded into existence.
+* Transparencies
+	* Avoid these entirely. Find ways to depict the same imagery but using only opaque shapes.
+* Gradients
+	* ...though we don't know if it's the number of gradients, or the number of pixels covered by gradient.
+	* Our new art style uses gradients sparingly, so this is largely a solved problem.
+* The Way Flash Exports Stuff
+	* Flash splits shapes into a stroke shape and a fill shape, so you end up with twice as much geometry data.
+	* Flash includes a lot of random garbage data — I strip out as much as I can, but there's some unused stuff that I can't remove since I can't tell that it's safe to remove it.
+	* Flash wraps text elements with clip paths.
+	* All of this is done so that the SVG more closely matches the graphic you drew in Flash (since you can draw stuff in Flash that can't be naturally represented in an SVG).
+	* I put a lot of work into making SVGA fix these issues automatically, but I can only do so much. Future tools will be better (and we won't have to deal with Flash weirdness).
