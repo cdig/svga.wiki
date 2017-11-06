@@ -89,9 +89,39 @@ For reference...
 * `vertical` is an optional boolean that forces the control panel into one of its two orientation modes. When unset, the system decides intelligently based on the shape of the content and available space.
 * `x` and `y` set the position of the control panel. There are known issues if these properties are set. (For example, the [popover](#popover) control will not work if these are set).
 
-
 #### Config When Embedding
 If you're embedding your SVGA into a cd-module, the `x-` attributes you add to your `<object>` tag override those specified in the config file. For more info, see the cd-module docs on [SVGA Configuration](https://github.com/cdig/cd-module/wiki#svga-configuration).
+
+#### Custom Config
+You can add your own custom variables to the config file:
+
+```coffee
+quality: "superb"
+```
+
+To access them in your animation, you'll need to add `Mode` to your Takes. Then, in your code, you can say:
+
+```coffee
+customQuality = Mode.get "quality"
+console.log customQuality # "superb"
+```
+
+You can use this to pass in any primitive value (string, number, boolean), or a nested object containing primitives. Arrays aren't supported yet, but if you need them just ask.
+
+You can also pass these values in via the HTML where your SVGA is loaded. For instructions on that, [see here](https://github.com/cdig/lunchboxsessions/wiki/Module-Embedded-Content). If you pass in a numeric value via HTML, you might need to convert it from a string to a number. Here's the recommended way to do that (note the `+` operator in front of the call to `Mode`, which forces a conversion to number.):
+
+```html
+<object data="animations/my-svga.min.html" x-power-level="9001"></object>
+```
+
+```coffee
+powerLevel = +Mode.get "power-level"
+```
+
+In HTML, the naming convention for custom attributes is `x-lowercase-with-dashes`. You must have the `x-` prefix in your HTML, and you must _not_ have it in your coffee code when calling `Mode.get`.
+
+`Mode.get` will load from the HTML first, and then fall back to the config.coffee file second. If neither match, the value will be `undefined`.
+
 
 <br><br>
 
