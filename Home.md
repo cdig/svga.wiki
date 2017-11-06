@@ -12,15 +12,17 @@ This page is a technical reference for everything in SVGA. Do a "find on page" i
 
 * [Files & Folders](#files--folders)
   * [Project Structure](#project-structure)
-  * [Config](#config)
+  * [config.coffee](#config-coffee)
 * [Features](#features)
   * [Dev Mode](#dev-mode)
   * [HUD](#hud)
 * [Deployment Requirements](#deployment-requirements)
   * [Recommendations](#additional-recommendations)
-  * [Tips](#performance-tips)
+  * [Performance Tips](#performance-tips)
 * [Symbols](#symbols)
 * [Scopes](#scopes)
+* [Tips & Warnings](#tips-warnings)
+
 
 <br><br>
 
@@ -35,7 +37,7 @@ Inside your SVGA project folder, you'll find a bunch of different files and subf
 
 * The `source` folder is where you'll build your animation.
   * The only stuff that should go inside the `source` folder is stuff that's actually used by the SVGA.
-  * Files like `my-symbol-OLD-VERSION.coffee` or `notes.txt` should be stored in the `resources` folder.
+  * Files like `my-symbol-OLD-VERSION.coffee` or `notes.txt` should be stored in the `resources` folder, not the `source` folder.
 * The `resources` folder is where you'll put files that are related to the production of your animation, but aren't actually used in the animation itself.
 
 Here's a list of all the files that might appear, with brief details about what they do:
@@ -55,7 +57,7 @@ your-project-folder
 
 <br>
 
-### Config
+### config.coffee
 
 The `source/config.coffee` file gives you high-level control over some of the systems in SVGA. Here are the properties you can customize.
 
@@ -63,7 +65,7 @@ The `source/config.coffee` file gives you high-level control over some of the sy
 * `true` will show the Background slider in the settings panel, allowing the user to adjust the background color. The default will be a blue-tinted light grey, or whatever setting was last used on this computer.
 * `false` will make the background color transparent, which is useful for simple animations embedded into a cd-module.
   * For obvious reasons, this causes problems when you're using [BackgroundCover](#backgroundcover) elements.
-* You can also type in a custom color, like `#0063be`.
+* You can also use a CSS color string, like `"#0063be"`.
 
 #### settings
 * `true` will show the settings button
@@ -104,7 +106,11 @@ Dev mode can be activated in several ways:
 * When `window.config.dev` is set to `true`
   * Please don't do this. It's only for advanced debugging.
 
-Currently there's only one special feature available during development: the [HUD](#hud).
+There are a few special features available in dev mode:
+* The [HUD](#hud).
+* Symbol names and scope IDs will be shown in the web inspector elements view.
+
+<br>
 
 ### HUD
 >```coffee
@@ -171,6 +177,8 @@ In addition to the above hard requirements, here are a few things to check or do
 1. Spend a bit of time playing with your SVGA on the iPad, on your iPhone, and on the Windows touchscreen — the way they each work is quite a bit different. Your SVGA should be as easy to figure out when using touch as it is when using a mouse.
 1. Remove your `console.log` statements. They have a slight performance cost, and they make it harder for Ivan to work on other systems in and around your content.
 
+<br>
+
 ### Tips
 
 Here are some things that are known to be slow, many of which will also bloat up your SVG file and push you over that 800kb limit.
@@ -190,6 +198,7 @@ Here are some things that are known to be slow, many of which will also bloat up
   * All of this is done so that the SVG more closely matches the graphic you drew in Flash (since you can draw stuff in Flash that can't be naturally represented in an SVG).
   * I put a lot of work into making SVGA fix these issues automatically, but I can only do so much. Future tools will be better (and we won't have to deal with Flash weirdness).
 
+
 <br><br>
 
 # Symbols
@@ -206,6 +215,8 @@ A **Symbol** is the code that describes how one kind of element in your scene sh
     * coffee file: `my-symbol.coffee`
     * symbol name: `"MySymbol"`
 
+<br>
+
 ### Instance Names
 After the Symbol name, you'll see an array.
 ```coffee
@@ -219,6 +230,8 @@ Symbol "Cylinder", ["leftCylinder", "rightCylinder"], (element)->
 If you have more than one graphic element with the same instance name in Flash, they'll all be matched to this Symbol.
 (**Advanced:** If any of them are siblings, they'll be given slightly tweaked scope IDs so that they each have a unique ID.)
 
+<br>
+
 ### Built-in Symbols
 SVGA includes a few built-in symbols. These will be automatically paired up with elements in your SVG.
 
@@ -227,7 +240,7 @@ This Symbol will automatically match any element with `"Line"` in the instance n
 
 HydraulicLine instances start out with a default pressure of 0, and automatically turn black in schematic mode by setting `@pressure = Pressure.black`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
 
-Also, be sure to take heed of this [HydraulicLine Warning](#hydraulicline-warning).
+Also, be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 
 #### HydraulicField
 This Symbol will automatically match any element with `"Field"` in the instance name.
@@ -244,7 +257,7 @@ This Symbol matches any elements with the `"BackgroundCover"` instance name.
 
 It will automatically set their fill color to match the background, allowing them to be used like a mask. Beware that these elements will be transparent if the [background config option](#background) is set to `false`.
 
-<br><br>
+<br>
 
 ### Default Scope
 When an element in your SVG doesn't match any Symbol, it'll be given a **Default Scope** and a default instance name, something like `"child0"`. A Default Scope acts just like any other scope.
@@ -252,6 +265,9 @@ When an element in your SVG doesn't match any Symbol, it'll be given a **Default
 @child0.x = 20
 @child1.fill = "red"
 ```
+
+
+<br><br>
 
 # Scopes
 
@@ -282,10 +298,9 @@ Take ["Symbol"], (Symbol)->
         c.update()        # Call update() on each child scope.
 ```
 
-
 <br>
 
-# Hook Functions
+### Hook Functions
 There are a few special names you can use when declaring a function on the scope. The SVG Activity framework will call these functions in particular circumstances, if they exist. We refer to these functions as "hooks" because they let you _attach_ some custom code to a particular part of the framework, kinda like the framework has little hooks that you can hang your code from. To use these hooks, just create a scope function with the correct name. See `setup: ()->` in the example above. All of these are totally optional — you don't need to use any of them.
 
 | Name | What It Does |
@@ -298,7 +313,7 @@ There are a few special names you can use when declaring a function on the scope
 
 <br>
 
-### @animate
+#### @animate
 ```coffee
 animate: (time, dt)->
 ```
@@ -306,17 +321,13 @@ Called every frame while the SVGA is in animateMode. The function will be given 
 
 For a more advanced note about `animate`, see the subsection below named [Don't Try This At Home](#dont-try-this-at-home), since it applies to both `animate` and `tick`.
 
-<br>
-
-### @setup
+#### @setup
 ```coffee
 setup: ()->
 ```
 Children will be setup before their parents. Therefore, it's safe to refer to your children, but not your parents.
 
-<br>
-
-### @tick
+#### @tick
 ```coffee
 tick: (time, dt)->
 ```
@@ -423,19 +434,13 @@ If a property is a Value type, you'll set it with `=`. If a property is a Functi
 
 ## Property Details
 
-<br>
-
-### @align
+#### @align
 This property lets you set text alignment, like so: `@align = "center"`. Valid values are `"left"`, `"center"`, and `"right"`. Like the [text](#text) property, this only works if the current element contains a `<text>` or `<tspan>`.
 
-<br>
-
-### @alpha
+#### @alpha
 You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is the same as `@alpha = 0`, and `@alpha = true` is the same as `@alpha = 1`. When you read the value, it'll always be a number, but because of [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)/[falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) this is probably fine for all common use cases (eg: you can say `if @alpha`, you don't need to say `if @alpha > 0`). When the alpha value is 0, the element will be automatically removed from the DOM, and then reinserted when the value is non-zero. This *probably* has a net-positive effect on performance (it depends how often you're doing it, since there's a small cost each time).
 
-<br>
-
-### @children
+#### @children
 An array of child scopes inside the current scope. You shouldn't ever make changes to this array, but it's fine to loop over it and do something with each child.
 
 ```coffee
@@ -444,9 +449,7 @@ for child in @children
   child.x = 0
 ```
 
-<br>
-
-### @dash
+#### @dash
 The `dash` function sets a dashed pattern on any lines in this scope.
 ```coffee
 @dash.pilot() # Set a pilot line pattern
@@ -454,9 +457,7 @@ The `dash` function sets a dashed pattern on any lines in this scope.
 @dash "3 4 5 6" # Set a custom dash pattern
 ```
 
-<br>
-
-### @debug
+#### @debug
 A collection of tools that is useful for debugging symbols. Currently there's just `point`, but we'll have more tools here in the future.
 
 #### @debug.point
@@ -470,30 +471,22 @@ r = @debug.point "#0FF" # Colored points are useful when tracking several values
 ```
 The point is created as a child of the current scope. Thus, creating a simple debug point is a great way to see where your origin point is at runtime. When you move, scale, and rotate your scope, the point transforms with it (because it's a child). Make as many points as you need, give them colors to tell them apart, and move them around as needed.
 
-<br>
-
-### @element
+#### @element
 A reference to the SVG DOM element that this scope was matched/created with. It's highly recommended that you *never* do anything using this property, since reading or writing the DOM is a major source of cross-browser and performance problems. If you have a situation where you need direct access to the element for a scope, talk to Ivan and he'll point you to the right tool to use or, if you need to do something especially crazy, get you started with the [advanced tools](SVG).
 
-<br>
-
-### @fill
+#### @fill
 Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 ```coffee
 @fill = "#F00"
 ```
 
-<br>
-
-### @hide
+#### @hide
 ```coffee
 @hide 1
 ```
 `@hide` is a function that runs a fade-out animation on the element, taking it from the current alpha down to 0. The default duration is 1 second, but a custom duration can be given as an argument.
 
-<br>
-
-### @id
+#### @id
 A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash. If two (or more) siblings have the same instance name, we'll add an incrementing number to the end of the ID, so that each sibling has its own ID.
 ```coffee
 console.log @id
@@ -501,14 +494,10 @@ console.log @id
 The [DOM `SCOPE` attribute](#dom) is the ID, making it easy to tell which scope corresponds with which element.
 
 
-<br>
-
-### @initialHeight
+#### @initialHeight
 See initialWidth:
 
-<br>
-
-### @initialWidth
+#### @initialWidth
 This gives you the width of the element, as it was when the animation first started. Unlike the `width` value in Flash, the `initialWidth` value is not updated as you transform the element and its children.
 ```coffee
 console.log @initialWidth
@@ -518,9 +507,7 @@ console.log @initialWidth # Same as before
 ```
 The reason that this value is not updated is that computing the size of an element requires either reading from the DOM (which is slow) or doing matrix math (which is hard).
 
-<br>
-
-### @linearGradient
+#### @linearGradient
 Sets the fill color to a linear gradient. In the simplest form, you call it as a function, giving it an angle of rotation and a list of colors to use as stops.
 ```coffee
 @linearGradient 0, "red", "green"
@@ -546,66 +533,64 @@ You generally don't have any control over the size and position of the gradient.
 #### Gotchas
 If you put a gradient on an element, and the element disappears, it might be because the element had 0 width or 0 height (eg: a perfectly vertical or horizontal line). If this happens, you'll need to get Ivan's help. There's totally a workaround for this, but it's a bit complicated.
 
-<br>
-
-### @parent
+#### @parent
 The parent scope contains this scope as a child. Be careful using @parent, since parents are initialized after children. Thus, using @parent inside the setup hook function is probably dangerous. In normal situations (see note under [@root](#-root)), if you call @parent.parent.parent.parent... eventually you'll reach the @root. @root.parent is null, so be careful.
 
 ```coffee
 @x = @defPos + @parent.spacing
 ```
 
-<br>
-
-### @pressure
+#### @pressure
 Set the fill or stroke color (depending on the Symbol) based on a standard [[Pressure]] number. When read, gives the most recently used pressure value.
 
 ```coffee
 @pressure = Pressure.min
 ```
 
-#### HydraulicLine Warning
-Warning: Setting @stroke or @fill on a HydraulicLine will break @pressure. This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
+Take heed of the [HydraulicLine Warning](#hydraulicline-warning)
 
-<br>
-
-### @radialGradient
+#### @radialGradient
 Set the fill color to a radial gradient. In the simplest form, you call it as a function, giving it a list of colors to use as stops.
+
 ```coffee
 @radialGradient "red", "green"
 ```
+
 You can also use hydraulic pressure values, and they'll automatically be converted to colors.
+
 ```
 @chokeSection.radialGradient @pilotLeft.pressure, @chokeB2.pressure
 ```
 
 The colors will be evenly spaced and follow a center-to-outside order, so if you use three colors there will be one in the center, one in between, and one at the outside edge.
+
 ```coffee
 @radialGradient "#F00", "rgb(200,100,0)", @pumpLine.pressure
 ```
+
 You can use any valid CSS2 colors. CSS3 colors won't work, sadly — that includes rgba and hsl.
 
 You can also add a radius.
+
 ```coffee
 @radialGradient r: 0.5, "red", "orange", "yellow"
 ```
+
 The default radius is 0.5, which makes the gradient just large enough to fill the bounding box of the element. The gradient is stretched to evenly cover the element, so if your element is rectangular then the gradient will be an oval.
 
 In the next more-advanced form, you specify both the radius and position of the gradient.
+
 ```coffee
 @radialGradient r: 0.5, cx: 0, cy: 0.5, "red", "orange", "yellow"
 ```
+
 In this form, you add three properties to the start of the function call: `r`, `cx` and `cy`. The default value for each is 0.5. `r` is the radius value as described above. `cx` and `cy` set the center position for the gradient. Values range from 0 to 1 (since gradient positions/sizes are normalized to the size of the element), but you might be able to specify values outside that range for extra weird effects.
 
-#### Gotchas
-If you put a gradient on an element, and the element disappears, it might be because the element had 0 width or 0 height (eg: a perfectly vertical or horizontal line). If this happens, you'll need to get Ivan's help. There's totally a workaround for this, but it's a bit complicated.
+**Gotchas:** If you put a gradient on an element, and the element disappears, it might be because the element had 0 width or 0 height (eg: a perfectly vertical or horizontal line). If this happens, you'll need to get Ivan's help. There's totally a workaround for this, but it's a bit complicated.
 
-#### Advanced
-The radial gradient isn't actually a oval — it's a conic (remember high school math?) — and there are additional properties you can set to manipulate the angle of the cone as it intersects with the plane of your element, creating parabolic gradients of varying steepness. This is super advanced, and if you want to do this you should talk to Ivan, but it's totally possible just by specifying the right properties when calling the radialGradient function.
+**Advanced:** The radial gradient isn't actually a oval — it's a conic (remember high school math?) — and there are additional properties you can set to manipulate the angle of the cone as it intersects with the plane of your element, creating parabolic gradients of varying steepness. This is super advanced, and if you want to do this you should talk to Ivan, but it's totally possible just by specifying the right properties when calling the radialGradient function.
 
-<br>
-
-### @root
+#### @root
 The very top of the scope tree. Corresponds to the `#root` element (advanced note: this is not the same as `document.rootElement`). All scopes generated from the Flash-exported SVG file will have a reference to this root scope. Scopes created in other places (eg: GUI, dynamic drawings) might have a null root property, depending.
 
 ```coffee
@@ -620,50 +605,38 @@ Set/get the element's angle of rotation in degrees.
 @rotation = 45
 ```
 
-<br>
-
-### @scale
+#### @scale
 Sets the value for both scaleX and scaleY to the given value. When read, gives the average of scaleX and scaleY.
 
 ```coffee
 @scale = 0.5
 ```
 
-<br>
-
-### @scaleX
+#### @scaleX
 Horizontal scale. Scaling is *local* to the coordinate space of the element, so if you rotate the element, the scale direction will rotate as well.
 ```coffee
 @scaleX = 2
 ```
 
-<br>
-
-### @scaleY
+#### @scaleY
 Vertical scale. Scaling is *local* to the coordinate space of the element, so if you rotate the element, the scale direction will rotate as well.
 ```coffee
 @scaleY = 1/@scaleX # Squash & stretch anyone?
 ```
 
-<br>
-
-### @show
+#### @show
 ```coffee
 @show 1
 ```
 `@show` is a function that runs a fade-in animation on the element, taking it from the current alpha up to 1. The default duration is 1 second, but a custom duration can be given as an argument.
 
-<br>
-
-### @stroke
+#### @stroke
 Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 ```coffee
 @stroke = "#FFF"
 ```
 
-<br>
-
-### @text
+#### @text
 If this scope's element contains a `<text>` or `<tspan>` element, this property will let you set the text content of that element. Just place some text inside the text field before exporting the SVG.
 ```coffee
 @text = "I am Excellent!"
@@ -671,18 +644,25 @@ If this scope's element contains a `<text>` or `<tspan>` element, this property 
 
 See also: [align](#align)
 
-<br>
-
-### @x
+#### @x
 Horizontal position of the element within the *parent's* coordinate space. Note the difference between this and the scale properties, which work on the *local* coordinate space. The difference being that scale is affected by the element's rotation, position is not.
 ```coffee
 @x = 10
 ```
 
-<br>
-
-### @y
+#### @y
 Vertical position of the element within the *parent's* coordinate space. Note the difference between this and the scale properties, which work on the *local* coordinate space. The difference being that scale is affected by the element's rotation, position is not.
 ```coffee
 @y += @speed
 ```
+
+
+<br><br>
+
+# Tips & Warnings
+This is a bit of a grab bag section. Sorry?
+
+<br>
+
+### HydraulicLine Warning
+Setting @stroke or @fill on a HydraulicLine will break @pressure. This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
