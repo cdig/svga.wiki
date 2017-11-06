@@ -11,8 +11,8 @@ This page is a technical reference for everything in SVGA. Do a "find on page" i
   * [Dev Mode](#dev-mode)
   * [HUD](#hud)
 * [Deployment Requirements](#deployment-requirements)
-	* [Recommendations](#additional-recommendations)
-	* [Tips](#performance-tips)
+  * [Recommendations](#additional-recommendations)
+  * [Tips](#performance-tips)
 
 
 <br><br>
@@ -65,7 +65,7 @@ The `source/config.coffee` file gives you high-level control over some of the sy
 #### nav
 * `true` will allow the user to navigate the graphic using the mouse, keyboard, and touch.
 * `false` disables navigation.
-	* When embedded into a cd-module, this property is ignored and `false` is always used.
+  * When embedded into a cd-module, this property is ignored and `false` is always used.
 
 #### meta
 The meta property contains two sub-properties, which together let you add metadata to be displayed in the settings panel. Both of these sub-properties are arrays of strings, where each string is a line of text. The reason we use arrays is because SVG can't do text wrapping, so instead you get to specify how your text should wrap.
@@ -171,16 +171,16 @@ In addition to the above hard requirements, here are a few things to check or do
 Here are some things that are known to be slow, many of which will also bloat up your SVG file and push you over that 800kb limit.
 
 * Excessive geometric detail
-	* Keep your GA graphics simple. Don't draw lots of little fiddly bits. Just convey the overall shape.
-	* If you've made a lot of edits to a shape, it probably has a lot of useless vertices, which will slow down your animation. Clean up your drawings by removing those verts, or by finding ways to avoid them in the first place, or by doing a clean redraw of a shape you poked-and-prodded into existence.
+  * Keep your GA graphics simple. Don't draw lots of little fiddly bits. Just convey the overall shape.
+  * If you've made a lot of edits to a shape, it probably has a lot of useless vertices, which will slow down your animation. Clean up your drawings by removing those verts, or by finding ways to avoid them in the first place, or by doing a clean redraw of a shape you poked-and-prodded into existence.
 * Transparencies
-	* Avoid these entirely. Find ways to depict the same imagery but using only opaque shapes.
+  * Avoid these entirely. Find ways to depict the same imagery but using only opaque shapes.
 * Gradients
-	* ...though we don't know if it's the number of gradients, or the number of pixels covered by gradient.
-	* Our new art style uses gradients sparingly, so this is largely a solved problem.
+  * ...though we don't know if it's the number of gradients, or the number of pixels covered by gradient.
+  * Our new art style uses gradients sparingly, so this is largely a solved problem.
 * The Way Flash Exports Stuff
-	* Flash splits shapes into a stroke shape and a fill shape, so you end up with twice as much geometry data.
-	* Flash includes a lot of random garbage data — I strip out as much as I can, but there's some unused stuff that I can't remove since I can't tell that it's safe to remove it.
-	* Flash wraps text elements with clip paths.
-	* All of this is done so that the SVG more closely matches the graphic you drew in Flash (since you can draw stuff in Flash that can't be naturally represented in an SVG).
-	* I put a lot of work into making SVGA fix these issues automatically, but I can only do so much. Future tools will be better (and we won't have to deal with Flash weirdness).
+  * Flash splits shapes into a stroke shape and a fill shape, so you end up with twice as much geometry data.
+  * Flash includes a lot of random garbage data — I strip out as much as I can, but there's some unused stuff that I can't remove since I can't tell that it's safe to remove it.
+  * Flash wraps text elements with clip paths.
+  * All of this is done so that the SVG more closely matches the graphic you drew in Flash (since you can draw stuff in Flash that can't be naturally represented in an SVG).
+  * I put a lot of work into making SVGA fix these issues automatically, but I can only do so much. Future tools will be better (and we won't have to deal with Flash weirdness).
