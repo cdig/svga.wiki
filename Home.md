@@ -1,5 +1,11 @@
 ### SVGA v4.1 Developer Documentation
 
+---
+
+**THIS IS A WORK IN PROGRESS**
+
+---
+
 This page is a technical reference for everything in SVGA. Do a "find on page" in your browser to quickly look things up. If something is missing, let me know!
 
 <br>
@@ -34,16 +40,16 @@ Inside your SVGA project folder, you'll find a bunch of different files and subf
 Here's a list of all the files that might appear, with brief details about what they do:
 ```
 your-project-folder
-├─ cdig.json             # Metadata used by the cdig tool
-├─ deploy                # Compiled files used to upload the animation to S3 & LBS
-├─ node_modules          # Dependencies used to compile the animation
-├─ package.json          # Metadata used to download node_modules
-├─ public                # Compiled files used to develop & preview the animation
-├─ resources             # Author files that aren't used in the animation
-├─ source                # Author files that are compiled into the animation
-│  ├─ config.coffee      # Default configuration settings for your animation
-│  └─ symbol.coffee      # Starter symbol generated when creating a new animation
-└─ yarn.lock             # Metadata used to download node_modules
+├─ cdig.json         # Metadata used by the cdig tool
+├─ deploy            # Compiled files used to upload the animation to S3 & LBS
+├─ node_modules      # Dependencies used to compile the animation
+├─ package.json      # Metadata used to download node_modules
+├─ public            # Compiled files used to develop & preview the animation
+├─ resources         # Author files that aren't used in the animation
+├─ source            # Author files that are compiled into the animation
+│  ├─ config.coffee  # Default configuration settings for your animation
+│  └─ symbol.coffee  # Starter symbol generated when creating a new animation
+└─ yarn.lock         # Metadata used to download node_modules
 ```
 
 <br>
