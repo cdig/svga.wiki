@@ -1,7 +1,11 @@
-> ### Power ---••••••- Ease
->```coffee
->Take "Scope", (Scope)->
->```
+<br>
+
+#### THIS IS AN ARCHIVED REFERENCE FOR IVAN
+You shouldn't need to read these docs or use this subsystem in your SVGAs.
+
+---
+
+<br>
 
 The `Scope` function lets you manually create a new [Scope](Scopes) for an SVG element. This allows you to benefit from the Scope system without needing to define a [[Symbol]]. This is particularly useful for creating custom GUI elements, or other things that should live outside the main content of an SVGA.
 
