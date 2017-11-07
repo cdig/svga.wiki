@@ -5,7 +5,7 @@
 <br>
 
 * [Project Structure](#project-structure)
-* [config.coffee](#config-coffee)
+* [config.coffee](#configcoffee)
   * [Custom Config with `Mode`](#custom-config-with-mode)
 * [Symbols](#symbols)
   * [Built-in Symbols](#built-in-symbols)
@@ -33,9 +33,9 @@ Inside your SVGA project folder, you'll find a bunch of different files and subf
 * The `source` folder is where you'll build your animation.
   * The only stuff that should go inside the `source` folder is stuff that's actually used by the SVGA.
   * Files like `my-symbol-OLD-VERSION.coffee` or `notes.txt` should be stored in the `resources` folder, not the `source` folder.
-* The `resources` folder is where you'll put files that are related to the production of your animation, but aren't actually used in the animation itself.
+* The `resources` folder is where you'll put files that are related to the creation of your animation, but aren't actually used in the animation itself — FLAs, PSDs, notes, etc.
 
-Here's a list of all the files that might appear, with brief details about what they do:
+Here's a list of all the files & folders that might appear, with brief details about what they do:
 ```
 your-project-folder
 ├─ cdig.json         # Metadata used by the cdig tool
@@ -77,15 +77,37 @@ Here are the properties you can configure:
   * When embedded into a cd-module, this property is ignored and `false` is always used.
 
 #### meta
-The meta property contains two sub-properties, which together let you add metadata to be displayed in the settings panel. Both of these sub-properties are arrays of strings, where each string is a line of text. The reason we use arrays is because SVG can't do text wrapping, so instead you get to specify how your text should wrap.
+The meta property contains two sub-properties, which together let you add metadata to be displayed in the settings panel. Both of these sub-properties are arrays of strings. The reason we use arrays is because SVG can't do text wrapping, so instead you get to specify how your text should wrap. Each string in the array is a new line of text. Here's what that looks like:
+
+```coffee
+  meta:
+    title: ["This is my", "excellent animation!"]
+    info: ["Ingredients: Food, Chemicals (Organic),", "Love, Sodium Benzoate"]
+```
+
+If it's easier for you to read, you can format it like this:
+
+```coffee
+  meta:
+    title: [
+      "This is my",
+      "excellent animation!"
+    ]
+    info: [
+      "Ingredients: Food, Chemicals (Organic),",
+      "Love, Sodium Benzoate"
+    ]
+```
 
 * `title` is the title of this animation.
 * `info` is the any additional info you'd like to include, such as a drawing number for reference, or a revision date or number.
 
 #### controlPanel
-This property isn't included in the new project defaults, though it'll show up in older projects. The control panel is now a lot more intelligent — it'll try a bunch of different layouts and orientations, and pick whichever one will make your content render the largest. Please don't use this config property any more. If you do feel like you need to use it, talk to me first.
+**Please don't use this config property any more. Delete it from your existing animations. If you feel you still need it, please tell Ivan why!**
 
-For reference...
+The control panel is now a lot more intelligent — it'll try a bunch of different layouts and orientations, and pick whichever one will make your content render the largest.
+
+For historical reference, here's what the options used to do:
 * `vertical` is an optional boolean that forces the control panel into one of its two orientation modes. When unset, the system decides intelligently based on the shape of the content and available space.
 * `x` and `y` set the position of the control panel. There are known issues if these properties are set. (For example, the [popover](#popover) control will not work if these are set).
 
@@ -119,7 +141,7 @@ powerLevel = +Mode.get "power-level"
 
 In HTML, the naming convention for custom attributes is `x-lowercase-with-dashes`. You must have the `x-` prefix in your HTML, and you must _not_ have it in your coffee code when calling `Mode.get`.
 
-`Mode.get` will load `x-` attrs from the `<object>` tag first (see the note [here](#config-coffee)), and then fall back to the config.coffee file second. If neither match, the value will be `undefined`.
+`Mode.get` will load `x-` attrs from the `<object>` tag first (see the note [here](#configcoffee)), and then fall back to the config.coffee file second. If neither match, the value will be `undefined`.
 
 
 <br><br>
