@@ -1,36 +1,25 @@
 ### SVGA v4.1 Developer Documentation
 
----
-
-**THIS IS A WORK IN PROGRESS**
-
----
-
-This page is a technical reference for everything in SVGA. Do a "find on page" in your browser to quickly look things up. If something is missing, let me know!
+*This page is a technical reference for everything in SVGA. Do a "find on page" in your browser to quickly look things up. If something is missing, let me know! You can ignore the "Archived" stuff in the sidebar — that's just historical reference to help me debug.*
 
 <br>
 
-* [Files & Folders](#files--folders)
-  * [Project Structure](#project-structure)
-  * [config.coffee](#config-coffee)
-* [Features](#features)
-  * [Dev Mode](#dev-mode)
-  * [HUD](#hud)
-* [Deployment Requirements](#deployment-requirements)
-  * [Recommendations](#additional-recommendations)
-  * [Performance Tips](#performance-tips)
+* [Project Structure](#project-structure)
+* [config.coffee](#config-coffee)
+  * [Custom Config with `Mode`](#custom-config-with-mode)
 * [Symbols](#symbols)
+  * [Built-in Symbols](#built-in-symbols)
 * [Scopes](#scopes)
-* [Tips & Warnings](#tips-warnings)
+* [Controls](#controls)
+* [HUD](#hud)
+* [Deployment Requirements](#deployment-requirements)
+  * [Performance Tips](#performance-tips)
+* [Grab Bag](#grab-bag)
 
 
 <br><br>
 
-# Files & Folders
-
-<br>
-
-### Project Structure
+# Project Structure
 To get started with a new or existing SVGA, follow the [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle) docs.
 
 Inside your SVGA project folder, you'll find a bunch of different files and subfolders, depending on which `cdig` commands you've run. Here are the files and folders you'll be working with directly:
@@ -55,11 +44,16 @@ your-project-folder
 └─ yarn.lock         # Metadata used to download node_modules
 ```
 
-<br>
 
-### config.coffee
+<br><br>
 
-The `source/config.coffee` file gives you high-level control over some of the systems in SVGA. Here are the properties you can customize.
+# config.coffee
+
+The `source/config.coffee` file gives you high-level control over some of the systems in SVGA.
+
+Quick note: If you're embedding your SVGA into a cd-module, the `x-` attributes you add to your `<object>` tag override those specified in the config file. For more info, see the cd-module docs on [SVGA Configuration](https://github.com/cdig/cd-module/wiki#svga-configuration).
+
+Here are the properties you can configure:
 
 #### background
 * `true` will show the Background slider in the settings panel, allowing the user to adjust the background color. The default will be a blue-tinted light grey, or whatever setting was last used on this computer.
@@ -89,10 +83,9 @@ For reference...
 * `vertical` is an optional boolean that forces the control panel into one of its two orientation modes. When unset, the system decides intelligently based on the shape of the content and available space.
 * `x` and `y` set the position of the control panel. There are known issues if these properties are set. (For example, the [popover](#popover) control will not work if these are set).
 
-#### Config When Embedding
-If you're embedding your SVGA into a cd-module, the `x-` attributes you add to your `<object>` tag override those specified in the config file. For more info, see the cd-module docs on [SVGA Configuration](https://github.com/cdig/cd-module/wiki#svga-configuration).
+<br>
 
-#### Custom Config
+## Custom Config with `Mode`
 You can add your own custom variables to the config file:
 
 ```coffee
@@ -120,113 +113,7 @@ powerLevel = +Mode.get "power-level"
 
 In HTML, the naming convention for custom attributes is `x-lowercase-with-dashes`. You must have the `x-` prefix in your HTML, and you must _not_ have it in your coffee code when calling `Mode.get`.
 
-`Mode.get` will load from the HTML first, and then fall back to the config.coffee file second. If neither match, the value will be `undefined`.
-
-
-<br><br>
-
-# Features
-
-<br>
-
-### Dev Mode
-Dev mode can be activated in several ways:
-* When the URL contains a port (eg: `localhost:3000`)
-* When a `?dev=true` query param is added to the URL.
-* When `window.config.dev` is set to `true`
-  * Please don't do this. It's only for advanced debugging.
-
-There are a few special features available in dev mode:
-* The [HUD](#hud).
-* Symbol names and scope IDs will be shown in the web inspector elements view.
-
-<br>
-
-### HUD
->```coffee
->Take "HUD", (HUD)->
->```
-The HUD is a little display in the top left corner that makes it easy to see live-updating information about your animation, perfect for debugging.
-
-In the example below, `powerLevel` is a number that just keeps climbing up and up. We can keep an eye on it (to see if it gets over 9000, perhaps) using the HUD:
-
-```coffee
-# In your animation update code
-powerLevel++
-
-HUD "Power Level": powerLevel
-```
-
-When we call `HUD`, we feed it a name (`"Power Level"`) and a value to show next to that name (whatever is currently stored in the `powerLevel` variable).
-
-You can set multiple values like this:
-
-```coffee
-HUD "Shields": shieldPower
-HUD "Phasors": phasorPower
-HUD "Speed": warpPower
-```
-
-In addition to your custom values, two values are always displayed: Nodes and FPS.
-
-#### Nodes
-The Nodes count gives you a _rough_ indication of how complex your SVG graphic is, by counting the number of distinct elements are present in the element hierarchy. The more nodes you have, the more likely it is you'll have a performance problem. Of course, it's possible to have a low node count and still run into performance problems (eg. from gradients, transparencies).
-
-#### FPS
-This shows you how quickly or slowly your animation is running.
-
-
-<br><br>
-
-# Deployment Requirements
-Here are the technical requirements your SVGA needs to follow in order to be fit for deployment.
-
-Please don't wait until you've finished building your animation to check this stuff.
-
-Remember, these requirements are determined based on the needs of our most disadvantaged users — people with low-end devices, people in countries with unreliable internet, people with poor eyesight or who have trouble with fine motor skills, people with limited access to computers or who are unfamiliar with technology.
-
-<br>
-
-#### File Size
-> No deployed SVGA may be larger than 800kb.
-
-#### Performance
-> No deployed SVGA may drop below 5 FPS on the office iPad.
-
-#### Touch Affordance
-> All touchable things must be obviously touchable. [More info](#restrictions-on-touch-input).
-
-#### Touch Size
-> No touchable thing may have a tap area smaller than 44 pixels on any axis. [More info](#restrictions-on-touch-input).
-
-<br>
-
-### Recommendations
-In addition to the above hard requirements, here are a few things to check or do just before you put a fork in your SVGA.
-
-1. Spend a bit of time playing with your SVGA on the iPad, on your iPhone, and on the Windows touchscreen — the way they each work is quite a bit different. Your SVGA should be as easy to figure out when using touch as it is when using a mouse.
-1. Remove your `console.log` statements. They have a slight performance cost, and they make it harder for Ivan to work on other systems in and around your content.
-
-<br>
-
-### Tips
-
-Here are some things that are known to be slow, many of which will also bloat up your SVG file and push you over that 800kb limit.
-
-* Excessive geometric detail
-  * Keep your GA graphics simple. Don't draw lots of little fiddly bits. Just convey the overall shape.
-  * If you've made a lot of edits to a shape, it probably has a lot of useless vertices, which will slow down your animation. Clean up your drawings by removing those verts, or by finding ways to avoid them in the first place, or by doing a clean redraw of a shape you poked-and-prodded into existence.
-* Transparencies
-  * Avoid these entirely. Find ways to depict the same imagery but using only opaque shapes.
-* Gradients
-  * ...though we don't know if it's the number of gradients, or the number of pixels covered by gradient.
-  * Our new art style uses gradients sparingly, so this is largely a solved problem.
-* The Way Flash Exports Stuff
-  * Flash splits shapes into a stroke shape and a fill shape, so you end up with twice as much geometry data.
-  * Flash includes a lot of random garbage data — I strip out as much as I can, but there's some unused stuff that I can't remove since I can't tell that it's safe to remove it.
-  * Flash wraps text elements with clip paths.
-  * All of this is done so that the SVG more closely matches the graphic you drew in Flash (since you can draw stuff in Flash that can't be naturally represented in an SVG).
-  * I put a lot of work into making SVGA fix these issues automatically, but I can only do so much. Future tools will be better (and we won't have to deal with Flash weirdness).
+`Mode.get` will load `x-` attrs from the `<object>` tag first (see the note [here](#config-coffee)), and then fall back to the config.coffee file second. If neither match, the value will be `undefined`.
 
 
 <br><br>
@@ -262,27 +149,35 @@ If you have more than one graphic element with the same instance name in Flash, 
 
 <br>
 
-### Built-in Symbols
+## Built-in Symbols
 SVGA includes a few built-in symbols. These will be automatically paired up with elements in your SVG.
 
-#### HydraulicLine
+<br>
+
+### HydraulicLine
 This Symbol will automatically match any element with `"Line"` in the instance name.
 
 HydraulicLine instances start out with a default pressure of 0, and automatically turn black in schematic mode by setting `@pressure = Pressure.black`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
 
 Also, be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 
-#### HydraulicField
+<br>
+
+### HydraulicField
 This Symbol will automatically match any element with `"Field"` in the instance name.
 
 HydraulicField instances start out with a default pressure of 0, and automatically turn white in schematic mode by setting `@pressure = Pressure.white`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
 
-#### Labels
+<br>
+
+### Labels
 This Symbol will automatically match the element with the `"labelsContainer"` instance name, if it exists.
 
 It adds [Reactions](Action-Reaction) that show and hide the element when labels are toggled on and off. It will also dynamically change the text color of labels based on the background color, to preserve contrast.
 
-#### BackgroundCover
+<br>
+
+### BackgroundCover
 This Symbol matches any elements with the `"BackgroundCover"` instance name.
 
 It will automatically set their fill color to match the background, allowing them to be used like a mask. Beware that these elements will be transparent if the [background config option](#background) is set to `false`.
@@ -336,8 +231,6 @@ There are a few special names you can use when declaring a function on the scope
 | Name | What It Does |
 |------- |------- |
 | [animate](#animate) | Called every frame while the SVGA is in animateMode. |
-| animateMode | Called once when the animation enters animateMode. |
-| schematicMode | Called once when the animation enters schematicMode. |
 | [setup](#setup) | Called once when the animation is first being initialized. |
 | [tick](#tick) | Called every frame, with options to turn it off and on. |
 
@@ -686,13 +579,419 @@ Vertical position of the element within the *parent's* coordinate space. Note th
 @y += @speed
 ```
 
+<br><br>
+
+# Controls
+Control is the tool you use to add GUI controls to your animation. Each control you create is added in order to the Control Panel. The Control Panel layout is dynamic, and adapts based on the size and shape of the viewport.
+
+### A Note About Bound Functions
+In the examples below, you'll see `()=>`, which is a special form of function in CoffeeScript known as a "bound function". You need to use bound functions with controls, or else `@` will not work correctly inside the function.
+
+<br>
+
+### Button
+```coffee
+Control.button
+  name: "The Label"
+  click: ()=> ...
+```
+A button that runs a function when clicked/tapped. The width of the button is based on the length of the name.
+
+<br>
+
+### Push Button
+```coffee
+Control.pushButton
+  name: "The Label"
+  on: ()=> ...
+  off: ()=> ...
+```
+A button that runs a function when pressed down, and then another function when released.
+
+<br>
+
+### Selector
+A segmented button-like element that can be placed in one of several modes. Kinda like a radio input.
+
+First, you create the selector element.
+```coffee
+solSelector = Control.selector
+  name: "Active Solenoid"
+```
+The name is an optional label that will be placed above the button. Just omit that property if you don't want it:
+```coffee
+blankSelector = Control.selector()
+```
+Next, you add any number of modes that the selector can be in.
+
+In this example, we add three modes.
+
+```coffee
+leftSol = solSelector.button
+  name: "Left"
+  click: ()=> @pilotSection.shift "right"
+
+noSol = solSelector.button
+  name: "None"
+  click: ()=> @pilotSection.shift "center"
+  active: true
+
+rightSol = solSelector.button
+  name: "Right"
+  click: ()=> @pilotSection.shift "left"
+```
+We've created a variable to hold each of the three mode buttons so that they can be accessed later on (eg: if you want to add them to Highlight). This is not required. Also notice that the "None" mode is marked as active by default. It's a good idea to mark one of your modes as active.
+
+<br>
+
+### Slider
+```coffee
+Control.slider
+  name: "The Label"
+  change: (v)=> ...
+```
+A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1.
+
+If you'd like to start the slider at a specific position, use the `value` property.
+```coffee
+Control.slider
+  name: "The Label"
+  value: 0.5
+  change: (v)=> ...
+```
+
 
 <br><br>
 
-# Tips & Warnings
-This is a bit of a grab bag section. Sorry?
+# Ease
+A bunch of little easing functions.
+
+They take in a number somewhere between A and B, and remap that number to the same distance between C and D.
+
+```coffee
+Take "Ease", (Ease)->
+# Ease.linear(input, inputMin, inputMax, outputMin, outputMax)
+  Ease.linear(5, 0, 10, 0, 100) # The result will be 50
+```
+
+For full docs go here: https://github.com/cdig/ease
+
+### Ramp
+
+There's one special easing function unique to SVGA, for easing from one value to another at a certain rate.
+
+```coffee
+Take "Ease", (Ease)->
+# newCurrentValue = Ease.ramp(currentValue, targetValue, rateOfChange, dT)
+  currentSpeed = Ease.ramp(@currentSpeed, targetSpeed, @deltaSpeed, dT)
+```
+
+<br><br>
+
+# Flow Arrows
+
+The FlowArrows tool works very much like it did before. You bake your lines in Flash, and paste the result into your Symbol code. In v3, the setup code has been simplified a fair bit, so make sure you're using the new v3 BakeLines tool. Existing animations' baked lines data will be automatically revised during the [v2-to-v3 upgrade](v2-to-v3-Upgrade-Guide).
+
+Here's an example of creating and using flow arrows.
+```coffee
+@arrows = FlowArrows @line, {x:0,y:0},{x:0,y:100},{x:50,y:0},{x:50,y:100}
+
+Control.slider name: "Pressure", change: (v)=> @arrows.pressure = v * 100
+Control.slider name: "Flow",     change: (v)=> @arrows.flow = v
+Control.slider name: "Volume",   change: (v)=> @arrows.volume = v
+```
+In the example above, `@arrows` is an **arrows instance**. `@line` will be referred to as the **arrows container**, and it will be used as the parent scope of the arrows instance.
+
+### markerBox
+If there is a markerBox anywhere inside the arrows container, this indicates that you are using invisible lines, and the system will hide all children of the arrows container. One gotcha: make sure you use the right arrows container when you call `FlowArrows`, otherwise you might find that portions of your schematic suddenly disappear — if you're using a markerBox, then the arrows container should contain only invisible lines and the markerBox.
+
+<br>
+
+## Instance Hierarchy
+An arrows instance contains several layers. In order from outer to inner:
+
+1. the **arrows instance** (also known as a "Set" in advanced usage), encompassing...
+2. one or more **segments**, encompassing...
+3. individual **arrow** objects.
+
+Both the arrows instance and the segments support all the [instance properties](#instance-properties) listed below. That is, you can adjust the flow for an entire arrows instance (and everything it contains), or just for one segment within it. To figure out the name of a segment, mouse over an arrow and look in the browser console.
+
+<br>
+
+## Instance Properties
+
+<br>
+
+### flow
+```coffee
+@arrows.flow = 1
+```
+Adjusts the speed of arrows movement. The typical range is -1 to 1, but you can use any number. Please only use this property to convey the speed of fluid flow. Do not use this just for visual effect/emphasis — it must *mean* "rate of flow".
+
+<br>
+
+### pressure
+```coffee
+@arrows.pressure = Pressure.drain
+```
+Adjusts the pressure color of the arrows. Compatible with other pressure features used throughout SVGA, including values from the [[Pressure]] tool and scope [[@pressure]] values.
+
+<br>
+
+### visible
+```coffee
+@arrows.visible = false
+```
+Sets whether this arrows instance (or segment) is visible. Only boolean values are allowed (which is why this property isn't named "alpha"). If an arrows instance is invisible, all the segments within it are invisible regardless of their visibility value.
+
+<br>
+
+### volume
+```coffee
+@arrows.volume = 1
+```
+Adjusts the size of the arrows, representing the volume of flow.
+
+<br>
+
+### Deprecated
+There's also an `@arrows.scale` property, but it's deprecated in favour of `@arrows.volume`.
+
+<br>
+
+## System Properties
+The FlowArrows system offers a number of configuration options. These options apply to any `FlowArrows` calls that come afterward, so you can use different values for different sets of arrows.
+
+That said, it's *highly* recommend that you stick to the default values. Some of these options are pretty ill-considered, and when FlowArrows was first ported from Flash it... wasn't done with a great deal of care. So the way that they work now might change (or *disappear*) in a future version. Better to ween yourself off these customizations while you can.
+
+<br>
+
+### CONNECTED_DISTANCE
+```coffee
+FlowArrows.CONNECTED_DISTANCE = 1
+```
+How close must two physically-disconnected points be to be treated as part of the same line?
+
+<br>
+
+### FADE_LENGTH
+```coffee
+FlowArrows.FADE_LENGTH = 50
+```
+Over how great a distance do Arrows fade in/out?
+
+<br>
+
+### MIN_EDGE_LENGTH
+```coffee
+FlowArrows.MIN_EDGE_LENGTH = 8
+```
+How long must an edge be to survive being culled?
+
+<br>
+
+### MIN_SEGMENT_LENGTH
+```coffee
+FlowArrows.MIN_SEGMENT_LENGTH = 200
+```
+How long must a segment be before we put arrows on it?
+
+<br>
+
+### SCALE
+```coffee
+FlowArrows.SCALE = 0.5 # Note: The default is now 0.5, not 1
+```
+Visible size of arrows is multiplied by this value. It's not factored in to any of the other size/distance/speed values.
+
+<br>
+
+### SPACING
+```coffee
+FlowArrows.SPACING = 600
+```
+APPROXIMATELY how far apart should arrows be spaced? (+/-)50%
+
+<br>
+
+### SPEED
+```coffee
+FlowArrows.SPEED = 200
+```
+The speed Arrows move per second when flow is 1.
+
+
+<br><br>
+
+# Highlight
+
+>```coffee
+>Take "Highlight", (Highlight)->
+>```
+
+The Highlight tool makes a set of elements light up when you tap or hover any one of them.
+
+```coffee
+Highlight @child1, @child2
+```
+
+You can use it to light up a Control instance, too.
+
+```coffee
+button = Control.button name: "Button" ...
+Highlight button, @child1, @child2
+```
+
+### How It Works
+If a given element (or any descendant) has a stroke or fill, then when the highlight becomes active that stroke or fill will be replaced with an animated gradient. The original stroke or fill is restored after 4 seconds. To preserve detail, one of three gradients will be used — light, dark, or medium — depending on whether the stroke/fill is pure white, pure black, or otherwise. The highlight effect will be activated if the element is hovered over with a mouse, or tapped with a finger. For performance reasons, we won't activate the hover effect if the user sliders their finger over a highlight symbol — it must be a direct tap. Only one group of elements will be highlighted at a time. The effect is animated so long as the device is able to maintain 20FPS. If the device is too slow, the animation is disabled to improve performance.
+
+## Rules
+Please keep in mind the [restrictions on touch input](Input#restrictions-on-touch-input).
+
+#### Exceptions
+So long as each highlight group has at least one element that is obviously touchable and large enough to touch, then the entire group gets a pass. It's only when the entire group is untouchably small, or does not have an obviously touchable element, that the group is violating the restrictions.
+
+<br><br>
+
+# HUD
+>```coffee
+>Take "HUD", (HUD)->
+>```
+The HUD is a little display in the top left corner that makes it easy to see live-updating information about your animation, perfect for debugging.
+
+In the example below, `powerLevel` is a number that just keeps climbing up and up. We can keep an eye on it (to see if it gets over 9000, perhaps) using the HUD:
+
+```coffee
+# In your animation update code
+powerLevel++
+
+HUD "Power Level": powerLevel
+```
+
+When we call `HUD`, we feed it a name (`"Power Level"`) and a value to show next to that name (whatever is currently stored in the `powerLevel` variable).
+
+You can set multiple values like this:
+
+```coffee
+HUD "Shields": shieldPower
+HUD "Phasors": phasorPower
+HUD "Speed": warpPower
+```
+
+In addition to your custom values, two values are always displayed: Nodes and FPS.
+
+#### Nodes
+The Nodes count gives you a _rough_ indication of how complex your SVG graphic is, by counting the number of distinct elements are present in the element hierarchy. The more nodes you have, the more likely it is you'll have a performance problem. Of course, it's possible to have a low node count and still run into performance problems (eg. from gradients, transparencies).
+
+#### FPS
+This shows you how quickly or slowly your animation is running.
+
+
+<br><br>
+
+# Pressure
+
+>```coffee
+>Take "Pressure", (Pressure)->
+>```
+
+The `Pressure` tool provides nice human-readable names for the most important pressure numbers.
+
+```coffee
+Pressure.black = 101
+Pressure.white = -101
+Pressure.vacuum = -2
+Pressure.atmospheric = -1
+Pressure.drain = 0
+Pressure.zero = 0
+Pressure.min = 1
+Pressure.med = 50
+Pressure.max = 100
+
+Pressure.electric = 1000
+Pressure.magnetic = 1001
+```
+
+You can assign these values directly to your scopes, arrows, etc.
+```coffee
+@pressure = Pressure.drain
+@child2.pressure = Pressure.min
+@arrows.segment3.pressure = Pressure.vacuum
+```
+
+You can also use custom colors - **Please use arbitrary pressure colors sparingly!**
+```coffee
+@arrows.pressure = "hsl(210, 100%, 50%)"
+```
+
+Pressure is actually a standalone project, maintained separately from SVGA. For more, see: https://github.com/cdig/pressure
+
+
+
+<br><br>
+
+# Deployment Requirements
+Here are the technical requirements your SVGA needs to follow in order to be fit for deployment.
+
+Please don't wait until you've finished building your animation to check this stuff.
+
+Remember, these requirements are determined based on the needs of our most disadvantaged users — people with low-end devices, people in countries with unreliable internet, people with poor eyesight or who have trouble with fine motor skills, people with limited access to computers or who are unfamiliar with technology.
+
+<br>
+
+#### File Size
+> No deployed SVGA may be larger than 800kb.
+
+#### Performance
+> No deployed SVGA may drop below 5 FPS on the office iPad.
+
+#### Touch Affordance
+> All touchable things must be obviously touchable. [More info](#restrictions-on-touch-input).
+
+#### Touch Size
+> No touchable thing may have a tap area smaller than 44 pixels on any axis. [More info](#restrictions-on-touch-input).
+
+<br>
+
+### Recommendations
+In addition to the above hard requirements, here are a few things to check or do just before you put a fork in your SVGA.
+
+1. Spend a bit of time playing with your SVGA on the iPad, on your iPhone, and on the Windows touchscreen — the way they each work is quite a bit different. Your SVGA should be as easy to figure out when using touch as it is when using a mouse.
+1. Remove your `console.log` statements. They have a slight performance cost, and they make it harder for Ivan to work on other systems in and around your content.
+
+<br>
+
+## Performance Tips
+
+Here are some things that are known to be slow, many of which will also bloat up your SVG file and push you over that 800kb limit.
+
+* Excessive geometric detail
+  * Keep your GA graphics simple. Don't draw lots of little fiddly bits. Just convey the overall shape.
+  * If you've made a lot of edits to a shape, it probably has a lot of useless vertices, which will slow down your animation. Clean up your drawings by removing those verts, or by finding ways to avoid them in the first place, or by doing a clean redraw of a shape you poked-and-prodded into existence.
+* Transparencies
+  * Avoid these entirely. Find ways to depict the same imagery but using only opaque shapes.
+* Gradients
+  * ...though we don't know if it's the number of gradients, or the number of pixels covered by gradient.
+  * Our new art style uses gradients sparingly, so this is largely a solved problem.
+* The Way Flash Exports Stuff
+  * Flash splits shapes into a stroke shape and a fill shape, so you end up with twice as much geometry data.
+  * Flash includes a lot of random garbage data — I strip out as much as I can, but there's some unused stuff that I can't remove since I can't tell that it's safe to remove it.
+  * Flash wraps text elements with clip paths.
+  * All of this is done so that the SVG more closely matches the graphic you drew in Flash (since you can draw stuff in Flash that can't be naturally represented in an SVG).
+  * I put a lot of work into making SVGA fix these issues automatically, but I can only do so much. Future tools will be better (and we won't have to deal with Flash weirdness).
+
+
+<br><br>
+
+# Grab Bag
+This is a section that contains random tips, suggestions, ideas.. that don't have a home (yet?) elsewhere in the docs. Sorry… I guess?
 
 <br>
 
 ### HydraulicLine Warning
 Setting @stroke or @fill on a HydraulicLine will break @pressure. This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
+
+<br>
+
+### Dynamic Drawing
+It is totally possible to do dynamic drawing in SVGA. There are a handful of low-level tools available via Take, capable of creating and animating everything from simple lines and shapes to complex morphing paths and procedural geometry. These tools aren't going to be documented, since they're technically "private APIs" — code that is part of the inner workings of SVGA. If you need to do dynamic drawing, talk to Ivan.
