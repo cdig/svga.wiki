@@ -4,14 +4,6 @@ Jump to [cd-module](https://github.com/cdig/cd-module/wiki)<br>
 
 # SVGA
 
-### Overview
-* [Rules & Quality Assurance](Rules-&-Quality-Assurance)
-
-### Basic
-* [[Symbols]]
-* [[Scopes]]
-<br><br>
-* [Config & Mode](Config)
 * [[Control]]
 * [[Ease]]
 * [[Flow Arrows]]
