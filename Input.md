@@ -1,7 +1,11 @@
-> ### Power ---•••---- Ease
->```coffee
->Take "Input", (Input)->
->```
+<br>
+
+#### THIS IS AN ARCHIVED REFERENCE FOR IVAN
+You shouldn't need to read these docs or use this subsystem in your SVGAs.
+
+---
+
+<br>
 
 Input offers normalized Mouse and Touch event handling. This is a low-level tool, intended for advanced use only. It's strongly recommended that this tool not be used directly in content, for a number of reasons (perf, discoverability, cross-browser quirks, etc). When it doubt, ask Ivan.
 
