@@ -1,3 +1,11 @@
+---
+
+#### THIS IS AN ARCHIVED REFERENCE FOR IVAN
+You shouldn't need to read these docs or use this subsystem in your SVGAs.
+
+---
+
+
 > ### Power ------••-- Ease
 >```coffee
 >Take "Gradient", (Gradient)->
