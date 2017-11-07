@@ -6,3 +6,4 @@ Jump to [cd-module](https://github.com/cdig/cd-module/wiki)<br>
 * [[Gradient]]
 * [[Input]]
 * [[Scope]]
+* [[Tween]]
