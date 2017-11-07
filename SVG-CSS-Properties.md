@@ -1,1 +1,0 @@
-Most SVG styling is done with *presentation attributes*, like fill: `<g fill="red">`. However, some of these styles can be set using CSS properties. Here's the list: https://www.w3.org/TR/SVG/propidx.html
