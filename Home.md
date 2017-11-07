@@ -10,8 +10,14 @@
 * [Symbols](#symbols)
   * [Built-in Symbols](#built-in-symbols)
 * [Scopes](#scopes)
+  * [Event Functions](#event-functions)
+  * [Built-In Properties](#built-in-properties)
 * [Controls](#controls)
+* [Ease](#ease)
+* [Flow Arrows](#flow-arrows)
+* [Highlight](#highlight)
 * [HUD](#hud)
+* [Pressure](#hud)
 * [Deployment Requirements](#deployment-requirements)
   * [Performance Tips](#performance-tips)
 * [Grab Bag](#grab-bag)
@@ -211,7 +217,7 @@ Take ["Symbol"], (Symbol)->
 
     # Standard Practice: the setup function comes before other functions
 
-    setup: ()->  # `setup` is a Hook Function provided by SVGA.
+    setup: ()->  # `setup` is an Event Function provided by SVGA.
       @reset()   # It's safe to refer to stuff defined above AND below.
 
     reset: ()->
@@ -219,20 +225,22 @@ Take ["Symbol"], (Symbol)->
 
     setPos: (value)->
       @pos = value        # This is how you update a scope property.
-      for c in @children  # `children` is a Magic Property.
+      for c in @children  # `children` is a Built-In Property.
         c.update()        # Call update() on each child scope.
 ```
 
 <br>
 
-### Hook Functions
-There are a few special names you can use when declaring a function on the scope. The SVG Activity framework will call these functions in particular circumstances, if they exist. We refer to these functions as "hooks" because they let you _attach_ some custom code to a particular part of the framework, kinda like the framework has little hooks that you can hang your code from. To use these hooks, just create a scope function with the correct name. See `setup: ()->` in the example above. All of these are totally optional — you don't need to use any of them.
+### Event Functions
+There are a few special names you can use when declaring a function on the scope. The SVG Activity framework will call these functions in particular circumstances. They're optional — only make the ones you need.
 
 | Name | What It Does |
 |------- |------- |
 | [animate](#animate) | Called every frame while the SVGA is in animateMode. |
 | [setup](#setup) | Called once when the animation is first being initialized. |
 | [tick](#tick) | Called every frame, with options to turn it off and on. |
+
+*Note: There are two event functions missing from these docs: "animateMode" and "schematicMode". We never fully implemented Animate/Schematic Mode for SVGA, so we're not going to worry about them. They still exist, so if you have an existing SVGA with animateMode or schematicMode code, talk to Ivan if you have any questions about them.*
 
 <br>
 
@@ -277,7 +285,7 @@ myOtherFunction: ()->
 ```
 
 #### Don't Try This At Home
-You should not call the tick (or animate) function yourself — doing so will produce an error. If you'd like to have a function that is sometimes called by every frame, but sometimes called manually, extract that into a separate function:
+You should not call the tick (or animate) function yourself — doing so will produce an error. If you'd like to have a function that is sometimes called by every frame, but sometimes called manually, extract that into a separate function:
 ```coffee
 tick: ()-> @update()
 update: ()-> ...
@@ -294,10 +302,8 @@ update: ()-> ... # This code will run twice per frame! Very bad.
 
 <br>
 
-# Magic Properties
-The scope includes a few properties automatically. We call them "magic" because they just _magically appear_ on the scope — you don't need to do anything to include them.
-
-We'll look at them in two groups.
+# Built-In Properties
+The scope includes a few properties automatically. We'll look at them in two groups.
 
 <br>
 
@@ -443,7 +449,7 @@ The colors will be evenly spaced, so if you use three colors there will be one a
 ```coffee
 @linearGradient 90, "#F00", "teal", "rgb(200,100,0)", @suctionLine.pressure
 ```
-CSS3 colors won't work, sadly — that includes rgba and hsl.
+CSS3 colors won't work, sadly — that includes rgba and hsl.
 
 More about that angle of rotation...
 ```coffee
@@ -457,7 +463,7 @@ You generally don't have any control over the size and position of the gradient.
 If you put a gradient on an element, and the element disappears, it might be because the element had 0 width or 0 height (eg: a perfectly vertical or horizontal line). If this happens, you'll need to get Ivan's help. There's totally a workaround for this, but it's a bit complicated.
 
 #### @parent
-The parent scope contains this scope as a child. Be careful using @parent, since parents are initialized after children. Thus, using @parent inside the setup hook function is probably dangerous. In normal situations (see note under [@root](#-root)), if you call @parent.parent.parent.parent... eventually you'll reach the @root. @root.parent is null, so be careful.
+The parent scope contains this scope as a child. Be careful using @parent, since parents are initialized after children. Thus, using @parent inside the setup event function is probably dangerous. In normal situations (see note under [@root](#-root)), if you call @parent.parent.parent.parent... eventually you'll reach the @root. @root.parent is null, so be careful.
 
 ```coffee
 @x = @defPos + @parent.spacing
@@ -491,7 +497,7 @@ The colors will be evenly spaced and follow a center-to-outside order, so if you
 @radialGradient "#F00", "rgb(200,100,0)", @pumpLine.pressure
 ```
 
-You can use any valid CSS2 colors. CSS3 colors won't work, sadly — that includes rgba and hsl.
+You can use any valid CSS2 colors. CSS3 colors won't work, sadly — that includes rgba and hsl.
 
 You can also add a radius.
 
@@ -511,7 +517,7 @@ In this form, you add three properties to the start of the function call: `r`, `
 
 **Gotchas:** If you put a gradient on an element, and the element disappears, it might be because the element had 0 width or 0 height (eg: a perfectly vertical or horizontal line). If this happens, you'll need to get Ivan's help. There's totally a workaround for this, but it's a bit complicated.
 
-**Advanced:** The radial gradient isn't actually a oval — it's a conic (remember high school math?) — and there are additional properties you can set to manipulate the angle of the cone as it intersects with the plane of your element, creating parabolic gradients of varying steepness. This is super advanced, and if you want to do this you should talk to Ivan, but it's totally possible just by specifying the right properties when calling the radialGradient function.
+**Advanced:** The radial gradient isn't actually a oval — it's a conic (remember high school math?) — and there are additional properties you can set to manipulate the angle of the cone as it intersects with the plane of your element, creating parabolic gradients of varying steepness. This is super advanced, and if you want to do this you should talk to Ivan, but it's totally possible just by specifying the right properties when calling the radialGradient function.
 
 #### @root
 The very top of the scope tree. Corresponds to the `#root` element (advanced note: this is not the same as `document.rootElement`). All scopes generated from the Flash-exported SVG file will have a reference to this root scope. Scopes created in other places (eg: GUI, dynamic drawings) might have a null root property, depending.
@@ -843,7 +849,7 @@ Highlight button, @child1, @child2
 ```
 
 ### How It Works
-If a given element (or any descendant) has a stroke or fill, then when the highlight becomes active that stroke or fill will be replaced with an animated gradient. The original stroke or fill is restored after 4 seconds. To preserve detail, one of three gradients will be used — light, dark, or medium — depending on whether the stroke/fill is pure white, pure black, or otherwise. The highlight effect will be activated if the element is hovered over with a mouse, or tapped with a finger. For performance reasons, we won't activate the hover effect if the user sliders their finger over a highlight symbol — it must be a direct tap. Only one group of elements will be highlighted at a time. The effect is animated so long as the device is able to maintain 20FPS. If the device is too slow, the animation is disabled to improve performance.
+If a given element (or any descendant) has a stroke or fill, then when the highlight becomes active that stroke or fill will be replaced with an animated gradient. The original stroke or fill is restored after 4 seconds. To preserve detail, one of three gradients will be used — light, dark, or medium — depending on whether the stroke/fill is pure white, pure black, or otherwise. The highlight effect will be activated if the element is hovered over with a mouse, or tapped with a finger. For performance reasons, we won't activate the hover effect if the user sliders their finger over a highlight symbol — it must be a direct tap. Only one group of elements will be highlighted at a time. The effect is animated so long as the device is able to maintain 20FPS. If the device is too slow, the animation is disabled to improve performance.
 
 ## Rules
 Please keep in mind the [restrictions on touch input](Input#restrictions-on-touch-input).
@@ -975,7 +981,7 @@ Here are some things that are known to be slow, many of which will also bloat up
   * Our new art style uses gradients sparingly, so this is largely a solved problem.
 * The Way Flash Exports Stuff
   * Flash splits shapes into a stroke shape and a fill shape, so you end up with twice as much geometry data.
-  * Flash includes a lot of random garbage data — I strip out as much as I can, but there's some unused stuff that I can't remove since I can't tell that it's safe to remove it.
+  * Flash includes a lot of random garbage data — I strip out as much as I can, but there's some unused stuff that I can't remove since I can't tell that it's safe to remove it.
   * Flash wraps text elements with clip paths.
   * All of this is done so that the SVG more closely matches the graphic you drew in Flash (since you can draw stuff in Flash that can't be naturally represented in an SVG).
   * I put a lot of work into making SVGA fix these issues automatically, but I can only do so much. Future tools will be better (and we won't have to deal with Flash weirdness).
