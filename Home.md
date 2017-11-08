@@ -13,14 +13,15 @@
   * [Event Functions](#event-functions)
   * [Built-In Properties](#built-in-properties)
 * [Controls](#controls)
-* [Ease](#ease)
-* [Flow Arrows](#flow-arrows)
-* [Highlight](#highlight)
-* [HUD](#hud)
-* [Pressure](#hud)
+* [Tools](#tools)
+  * [Ease](#ease)
+  * [Flow Arrows](#flow-arrows)
+  * [Highlight](#highlight)
+  * [HUD](#hud)
+  * [Pressure](#pressure)
+  * [Dynamic Drawing](#dynamic-drawing)
 * [Deployment Requirements](#deployment-requirements)
   * [Performance Tips](#performance-tips)
-* [Grab Bag](#grab-bag)
 
 
 <br><br>
@@ -55,9 +56,9 @@ your-project-folder
 
 # config.coffee
 
-The `source/config.coffee` file gives you high-level control over some of the systems in SVGA.
+The [source/config.coffee](https://github.com/cdig/svga-starter/blob/v4-1/dist/source/config.coffee) file gives you high-level control over some of the systems in SVGA.
 
-Quick note: If you're embedding your SVGA into a cd-module, the `x-` attributes you add to your `<object>` tag override those specified in the config file. For more info, see the cd-module docs on [SVGA Configuration](https://github.com/cdig/cd-module/wiki#svga-configuration).
+*Note: If you're embedding your SVGA into a cd-module, the `x-` attributes you add to your `<object>` tag override those specified in the config file. For more info about config when embedding, see the cd-module docs on [SVGA Configuration](https://github.com/cdig/cd-module/wiki#svga-configuration).*
 
 Here are the properties you can configure:
 
@@ -103,7 +104,7 @@ If it's easier for you to read, you can format it like this:
 * `info` is the any additional info you'd like to include, such as a drawing number for reference, or a revision date or number.
 
 #### controlPanel
-**Please don't use this config property any more. Delete it from your existing animations. If you feel you still need it, please tell Ivan why!**
+*Please don't use this config property any more. Delete it from your existing animations. If you feel you still need it, please tell Ivan why!*
 
 The control panel is now a lot more intelligent — it'll try a bunch of different layouts and orientations, and pick whichever one will make your content render the largest.
 
@@ -114,26 +115,28 @@ For historical reference, here's what the options used to do:
 <br>
 
 ## Custom Config with `Mode`
-You can add your own custom variables to the config file:
+You can specify your own custom variables in the config file:
 
 ```coffee
 quality: "superb"
 ```
 
-To access them in your animation, you'll need to add `Mode` to your Takes. Then, in your code, you can say:
+To access them in your animation, add `Mode` to your Takes. Then, in your code you can say:
 
 ```coffee
 customQuality = Mode.get "quality"
 console.log customQuality # "superb"
 ```
 
-You can use this to pass in any primitive value (string, number, boolean), or a nested object containing primitives. Arrays aren't supported yet, but if you need them just ask.
+You can use this to provide primitives (strings, numbers, booleans), or a nested object of primitives. Arrays aren't supported yet, but if you need them just ask.
 
-You can also pass these values in via the HTML where your SVGA is loaded. For instructions on that, [see here](https://github.com/cdig/lunchboxsessions/wiki/Module-Embedded-Content). If you pass in a numeric value via HTML, you might need to convert it from a string to a number. Here's the recommended way to do that (note the `+` operator in front of the call to `Mode`, which forces a conversion to number.):
+You can also set these values in the HTML where your SVGA is loaded, using `x-` attributes:
 
 ```html
 <object data="animations/my-svga.min.html" x-power-level="9001"></object>
 ```
+
+ If you set a numeric value in the HTML, you'll need to do one extra step in your coffee — note the `+` operator in front of the call to `Mode`, which makes sure the result is a proper number value and not a string:
 
 ```coffee
 powerLevel = +Mode.get "power-level"
@@ -141,14 +144,14 @@ powerLevel = +Mode.get "power-level"
 
 In HTML, the naming convention for custom attributes is `x-lowercase-with-dashes`. You must have the `x-` prefix in your HTML, and you must _not_ have it in your coffee code when calling `Mode.get`.
 
-`Mode.get` will load `x-` attrs from the `<object>` tag first (see the note [here](#configcoffee)), and then fall back to the config.coffee file second. If neither match, the value will be `undefined`.
+When using `Mode.get`, the `x-` attrs in your `<object>` tag override any values in your config.coffee. If you ask for a value that doesn't match either source, the value will be `undefined`.
 
 
 <br><br>
 
 # Symbols
 
-A **Symbol** is the code that describes how one kind of element in your scene should behave. They're meant to be reusable, applying to many graphics within a single SVGA and easily copied from one SVGA to another.
+A **Symbol** is the code that specifies how a certain type of element in your scene should behave.
 
 <br>
 
@@ -173,7 +176,7 @@ Symbol "Cylinder", ["leftCylinder", "rightCylinder"], (element)->
 ```
 
 If you have more than one graphic element with the same instance name in Flash, they'll all be matched to this Symbol.
-(**Advanced:** If any of them are siblings, they'll be given slightly tweaked scope IDs so that they each have a unique ID.)
+(**Advanced:** If any of them are siblings, they'll be given slightly tweaked scope IDs so that they each have a unique ID within their parent.)
 
 <br>
 
@@ -187,7 +190,8 @@ This Symbol will automatically match any element with `"Line"` in the instance n
 
 HydraulicLine instances start out with a default pressure of 0, and automatically turn black in schematic mode by setting `@pressure = Pressure.black`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
 
-Also, be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
+#### HydraulicLine Warning
+Setting [@stroke](#stroke) or [@fill](#fill) on a HydraulicLine will break [@pressure](#pressure). This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
 
 <br>
 
@@ -691,7 +695,13 @@ Control.slider
 
 <br><br>
 
-# Ease
+# Tools
+
+Here are various tools you can use in your SVGA code. Each of them need to be added with `Take` before they can be used.
+
+<br>
+
+## Ease
 A bunch of little easing functions.
 
 They take in a number somewhere between A and B, and remap that number to the same distance between C and D.
@@ -714,9 +724,9 @@ Take "Ease", (Ease)->
   currentSpeed = Ease.ramp(@currentSpeed, targetSpeed, @deltaSpeed, dT)
 ```
 
-<br><br>
+<br>
 
-# Flow Arrows
+## Flow Arrows
 
 The FlowArrows tool works very much like it did before. You bake your lines in Flash, and paste the result into your Symbol code. In v3, the setup code has been simplified a fair bit, so make sure you're using the new v3 BakeLines tool. Existing animations' baked lines data will be automatically revised during the [v2-to-v3 upgrade](v2-to-v3-Upgrade-Guide).
 
@@ -730,12 +740,10 @@ Control.slider name: "Volume",   change: (v)=> @arrows.volume = v
 ```
 In the example above, `@arrows` is an **arrows instance**. `@line` will be referred to as the **arrows container**, and it will be used as the parent scope of the arrows instance.
 
-### markerBox
+#### markerBox
 If there is a markerBox anywhere inside the arrows container, this indicates that you are using invisible lines, and the system will hide all children of the arrows container. One gotcha: make sure you use the right arrows container when you call `FlowArrows`, otherwise you might find that portions of your schematic suddenly disappear — if you're using a markerBox, then the arrows container should contain only invisible lines and the markerBox.
 
-<br>
-
-## Instance Hierarchy
+### Instance Hierarchy
 An arrows instance contains several layers. In order from outer to inner:
 
 1. the **arrows instance** (also known as a "Set" in advanced usage), encompassing...
@@ -744,114 +752,85 @@ An arrows instance contains several layers. In order from outer to inner:
 
 Both the arrows instance and the segments support all the [instance properties](#instance-properties) listed below. That is, you can adjust the flow for an entire arrows instance (and everything it contains), or just for one segment within it. To figure out the name of a segment, mouse over an arrow and look in the browser console.
 
-<br>
+### Instance Properties
 
-## Instance Properties
-
-<br>
-
-### flow
+#### flow
 ```coffee
 @arrows.flow = 1
 ```
 Adjusts the speed of arrows movement. The typical range is -1 to 1, but you can use any number. Please only use this property to convey the speed of fluid flow. Do not use this just for visual effect/emphasis — it must *mean* "rate of flow".
 
-<br>
-
-### pressure
+#### pressure
 ```coffee
 @arrows.pressure = Pressure.drain
 ```
 Adjusts the pressure color of the arrows. Compatible with other pressure features used throughout SVGA, including values from the [[Pressure]] tool and scope [[@pressure]] values.
 
-<br>
+#### scale
+There's an `@arrows.scale` property, but it's deprecated in favour of `@arrows.volume`.
 
-### visible
+#### visible
 ```coffee
 @arrows.visible = false
 ```
 Sets whether this arrows instance (or segment) is visible. Only boolean values are allowed (which is why this property isn't named "alpha"). If an arrows instance is invisible, all the segments within it are invisible regardless of their visibility value.
 
-<br>
-
-### volume
+#### volume
 ```coffee
 @arrows.volume = 1
 ```
 Adjusts the size of the arrows, representing the volume of flow.
 
-<br>
-
-### Deprecated
-There's also an `@arrows.scale` property, but it's deprecated in favour of `@arrows.volume`.
-
-<br>
-
-## System Properties
+### System Properties
 The FlowArrows system offers a number of configuration options. These options apply to any `FlowArrows` calls that come afterward, so you can use different values for different sets of arrows.
 
 That said, it's *highly* recommend that you stick to the default values. Some of these options are pretty ill-considered, and when FlowArrows was first ported from Flash it... wasn't done with a great deal of care. So the way that they work now might change (or *disappear*) in a future version. Better to ween yourself off these customizations while you can.
 
-<br>
-
-### CONNECTED_DISTANCE
+#### CONNECTED_DISTANCE
 ```coffee
 FlowArrows.CONNECTED_DISTANCE = 1
 ```
 How close must two physically-disconnected points be to be treated as part of the same line?
 
-<br>
-
-### FADE_LENGTH
+#### FADE_LENGTH
 ```coffee
 FlowArrows.FADE_LENGTH = 50
 ```
 Over how great a distance do Arrows fade in/out?
 
-<br>
-
-### MIN_EDGE_LENGTH
+#### MIN_EDGE_LENGTH
 ```coffee
 FlowArrows.MIN_EDGE_LENGTH = 8
 ```
 How long must an edge be to survive being culled?
 
-<br>
-
-### MIN_SEGMENT_LENGTH
+#### MIN_SEGMENT_LENGTH
 ```coffee
 FlowArrows.MIN_SEGMENT_LENGTH = 200
 ```
 How long must a segment be before we put arrows on it?
 
-<br>
-
-### SCALE
+#### SCALE
 ```coffee
 FlowArrows.SCALE = 0.5 # Note: The default is now 0.5, not 1
 ```
 Visible size of arrows is multiplied by this value. It's not factored in to any of the other size/distance/speed values.
 
-<br>
-
-### SPACING
+#### SPACING
 ```coffee
 FlowArrows.SPACING = 600
 ```
 APPROXIMATELY how far apart should arrows be spaced? (+/-)50%
 
-<br>
-
-### SPEED
+#### SPEED
 ```coffee
 FlowArrows.SPEED = 200
 ```
 The speed Arrows move per second when flow is 1.
 
+<br>
 
-<br><br>
-
-# Highlight
+## Highlight
 
 >```coffee
 >Take "Highlight", (Highlight)->
@@ -873,15 +852,15 @@ Highlight button, @child1, @child2
 ### How It Works
 If a given element (or any descendant) has a stroke or fill, then when the highlight becomes active that stroke or fill will be replaced with an animated gradient. The original stroke or fill is restored after 4 seconds. To preserve detail, one of three gradients will be used — light, dark, or medium — depending on whether the stroke/fill is pure white, pure black, or otherwise. The highlight effect will be activated if the element is hovered over with a mouse, or tapped with a finger. For performance reasons, we won't activate the hover effect if the user sliders their finger over a highlight symbol — it must be a direct tap. Only one group of elements will be highlighted at a time. The effect is animated so long as the device is able to maintain 20FPS. If the device is too slow, the animation is disabled to improve performance.
 
-## Rules
+### Rules
 Please keep in mind the [restrictions on touch input](Input#restrictions-on-touch-input).
 
 #### Exceptions
 So long as each highlight group has at least one element that is obviously touchable and large enough to touch, then the entire group gets a pass. It's only when the entire group is untouchably small, or does not have an obviously touchable element, that the group is violating the restrictions.
 
-<br><br>
+<br>
 
-# HUD
+## HUD
 >```coffee
 >Take "HUD", (HUD)->
 >```
@@ -914,10 +893,9 @@ The Nodes count gives you a _rough_ indication of how complex your SVG graphic i
 #### FPS
 This shows you how quickly or slowly your animation is running.
 
+<br>
 
-<br><br>
-
-# Pressure
+## Pressure
 
 >```coffee
 >Take "Pressure", (Pressure)->
@@ -954,6 +932,10 @@ You can also use custom colors - **Please use arbitrary pressure colors sparingl
 
 Pressure is actually a standalone project, maintained separately from SVGA. For more, see: https://github.com/cdig/pressure
 
+<br>
+
+## Dynamic Drawing
+It is totally possible to do dynamic drawing in SVGA. There are a handful of low-level tools available via Take, capable of creating and animating everything from simple lines and shapes to complex morphing paths and procedural geometry. These tools aren't going to be documented, since they're technically "private APIs" — code that is part of the inner workings of SVGA. If you need to do dynamic drawing, talk to Ivan.
 
 
 <br><br>
@@ -1007,19 +989,3 @@ Here are some things that are known to be slow, many of which will also bloat up
   * Flash wraps text elements with clip paths.
   * All of this is done so that the SVG more closely matches the graphic you drew in Flash (since you can draw stuff in Flash that can't be naturally represented in an SVG).
   * I put a lot of work into making SVGA fix these issues automatically, but I can only do so much. Future tools will be better (and we won't have to deal with Flash weirdness).
-
-
-<br><br>
-
-# Grab Bag
-This is a section that contains random tips, suggestions, ideas.. that don't have a home (yet?) elsewhere in the docs. Sorry… I guess?
-
-<br>
-
-### HydraulicLine Warning
-Setting @stroke or @fill on a HydraulicLine will break @pressure. This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
-
-<br>
-
-### Dynamic Drawing
-It is totally possible to do dynamic drawing in SVGA. There are a handful of low-level tools available via Take, capable of creating and animating everything from simple lines and shapes to complex morphing paths and procedural geometry. These tools aren't going to be documented, since they're technically "private APIs" — code that is part of the inner workings of SVGA. If you need to do dynamic drawing, talk to Ivan.
