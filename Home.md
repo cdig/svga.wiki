@@ -6,8 +6,6 @@
 
 > **[Recent Changes](#recent-changes)**
 
-<br>
-
 * [Project Structure](#project-structure)
 * [config.coffee](#configcoffee)
   * [Custom Config with `Mode`](#custom-config-with-mode)
@@ -786,7 +784,6 @@ A button that runs a function when clicked/tapped.
 ```coffee
 Control.label
   name: "The Label"
-  click: ()=> # ...
 ```
 A simple text field that you can use to add annotations. It's *highly* recommended that you use the `group` property to associate your label with one or more specific controls. Otherwise, the label might end up wrapped to a different column than the thing it's supposed to annotate. Here's an example of using a label grouped with a slider:
 
