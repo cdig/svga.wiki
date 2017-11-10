@@ -4,7 +4,7 @@
 
 <br>
 
-> #### [Recent Changes](#recent-changes)
+> **[Recent Changes](#recent-changes)**
 
 <br>
 
