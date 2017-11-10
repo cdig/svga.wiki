@@ -419,10 +419,12 @@ A reference to the SVG DOM element that this scope was matched/created with. It'
 
 ### @id
 A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash. If two (or more) siblings have the same instance name, we'll add an incrementing number to the end of the ID, so that each sibling has its own ID.
+
 ```coffee
 console.log @id
 ```
-The [DOM `SCOPE` attribute](#dom) is the ID, making it easy to tell which scope corresponds with which element.
+
+The `SCOPE` attribute that shows up in the DOM (web inspector) in dev is this ID, making it easy to tell which scope corresponds with which element.
 
 <br>
 
@@ -466,7 +468,7 @@ These are the properties you'll use to manipulate your SVG graphics and produce 
 | [@scaleY](#scaley) | Value | Vertical scale in the local space |
 | [@show](#show) | Function | Run a fade-in animation |
 | [@stroke](#stroke) | Value | Line color |
-| [@text](#text) | Value | Set the text content of a child `<text>` or `<tspan>` element. |
+| [@text](#text) | Value | Set the text content of `<text>` or `<tspan>` |
 | [@x](#x) | Value | Horizontal position in the parent space |
 | [@y](#y) | Value | Vertical position in the parent space |
 
@@ -682,10 +684,13 @@ Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hyd
 <br>
 
 ### @text
-If this scope's element contains a `<text>` or `<tspan>` element, this property will let you set the text content of that element. Just place some text inside the text field before exporting the SVG.
+If this scope's element contains a `<text>` or `<tspan>` element, the `@text` property will let you set the text content.
+
 ```coffee
 @text = "I am Excellent!"
 ```
+
+Be sure there's *some* text inside the text field before exporting the SVG, or it might not export properly.
 
 See also: [align](#align)
 
