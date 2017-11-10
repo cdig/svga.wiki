@@ -9,9 +9,10 @@
   * [Custom Config with `Mode`](#custom-config-with-mode)
 * [Symbols](#symbols)
   * [Built-in Symbols](#built-in-symbols)
-* [Scopes](#scopes)
-  * [Event Functions](#event-functions)
-  * [Built-In Properties](#built-in-properties)
+* [Scopes](#scopes) (See below for property links)
+  * [Events](#events)
+  * [Scene Graph](#scene-graph)
+  * [Effects](#effects)
 * [Controls](#controls)
 * [Tools](#tools)
   * [Ease](#ease)
@@ -19,9 +20,39 @@
   * [Highlight](#highlight)
   * [HUD](#hud)
   * [Pressure](#pressure-2)
-  * [Dynamic Drawing](#dynamic-drawing)
+* [Dynamic Drawing](#dynamic-drawing)
 * [Deployment Requirements](#deployment-requirements)
-  * [Performance Tips](#performance-tips)
+* [Restrictions on Touch Input](#restrictions-on-touch-input)
+* [Performance Tips](#performance-tips)
+
+#### Scope Properties
+* [@align](#align)
+* [@alpha](#alpha)
+* [@children](#children)
+* [@dash](#dash)
+* [@debug](#debug)
+* [@element](#element)
+* [@fill](#fill)
+* [@hide](#hide)
+* [@id](#id)
+* [@initialHeight](#initialheight)
+* [@initialWidth](#initialwidth)
+* [@linearGradient](#lineargradient)
+* [@parent](#parent)
+* [@pressure](#pressure)
+* [@radialGradient](#radialgradient)
+* [@root](#root)
+* [@rotation](#rotation)
+* [@scaleX](#scalex)
+* [@scaleY](#scaley)
+* [@scale](#scale)
+* [@setup](#setup)
+* [@show](#show)
+* [@stroke](#stroke)
+* [@text](#text)
+* [@tick](#tick)
+* [@x](#x)
+* [@y](#y)
 
 
 <br><br>
@@ -153,9 +184,8 @@ When using `Mode.get`, the `x-` attrs in your `<object>` tag override any values
 
 A **Symbol** is the code that specifies how a certain type of element in your scene should behave.
 
-<br>
+To create a new symbol from an empty template:
 
-### Creating A Symbol
 1. Create a new coffee file in your `source` folder.
 1. Copy-paste the contents of the [default template symbol](https://github.com/cdig/svga-starter/blob/v4-1/dist/source/symbol.coffee).
 1. Replace the `"SYMBOL_NAME"` string with the name of your symbol. It should be consistent with your coffee file name.
@@ -163,9 +193,6 @@ A **Symbol** is the code that specifies how a certain type of element in your sc
     * coffee file: `my-symbol.coffee`
     * symbol name: `"MySymbol"`
 
-<br>
-
-### Instance Names
 After the Symbol name, you'll see an array.
 ```coffee
 Symbol "MySymbol", [], (element)->
@@ -183,29 +210,12 @@ If you have more than one graphic element with the same instance name in Flash, 
 ## Built-in Symbols
 SVGA includes a few built-in symbols. These will be automatically paired up with elements in your SVG.
 
-<br>
+* [BackgroundCover](#backgroundcover)
+* [HydraulicField](#hydraulicfield)
+* [HydraulicLine](#hydraulicline)
+* [Labels](#labels)
 
-### HydraulicLine
-This Symbol will automatically match any element with `"Line"` in the instance name.
-
-HydraulicLine instances start out with a default pressure of 0, and automatically turn black in schematic mode by setting `@pressure = Pressure.black`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
-
-#### HydraulicLine Warning
-Setting [@stroke](#stroke) or [@fill](#fill) on a HydraulicLine will break [@pressure](#pressure). This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
-
-<br>
-
-### HydraulicField
-This Symbol will automatically match any element with `"Field"` in the instance name.
-
-HydraulicField instances start out with a default pressure of 0, and automatically turn white in schematic mode by setting `@pressure = Pressure.white`. It's up to you to set them back to the desired color once the SVGA returns to animate mode.
-
-<br>
-
-### Labels
-This Symbol will automatically match the element with the `"labelsContainer"` instance name, if it exists.
-
-It adds [Reactions](Action-Reaction) that show and hide the element when labels are toggled on and off. It will also dynamically change the text color of labels based on the background color, to preserve contrast.
+* [Default Scope](#default-scope)
 
 <br>
 
@@ -216,8 +226,35 @@ It will automatically set their fill color to match the background, allowing the
 
 <br>
 
+### HydraulicField
+This Symbol will automatically match any element with `"Field"` in the instance name.
+
+HydraulicField instances start out with a default pressure of 0, and automatically turn white in the (deprecated) schematic mode by setting `@pressure = Pressure.white`. It's up to you to set them back to the desired color once the SVGA returns to the (...deprecated) animate mode.
+
+<br>
+
+### HydraulicLine
+This Symbol will automatically match any element with `"Line"` in the instance name.
+
+HydraulicLine instances start out with a default pressure of 0.
+
+They automatically turn black in the (now deprecated) schematic mode by setting `@pressure = Pressure.black`. It's up to you to set them back to the desired color once the SVGA returns to the (now deprecated, sigh) animate mode.
+
+#### HydraulicLine Warning
+Setting [@stroke](#stroke) or [@fill](#fill) on a HydraulicLine will break [@pressure](#pressure). This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
+
+<br>
+
+### Labels
+This Symbol will automatically match the element with the `"labelsContainer"` instance name, if it exists.
+
+It adds behaviour to hide and show the labelsContainer when the Labels setting is turned on and off. It will also dynamically change the fill and stroke color of everything inside the labelsContainer based on the background color, to preserve contrast.
+
+<br>
+
 ### Default Scope
-When an element in your SVG doesn't match any Symbol, it'll be given a **Default Scope** and a default instance name, something like `"child0"`. A Default Scope acts just like any other scope.
+When an element in your SVG doesn't match any of the above built-in symbols or any of the symbols you've defined, it'll be given a **Default Scope** and a default instance name, something like `"child0"`. A Default Scope acts just like any other scope.
+
 ```coffee
 @child0.x = 20
 @child1.fill = "red"
@@ -230,7 +267,7 @@ When an element in your SVG doesn't match any Symbol, it'll be given a **Default
 
 A **Scope** is an object that represents a single instance of a [Symbol](#symbols), tightly connected with a single graphic element in the SVG. It provides handy functions for manipulating the instance, and holds on to instance-specific data.
 
-For reference, here's a Symbol definition with quick comments about the Scope. Detailed reference to follow.
+For reference, here's a Symbol definition with quick comments about the Scope.
 
 ```coffee
 Take ["Symbol"], (Symbol)->
@@ -242,59 +279,88 @@ Take ["Symbol"], (Symbol)->
     defPos: 0    # Remember to use colon, not equals.
 
     # Standard Practice: the setup function comes before other functions
-
-    setup: ()->  # `setup` is an Event Function provided by SVGA.
-      @reset()   # It's safe to refer to stuff defined above AND below.
-
+    
+    setup: ()->  # `setup` is an Event property
+      @reset()   # It's safe to refer to scope properties & functions defined above AND below.
+    
     reset: ()->
       @setPos @defPos
-
+    
     setPos: (value)->
       @pos = value        # This is how you update a scope property.
-      for c in @children  # `children` is a Built-In Property.
+      for c in @children  # `children` is a Scene Graph property
         c.update()        # Call update() on each child scope.
 ```
 
 <br>
 
-### Event Functions
-There are a few special names you can use when declaring a function on the scope. The SVG Activity framework will call these functions in particular circumstances. They're optional — only make the ones you need.
+## Events
+There are a few special property names you can use when declaring a function on the scope. The SVG Activity framework will call these functions in particular circumstances.
 
 | Name | What It Does |
-|------- |------- |
-| [animate](#animate) | Called every frame while the SVGA is in animateMode. |
-| [setup](#setup) | Called once when the animation is first being initialized. |
-| [tick](#tick) | Called every frame, with options to turn it off and on. |
+|--------- |------------- |
+| [@setup](#setup) | Called once when the animation first opens. |
+| [@tick](#tick) | Called every frame. |
 
-*Note: There are two event functions missing from these docs: "animateMode" and "schematicMode". We never fully implemented Animate/Schematic Mode for SVGA, so we're not going to worry about them. They still exist, so if you have an existing SVGA with animateMode or schematicMode code, talk to Ivan if you have any questions about them.*
+#### Deprecated Events
+There are a bunch of events that used to be documented here: `animateMode`, `schematicMode`, and `animate`. We never fully implemented Animate/Schematic Mode for SVGA, so we're not going to bother with these functions going forward. They still exist (for backwards compatibility), so if you have an existing SVGA that uses one of these functions, talk to Ivan if you have any questions about them.
+
+#### Don't Try This At Home
+You should not call the event functions yourself — doing so will produce an error.
+
+If you'd like more control over when your code runs, write your own scope functions and call them as needed.
+
+```coffee
+tick: (time, dt)->
+  # Code that runs every frame
+  if doUpdate
+    @update()
+
+update: ()->
+  # Code that only runs when doUpdate is true
+```
+
+In the above example, the `update` function will be called each frame when `doUpdate` is true. You can also call `update` from elsewhere — say, from a parent scope — but be careful, as this can lead to performance problems if you (eg) accidentally call `update` redundantly:
+
+```coffee
+# Parent Scope
+tick: (time, dt)->
+  @child0.update()
+
+# Child Scope
+tick: (time, dt)->
+  @update()
+
+update: ()->
+  # This code will run twice per frame! Very bad.
+```
 
 <br>
 
-#### @animate
-```coffee
-animate: (time, dt)->
-```
-Called every frame while the SVGA is in animateMode. The function will be given 2 arguments: The time in seconds since the SVGA entered animateMode, and the dt (delta time) since the previous frame. You can use these arguments to do time-based animation, as opposed to frame-based animation.
+### @setup
+Called once when the animation first opens.
 
-For a more advanced note about `animate`, see the subsection below named [Don't Try This At Home](#dont-try-this-at-home), since it applies to both `animate` and `tick`.
-
-#### @setup
 ```coffee
 setup: ()->
+  # My setup code
 ```
+
 Children will be setup before their parents. Therefore, it's safe to refer to your children, but not your parents.
 
-#### @tick
+<br>
+
+### @tick
+Called every frame.
+
 ```coffee
 tick: (time, dt)->
+  # My animation code
 ```
-Called every frame. The function will be given 2 arguments: The time in seconds since the SVGA entered animateMode, and the dt (delta time) since the previous frame. You can use these arguments to do time-based animation, as opposed to frame-based animation.
 
-You can manually turn the tick on and off.
+The function will be given 2 arguments: The time in seconds since the SVGA started running, and the dt (delta time) since the previous frame. You can use these arguments to do framerate-independent animation.
+
+You can start and stop the tick function, if needed:
 ```coffee
-tick: (time, dt)-> ...
-
-myOtherFunction: ()->
   # The tick function will no longer be called each frame.
   @tick.stop()
 
@@ -310,44 +376,21 @@ myOtherFunction: ()->
   @tick.toggle()
 ```
 
-#### Don't Try This At Home
-You should not call the tick (or animate) function yourself — doing so will produce an error. If you'd like to have a function that is sometimes called by every frame, but sometimes called manually, extract that into a separate function:
-```coffee
-tick: ()-> @update()
-update: ()-> ...
-```
-In this example, the `update` function will be called every frame (unless you run `@tick.stop()`), but you can also call `@update()` yourself elsewhere in the code. Be careful, as this can lead to performance problems if you (eg) accidentally call the update() function redundantly:
-```
-# Parent Scope
-tick: ()-> @child0.update()
-
-# Child Scope
-tick: ()-> @update()
-update: ()-> ... # This code will run twice per frame! Very bad.
-```
-
-<br>
-
-# Built-In Properties
-The scope includes a few properties automatically. We'll look at them in two groups.
-
 <br>
 
 ## Scene Graph Properties
-These deal with a Scope's place in your scene graph (that is, the hierarchy of scopes that mirrors the hierarchy of elements in your SVG).
+These properties deal with a Scope's place in your scene graph (that is, the hierarchy of parent & child scopes).
 
-| Name | What It Does |
+| Name | Description |
 |--------- |------------- |
 | [@children](#children) | An array of child scopes. It might be empty, but never null. |
 | [@element](#element) | The SVG graphic element corresponding to this scope. Useful for debugging. |
 | [@id](#id) | This is the instance name of the scope. Useful for debugging. |
 | [@parent](#parent) | The parent of this scope, if it has one. Null if it doesn't. |
-| [@root](#root) | The root scope, from which all* other scopes descend. |
+| [@root](#root) | The root scope, from which all your other scopes descend. |
 
-**Well, most. There are exceptions, but you won't encounter them until you get into some more [advanced topics](#okay-but-why-have-scope-at-all).*
-
-### Child IDs
-In addition to the above scene graph properties, a scope property will be added with the name (aka [id](#id)) of each child scope, so you can access it directly from the parent. This mirrors the behaviour in Flash for accessing child symbols using their instance name.
+#### Children By Name
+Each scope also includes named access to each of its children.
 
 In this example, we're accessing two child scopes by name, and then setting the `x` on those scopes.
 ```coffee
@@ -357,15 +400,58 @@ In this example, we're accessing two child scopes by name, and then setting the 
 
 <br>
 
-## Effect Properties
-These properties add all the behaviour that makes scopes useful. These are the properties you'll use to manipulate your SVG graphics and produce animation.
+### @children
+An array of child scopes inside the current scope. You shouldn't ever make changes to this array, but it's fine to loop over it and do something with each child.
 
-| Name | Type | Quick Description (if it isn't obvious) |
+```coffee
+# Move all the children to the horizontal origin
+for child in @children
+  child.x = 0
+```
+
+<br>
+
+### @element
+A reference to the SVG DOM element that this scope was matched/created with. It's highly recommended that you *never* do anything using this property, since reading or writing the DOM is a major source of cross-browser and performance problems. If you have a situation where you need direct access to the element for a scope, talk to Ivan and he'll point you to the right tool to use or, if you need to do something especially crazy, get you started with the [advanced tools](SVG).
+
+<br>
+
+### @id
+A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash. If two (or more) siblings have the same instance name, we'll add an incrementing number to the end of the ID, so that each sibling has its own ID.
+```coffee
+console.log @id
+```
+The [DOM `SCOPE` attribute](#dom) is the ID, making it easy to tell which scope corresponds with which element.
+
+<br>
+
+### @parent
+The parent scope contains this scope as a child. Be careful using @parent, since parents are initialized after children. Thus, using @parent inside the [setup event function](#setup) is probably dangerous. In normal situations (see note under [@root](#root)), if you call @parent.parent.parent.parent... eventually you'll reach the @root. @root.parent is null, so be careful.
+
+```coffee
+@x = @defPos + @parent.spacing
+```
+
+<br>
+
+### @root
+The very top of the scope tree. Corresponds to the `#root` element (advanced note: this is not the same as `document.rootElement`). All scopes generated from the Flash-exported SVG file will have a reference to this root scope. Scopes created in other places (eg: GUI, dynamic drawings) might have a null root property, depending.
+
+```coffee
+@drain() if @root.draining
+```
+
+<br>
+
+## Effect Properties
+These are the properties you'll use to manipulate your SVG graphics and produce animation. If a property is a "Value" type, you'll set it with `=`. If a property is a "Function" type, you'll call it with `()`.
+
+| Name | Type | Description |
 |----------|-----|--------------|
 | [@align](#align) | Value | Text alignment for the .text property |
 | [@alpha](#alpha) | Value | Transparency |
 | [@dash](#dash) | Function | Sets the dash pattern of lines |
-| [@debug](#debug) | Value | A selection of debug tools |
+| [@debug](#debug) | N/A | A selection of debug tools |
 | [@fill](#fill) | Value | Solid color |
 | [@hide](#hide) | Function | Run a fade-out animation |
 | [@initialHeight](#initialheight) | Value | The height of the element when the animation started |
@@ -379,44 +465,45 @@ These properties add all the behaviour that makes scopes useful. These are the p
 | [@scaleY](#scaley) | Value | Vertical scale in the local space |
 | [@show](#show) | Function | Run a fade-in animation |
 | [@stroke](#stroke) | Value | Line color |
-| [@text](#text) | Value | Set the textContent of a child `<text>` or `<tspan>` element. |
+| [@text](#text) | Value | Set the text content of a child `<text>` or `<tspan>` element. |
 | [@x](#x) | Value | Horizontal position in the parent space |
 | [@y](#y) | Value | Vertical position in the parent space |
 
-If a property is a Value type, you'll set it with `=`. If a property is a Function type, you'll call it (or access a sub-property). See the examples for more examples and usage info.
+<br>
+
+### @align
+This property lets you set text alignment, like so: `@align = "center"`. Valid values are `"left"`, `"center"`, and `"right"`. Like the [text](#text) property, this only works if the current element contains a `<text>` or `<tspan>`.
 
 <br>
 
-## Property Details
+### @alpha
+You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is the same as `@alpha = 0`, and `@alpha = true` is the same as `@alpha = 1`.
 
-#### @align
-This property lets you set text alignment, like so: `@align = "center"`. Valid values are `"left"`, `"center"`, and `"right"`. Like the [text](#text) property, this only works if the current element contains a `<text>` or `<tspan>`.
+When you read the value, it'll always be a number, but because of [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)/[falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) this is probably fine for all common use cases (eg: you can say `if @alpha`, you don't need to say `if @alpha > 0`).
 
-#### @alpha
-You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is the same as `@alpha = 0`, and `@alpha = true` is the same as `@alpha = 1`. When you read the value, it'll always be a number, but because of [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)/[falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) this is probably fine for all common use cases (eg: you can say `if @alpha`, you don't need to say `if @alpha > 0`). When the alpha value is 0, the element will be automatically removed from the DOM, and then reinserted when the value is non-zero. This *probably* has a net-positive effect on performance (it depends how often you're doing it, since there's a small cost each time).
+When the alpha value is 0, the element will be automatically removed from the DOM, and then reinserted when the value is non-zero. This *probably* has a net-positive effect on performance (it depends how often you're doing it, since there's a small cost each time).
 
-#### @children
-An array of child scopes inside the current scope. You shouldn't ever make changes to this array, but it's fine to loop over it and do something with each child.
+<br>
 
-```coffee
-# Move all the children to x=0
-for child in @children
-  child.x = 0
-```
-
-#### @dash
+### @dash
 The `dash` function sets a dashed pattern on any lines in this scope.
 ```coffee
-@dash.pilot() # Set a pilot line pattern
-@dash.manifold() # Set a manifold line pattern
 @dash "3 4 5 6" # Set a custom dash pattern
 ```
 
-#### @debug
-A collection of tools that is useful for debugging symbols. Currently there's just `point`, but we'll have more tools here in the future.
+It also has a few built-in patterns:
+```coffee
+@dash.pilot() # Set a pilot line pattern
+@dash.manifold() # Set a manifold line pattern
+```
+
+<br>
+
+### @debug
+A collection of tools that is useful for debugging symbols. Currently there's just `point`, but there might be more tools here in the future.
 
 #### @debug.point
-Creates a child element that is useful for figuring out position, scale, and rotation.
+Creates a child visual marker element that is useful for figuring out position, scale, and rotation.
 ```coffee
 p = @debug.point() # Creates a simple debug point
 p.x = 50 # Points can be moved, rotated, and scaled
@@ -424,35 +511,32 @@ p.x = 50 # Points can be moved, rotated, and scaled
 q = @debug.point "#FF0" # Creates a debug point with a yellow center
 r = @debug.point "#0FF" # Colored points are useful when tracking several values at once
 ```
-The point is created as a child of the current scope. Thus, creating a simple debug point is a great way to see where your origin point is at runtime. When you move, scale, and rotate your scope, the point transforms with it (because it's a child). Make as many points as you need, give them colors to tell them apart, and move them around as needed.
+The point is created as a child of the current scope. Thus, creating a simple debug point is a great way to see where your origin point is. When you move, scale, and rotate your scope, the point transforms with it (because it's a child). Make as many points as you need, give them colors to tell them apart, and move them around as needed. Just don't be creating points in your tick function, hey?
 
-#### @element
-A reference to the SVG DOM element that this scope was matched/created with. It's highly recommended that you *never* do anything using this property, since reading or writing the DOM is a major source of cross-browser and performance problems. If you have a situation where you need direct access to the element for a scope, talk to Ivan and he'll point you to the right tool to use or, if you need to do something especially crazy, get you started with the [advanced tools](SVG).
+<br>
 
-#### @fill
+### @fill
 Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 ```coffee
 @fill = "#F00"
 ```
 
-#### @hide
+<br>
+
+### @hide
 ```coffee
 @hide 1
 ```
 `@hide` is a function that runs a fade-out animation on the element, taking it from the current alpha down to 0. The default duration is 1 second, but a custom duration can be given as an argument.
 
-#### @id
-A cleaned-up version of the instance name, or a dynamically generated name if this element wasn't given an instance name in Flash. If two (or more) siblings have the same instance name, we'll add an incrementing number to the end of the ID, so that each sibling has its own ID.
-```coffee
-console.log @id
-```
-The [DOM `SCOPE` attribute](#dom) is the ID, making it easy to tell which scope corresponds with which element.
+<br>
 
-
-#### @initialHeight
+### @initialHeight
 See initialWidth:
 
-#### @initialWidth
+<br>
+
+### @initialWidth
 This gives you the width of the element, as it was when the animation first started. Unlike the `width` value in Flash, the `initialWidth` value is not updated as you transform the element and its children.
 ```coffee
 console.log @initialWidth
@@ -462,7 +546,9 @@ console.log @initialWidth # Same as before
 ```
 The reason that this value is not updated is that computing the size of an element requires either reading from the DOM (which is slow) or doing matrix math (which is hard).
 
-#### @linearGradient
+<br>
+
+### @linearGradient
 Sets the fill color to a linear gradient. In the simplest form, you call it as a function, giving it an angle of rotation and a list of colors to use as stops.
 ```coffee
 @linearGradient 0, "red", "green"
@@ -488,14 +574,9 @@ You generally don't have any control over the size and position of the gradient.
 #### Gotchas
 If you put a gradient on an element, and the element disappears, it might be because the element had 0 width or 0 height (eg: a perfectly vertical or horizontal line). If this happens, you'll need to get Ivan's help. There's totally a workaround for this, but it's a bit complicated.
 
-#### @parent
-The parent scope contains this scope as a child. Be careful using @parent, since parents are initialized after children. Thus, using @parent inside the setup event function is probably dangerous. In normal situations (see note under [@root](#-root)), if you call @parent.parent.parent.parent... eventually you'll reach the @root. @root.parent is null, so be careful.
+<br>
 
-```coffee
-@x = @defPos + @parent.spacing
-```
-
-#### @pressure
+### @pressure
 Set the fill or stroke color (depending on the Symbol) based on a standard [[Pressure]] number. When read, gives the most recently used pressure value.
 
 ```coffee
@@ -504,7 +585,9 @@ Set the fill or stroke color (depending on the Symbol) based on a standard [[Pre
 
 Take heed of the [HydraulicLine Warning](#hydraulicline-warning)
 
-#### @radialGradient
+<br>
+
+### @radialGradient
 Set the fill color to a radial gradient. In the simplest form, you call it as a function, giving it a list of colors to use as stops.
 
 ```coffee
@@ -545,14 +628,8 @@ In this form, you add three properties to the start of the function call: `r`, `
 
 **Advanced:** The radial gradient isn't actually a oval — it's a conic (remember high school math?) — and there are additional properties you can set to manipulate the angle of the cone as it intersects with the plane of your element, creating parabolic gradients of varying steepness. This is super advanced, and if you want to do this you should talk to Ivan, but it's totally possible just by specifying the right properties when calling the radialGradient function.
 
-#### @root
-The very top of the scope tree. Corresponds to the `#root` element (advanced note: this is not the same as `document.rootElement`). All scopes generated from the Flash-exported SVG file will have a reference to this root scope. Scopes created in other places (eg: GUI, dynamic drawings) might have a null root property, depending.
-
-```coffee
-@drain() if @root.draining
-```
-
 <br>
+
 ### @rotation
 Set/get the element's angle of rotation in degrees.
 
@@ -560,38 +637,50 @@ Set/get the element's angle of rotation in degrees.
 @rotation = 45
 ```
 
-#### @scale
+<br>
+
+### @scale
 Sets the value for both scaleX and scaleY to the given value. When read, gives the average of scaleX and scaleY.
 
 ```coffee
 @scale = 0.5
 ```
 
-#### @scaleX
+<br>
+
+### @scaleX
 Horizontal scale. Scaling is *local* to the coordinate space of the element, so if you rotate the element, the scale direction will rotate as well.
 ```coffee
 @scaleX = 2
 ```
 
-#### @scaleY
+<br>
+
+### @scaleY
 Vertical scale. Scaling is *local* to the coordinate space of the element, so if you rotate the element, the scale direction will rotate as well.
 ```coffee
 @scaleY = 1/@scaleX # Squash & stretch anyone?
 ```
 
-#### @show
+<br>
+
+### @show
 ```coffee
 @show 1
 ```
 `@show` is a function that runs a fade-in animation on the element, taking it from the current alpha up to 1. The default duration is 1 second, but a custom duration can be given as an argument.
 
-#### @stroke
+<br>
+
+### @stroke
 Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 ```coffee
 @stroke = "#FFF"
 ```
 
-#### @text
+<br>
+
+### @text
 If this scope's element contains a `<text>` or `<tspan>` element, this property will let you set the text content of that element. Just place some text inside the text field before exporting the SVG.
 ```coffee
 @text = "I am Excellent!"
@@ -599,35 +688,112 @@ If this scope's element contains a `<text>` or `<tspan>` element, this property 
 
 See also: [align](#align)
 
-#### @x
+<br>
+
+### @x
 Horizontal position of the element within the *parent's* coordinate space. Note the difference between this and the scale properties, which work on the *local* coordinate space. The difference being that scale is affected by the element's rotation, position is not.
 ```coffee
 @x = 10
 ```
 
-#### @y
+<br>
+
+### @y
 Vertical position of the element within the *parent's* coordinate space. Note the difference between this and the scale properties, which work on the *local* coordinate space. The difference being that scale is affected by the element's rotation, position is not.
 ```coffee
 @y += @speed
 ```
+
 
 <br><br>
 
 # Controls
 Control is the tool you use to add GUI controls to your animation. Each control you create is added in order to the Control Panel. The Control Panel layout is dynamic, and adapts based on the size and shape of the viewport.
 
-### A Note About Bound Functions
-In the examples below, you'll see `()=>`, which is a special form of function in CoffeeScript known as a "bound function". You need to use bound functions with controls, or else `@` will not work correctly inside the function.
+#### Groups
+You can add a `group` property to your control definition, specifying a color. All elements with the same group color will be wrapped in a box of that color. Groups are never split across columns, so don't make them too big or you'll be punishing users with small screens.
+
+```coffee
+Control.slider
+  name: "Main DCV"
+  group: "hsl(220, 45%, 55%)"
+  snaps: [0.5]
+  change: (v)=> # ...
+
+Control.label
+  name: "-  0  +"
+  group: "hsl(220, 45%, 55%)"
+```
+
+#### A Note About Bound Functions
+In the Control examples, you'll see `()=>`, which is a special form of function in CoffeeScript known as a "bound function". You need to use bound functions with controls, or else `@` properties will not work correctly inside the function.
 
 <br>
 
 ### Button
 ```coffee
 Control.button
-  name: "The Label"
-  click: ()=> ...
+  name: "Start Dinner"
+  click: ()=> # ...
 ```
-A button that runs a function when clicked/tapped. The width of the button is based on the length of the name.
+A button that runs a function when clicked/tapped.
+
+<br>
+
+### Label
+```coffee
+Control.label
+  name: "The Label"
+  click: ()=> # ...
+```
+A simple text field that you can use to add annotations. It's *highly* recommended that you use the `group` property to associate your label with one or more specific controls. Otherwise, the label might end up wrapped to a different column than the thing it's supposed to annotate. Here's an example of using a label grouped with a slider:
+
+```coffee
+Control.slider
+  name: "Main DCV"
+  group: "hsl(220, 45%, 55%)"
+  snaps: [0.5]
+  change: (v)=> # ...
+
+Control.label
+  name: "-  0  +"
+  group: "hsl(220, 45%, 55%)"
+```
+
+<br>
+
+### Popover
+A control that allows you to choose a current state from a list of choices. Similar in purpose to [Selector](#selector), but allowing for more choices.
+
+First, you create the popover control.
+
+```coffee
+powerLevel = Control.popover
+  name: "Power Level"
+```
+
+The name is an optional label that will be placed above the control.
+
+Next, you add any number of modes that the popover can be in. In this example, we add three modes.
+
+```coffee
+lowPower = powerLevel.button
+  name: "Low Power"
+  active: true
+  click: ()=> # ...
+
+highPower = powerLevel.button
+  name: "High Power"
+  click: ()=> # ...
+
+excessPower = powerLevel.button
+  name: "> 9000"
+  click: ()=> #...
+```
+
+Notice that the "Low Power" button is marked as active by default. You **must** mark one of your buttons as active.
+
+We've created variables for the three buttons in the popover list, so that they can be accessed later on (eg: if you want to add them to Highlight). You don't have to do this if you don't need it.
 
 <br>
 
@@ -643,17 +809,21 @@ A button that runs a function when pressed down, and then another function when 
 <br>
 
 ### Selector
-A segmented button-like element that can be placed in one of several modes. Kinda like a radio input.
+A segmented button-like control that can be placed in one of several modes. Kinda like a radio input.
 
-First, you create the selector element.
+First, you create the selector control.
+
 ```coffee
 solSelector = Control.selector
   name: "Active Solenoid"
 ```
+
 The name is an optional label that will be placed above the button. Just omit that property if you don't want it:
+
 ```coffee
 blankSelector = Control.selector()
 ```
+
 Next, you add any number of modes that the selector can be in.
 
 In this example, we add three modes.
@@ -665,35 +835,58 @@ leftSol = solSelector.button
 
 noSol = solSelector.button
   name: "None"
-  click: ()=> @pilotSection.shift "center"
   active: true
+  click: ()=> @pilotSection.shift "center"
 
 rightSol = solSelector.button
   name: "Right"
   click: ()=> @pilotSection.shift "left"
 ```
+
 We've created a variable to hold each of the three mode buttons so that they can be accessed later on (eg: if you want to add them to Highlight). This is not required. Also notice that the "None" mode is marked as active by default. It's a good idea to mark one of your modes as active.
+
+If you just need a simple on/off control, you should use a [switch](#switch).
 
 <br>
 
 ### Slider
+A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1.
+
 ```coffee
 Control.slider
   name: "The Label"
-  change: (v)=> ...
+  change: (v)=> # ...
 ```
-A slider that runs a function when moved. The function is given the current position of the slider, in the range 0 to 1.
 
 If you'd like to start the slider at a specific position, use the `value` property.
 ```coffee
 Control.slider
   name: "The Label"
   value: 0.5
-  change: (v)=> ...
+  change: (v)=> # ...
 ```
 
+You can add snap points to the slider, which make it easier for the user to hit a precise value. The `snaps` property is an array of numbers in the range 0 to 1.
+
+```coffee
+Control.slider
+  name: "The Label"
+  snaps: [0.5, 0.7]
+  value: 0.5
+  change: (v)=> # ...
+```
+
+### Switch
+The Switch control is a simple on-off toggle switch.
+
+```coffee
+Control.switch
+  name: "Power"
+  click: (v)=> # ...
+```
 
 <br><br>
+
 
 # Tools
 
@@ -704,7 +897,9 @@ Here are various tools you can use in your SVGA code. Each of them need to be ad
 ## Ease
 A bunch of little easing functions.
 
-They take in a number somewhere between A and B, and remap that number to the same distance between C and D.
+They take an input number and a lower/upper input range that that number should sit between, and remap the number to the same relative position between a lower/upper output range.
+
+The most common ease function is `Ease.linear`:
 
 ```coffee
 Take "Ease", (Ease)->
@@ -712,25 +907,53 @@ Take "Ease", (Ease)->
   Ease.linear(5, 0, 10, 0, 100) # The result will be 50
 ```
 
-For full docs go here: https://github.com/cdig/ease
+There are other ease functions, which bias the value based on a curve. Here are their signatures, so you can see the default values:
+
+```coffee
+# Note, this one takes a special argument in the #2 position
+Ease.power(input, power = 1, inputMin = 0, inputMax = 1, outputMin = 0, outputMax = 1, clip = true)
+
+# This is the same as calling Ease.power() with a power of 2
+Ease.quadratic(input, inputMin = 0, inputMax = 1, outputMin = 0, outputMax = 1, clip = true)
+
+# This is the same as calling Ease.power() with a power of 3
+Ease.cubic(input, inputMin = 0, inputMax = 1, outputMin = 0, outputMax = 1, clip = true)
+
+# This is the same as calling Ease.power() with a power of 4
+Ease.quartic(input, inputMin = 0, inputMax = 1, outputMin = 0, outputMax = 1, clip = true)
+
+# This one hasn't been tested yet. Try it out and let me know!
+Ease.sin(input, inputMin = 0, inputMax = 1, outputMin = 0, outputMax = 1, clip = true)
+```
+
+Knowing the default values is handy if you're doing normalized math:
+
+```coffee
+# Great way to map something into a normalized range
+Ease.linear myValue, -1, 1
+
+# Great way to apply curvature but stay normalized
+Ease.power myValue, myExponent
+```
 
 ### Ramp
 
-There's one special easing function unique to SVGA, for easing from one value to another at a certain rate.
+There's one special easing function unique to SVGA, for easing from one value to another at a certain rate. This is super handy for time-based animation (rather than frame-based animation).
 
 ```coffee
 Take "Ease", (Ease)->
-# newCurrentValue = Ease.ramp(currentValue, targetValue, rateOfChange, dT)
-  currentSpeed = Ease.ramp(@currentSpeed, targetSpeed, @deltaSpeed, dT)
+# Here's the signature:
+# newCurrentValue = Ease.ramp(currentValue, targetValue, rateOfChange, dt)
+
+# Here's how you use it:
+currentSpeed = Ease.ramp(@currentSpeed, targetSpeed, @deltaSpeed, dt)
 ```
 
 <br>
 
 ## Flow Arrows
-
-The FlowArrows tool works very much like it did before. You bake your lines in Flash, and paste the result into your Symbol code. In v3, the setup code has been simplified a fair bit, so make sure you're using the new v3 BakeLines tool. Existing animations' baked lines data will be automatically revised during the [v2-to-v3 upgrade](v2-to-v3-Upgrade-Guide).
-
 Here's an example of creating and using flow arrows.
+
 ```coffee
 @arrows = FlowArrows @line, {x:0,y:0},{x:0,y:100},{x:50,y:0},{x:50,y:100}
 
@@ -738,7 +961,8 @@ Control.slider name: "Pressure", change: (v)=> @arrows.pressure = v * 100
 Control.slider name: "Flow",     change: (v)=> @arrows.flow = v
 Control.slider name: "Volume",   change: (v)=> @arrows.volume = v
 ```
-In the example above, `@arrows` is an **arrows instance**. `@line` will be referred to as the **arrows container**, and it will be used as the parent scope of the arrows instance.
+
+In the example above, `@arrows` is an **arrows instance**. `@line`, which is assumed to be a [HydraulicLine](#hydraulicline) instance, will be referred to as the **arrows container**, and it will be used as the parent scope of the arrows instance.
 
 #### markerBox
 If there is a markerBox anywhere inside the arrows container, this indicates that you are using invisible lines, and the system will hide all children of the arrows container. One gotcha: make sure you use the right arrows container when you call `FlowArrows`, otherwise you might find that portions of your schematic suddenly disappear — if you're using a markerBox, then the arrows container should contain only invisible lines and the markerBox.
@@ -832,9 +1056,9 @@ The speed Arrows move per second when flow is 1.
 
 ## Highlight
 
->```coffee
->Take "Highlight", (Highlight)->
->```
+```coffee
+Take "Highlight", (Highlight)->
+```
 
 The Highlight tool makes a set of elements light up when you tap or hover any one of them.
 
@@ -850,7 +1074,7 @@ Highlight button, @child1, @child2
 ```
 
 ### How It Works
-If a given element (or any descendant) has a stroke or fill, then when the highlight becomes active that stroke or fill will be replaced with an animated gradient. The original stroke or fill is restored after 4 seconds. To preserve detail, one of three gradients will be used — light, dark, or medium — depending on whether the stroke/fill is pure white, pure black, or otherwise. The highlight effect will be activated if the element is hovered over with a mouse, or tapped with a finger. For performance reasons, we won't activate the hover effect if the user sliders their finger over a highlight symbol — it must be a direct tap. Only one group of elements will be highlighted at a time. The effect is animated so long as the device is able to maintain 20FPS. If the device is too slow, the animation is disabled to improve performance.
+If a given element (or any descendant) has a stroke or fill, then when the highlight becomes active that stroke or fill will be replaced with an animated gradient. The original stroke or fill is restored after 4 seconds. To preserve detail, one of three gradients will be used — light, dark, or medium — depending on whether the stroke/fill is pure white, pure black, or otherwise. The highlight effect will be activated if the element is hovered over with a mouse, or tapped with a finger. For performance reasons, we won't activate the hover effect if the user sliders their finger over a highlight symbol — it must be a direct tap. Only one group of elements will be highlighted at a time. The effect is animated so long as the device is able to maintain 20 FPS. If the device is too slow, the animation is disabled to improve performance.
 
 ### Rules
 Please keep in mind the [restrictions on touch input](Input#restrictions-on-touch-input).
@@ -861,18 +1085,19 @@ So long as each highlight group has at least one element that is obviously touch
 <br>
 
 ## HUD
->```coffee
->Take "HUD", (HUD)->
->```
+
+```coffee
+Take "HUD", (HUD)->
+```
+
 The HUD is a little display in the top left corner that makes it easy to see live-updating information about your animation, perfect for debugging.
 
 In the example below, `powerLevel` is a number that just keeps climbing up and up. We can keep an eye on it (to see if it gets over 9000, perhaps) using the HUD:
 
 ```coffee
-# In your animation update code
-powerLevel++
-
-HUD "Power Level": powerLevel
+tick: (time, dt)->
+  powerLevel++
+  HUD "Power Level": powerLevel
 ```
 
 When we call `HUD`, we feed it a name (`"Power Level"`) and a value to show next to that name (whatever is currently stored in the `powerLevel` variable).
@@ -880,9 +1105,10 @@ When we call `HUD`, we feed it a name (`"Power Level"`) and a value to show next
 You can set multiple values like this:
 
 ```coffee
-HUD "Shields": shieldPower
-HUD "Phasors": phasorPower
-HUD "Speed": warpPower
+tick: (time, dt)->
+  HUD "Shields": shieldPower
+  HUD "Phasors": phasorPower
+  HUD "Speed": warpPower
 ```
 
 In addition to your custom values, two values are always displayed: Nodes and FPS.
@@ -897,9 +1123,9 @@ This shows you how quickly or slowly your animation is running.
 
 ## Pressure
 
->```coffee
->Take "Pressure", (Pressure)->
->```
+```coffee
+Take "Pressure", (Pressure)->
+```
 
 The `Pressure` tool provides nice human-readable names for the most important pressure numbers.
 
@@ -932,9 +1158,10 @@ You can also use custom colors - **Please use arbitrary pressure colors sparingl
 
 Pressure is actually a standalone project, maintained separately from SVGA. For more, see: https://github.com/cdig/pressure
 
-<br>
 
-## Dynamic Drawing
+<br><br>
+
+# Dynamic Drawing
 It is totally possible to do dynamic drawing in SVGA. There are a handful of low-level tools available via Take, capable of creating and animating everything from simple lines and shapes to complex morphing paths and procedural geometry. These tools aren't going to be documented, since they're technically "private APIs" — code that is part of the inner workings of SVGA. If you need to do dynamic drawing, talk to Ivan.
 
 
@@ -947,13 +1174,11 @@ Please don't wait until you've finished building your animation to check this st
 
 Remember, these requirements are determined based on the needs of our most disadvantaged users — people with low-end devices, people in countries with unreliable internet, people with poor eyesight or who have trouble with fine motor skills, people with limited access to computers or who are unfamiliar with technology.
 
-<br>
-
 #### File Size
 > No deployed SVGA may be larger than 800kb.
 
 #### Performance
-> No deployed SVGA may drop below 5 FPS on the office iPad.
+> No deployed SVGA may drop below 2 FPS on the office iPad.
 
 #### Touch Affordance
 > All touchable things must be obviously touchable. [More info](#restrictions-on-touch-input).
@@ -969,9 +1194,33 @@ In addition to the above hard requirements, here are a few things to check or do
 1. Spend a bit of time playing with your SVGA on the iPad, on your iPhone, and on the Windows touchscreen — the way they each work is quite a bit different. Your SVGA should be as easy to figure out when using touch as it is when using a mouse.
 1. Remove your `console.log` statements. They have a slight performance cost, and they make it harder for Ivan to work on other systems in and around your content.
 
-<br>
 
-## Performance Tips
+<br><br>
+
+# Restrictions on Touch Input
+
+#### Size
+**Elements must be 48 pixels wide and tall, or greater, in order to be reliably tappable.**
+
+You can easily gauge this size visually by looking at a button in the Control Panel, which will be 48 pixels tall. In addition to making an element greater than 48 units wide and tall, you should also leave a bit of extra space around the element so that the user is less likely to accidentally interact with the wrong element.
+
+Highlight elements are granted a [slight exception](Highlight#exceptions) to this rule.
+
+#### Affordance
+**The correct way to teach the user that a GUI element is interactive is by making it look like it will respond when touched.**
+
+There are a thousand ways to do this, and if you spend any amount of time playing around in the iOS user interface you'll see a ton of great examples. What you will not see is a giant arrow labeled "Tap Here", pointing to the interactive element. That paradigm is bad; let's not do that. If you have a choice between...
+* making something look like a real world object, but in a way that doesn't make it obviously touchable, and
+* making something look like a standard GUI element like a button or slider...
+
+...you must choose the latter. It's not good enough to pick the former, and then add some textual annotation that tells the user what to do.
+
+Highlight elements are granted a [slight exception](Highlight#exceptions) to this rule.
+
+
+<br><br>
+
+# Performance Tips
 
 Here are some things that are known to be slow, many of which will also bloat up your SVG file and push you over that 800kb limit.
 
