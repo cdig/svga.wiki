@@ -24,6 +24,7 @@
 * [Deployment Requirements](#deployment-requirements)
 * [Restrictions on Touch Input](#restrictions-on-touch-input)
 * [Performance Tips](#performance-tips)
+* [Recent Changes](#recent-changes)
 
 #### Scope Properties
 * [@align](#align)
@@ -710,6 +711,19 @@ Vertical position of the element within the *parent's* coordinate space. Note th
 # Controls
 Control is the tool you use to add GUI controls to your animation. Each control you create is added in order to the Control Panel. The Control Panel layout is dynamic, and adapts based on the size and shape of the viewport.
 
+#### Adjustable Labels
+All the controls have optional label text. If you don't want a label, just omit the `name` property. You can customize the text styling slightly:
+
+```coffee
+Control.button
+  name: "EMERGENCY OVERRIDE"
+  fontSize: 20 # default is 16
+  fontWeight: "bold" # default is "normal"
+  fontStyle: "italic" # default is "normal"
+```
+
+The font size can be any multiple of 100 from 100 to 900, the string `"bold"`, or the string `"normal"` (which is the same as not specifying a `fontSize`). The controls will make a best-effort to adjust their sizing based on the `fontSize` you set. If you hit upon any ugliness or problems, let me know, since a lot of this is not well tested.
+
 #### Groups
 You can add a `group` property to your control definition, specifying a color. All elements with the same group color will be wrapped in a box of that color. Groups are never split across columns, so don't make them too big or you'll be punishing users with small screens.
 
@@ -723,6 +737,19 @@ Control.slider
 Control.label
   name: "-  0  +"
   group: "hsl(220, 45%, 55%)"
+```
+
+#### Enable / Disable Controls
+You can disable and enable controls as needed. When a control is disabled, it will be faded out and cannot be interacted with by the user. It will still [highlight](#highlight) if the user hovers over some other element in its highlight set, or trigger the other elements in its set to highlight when it is hovered over.
+
+```coffee
+pauseSwitch = Control.switch
+  name: "Pause"
+  active: true
+  enabled: false # disable the control by default
+  click: (active)-> # ...
+
+pauseSwitch.enabled = true # re-enable the control
 ```
 
 #### A Note About Bound Functions
@@ -752,7 +779,6 @@ A simple text field that you can use to add annotations. It's *highly* recommend
 Control.slider
   name: "Main DCV"
   group: "hsl(220, 45%, 55%)"
-  snaps: [0.5]
   change: (v)=> # ...
 
 Control.label
@@ -866,7 +892,7 @@ Control.slider
   change: (v)=> # ...
 ```
 
-You can add snap points to the slider, which make it easier for the user to hit a precise value. The `snaps` property is an array of numbers in the range 0 to 1.
+You can add snap points to the slider, which make it easier for the user to hit a precise value. The `snaps` property is an array of numbers ranging between 0 (the left side) and 1 (the right side). To have a snap at the center, use 0.5.
 
 ```coffee
 Control.slider
@@ -882,7 +908,18 @@ The Switch control is a simple on-off toggle switch.
 ```coffee
 Control.switch
   name: "Power"
-  click: (v)=> # ...
+  click: (active)=> # ...
+```
+
+The `click` function is given a boolean, which tells you whether the switch is currently turned on or off.
+
+To have the switch on by default, set the `active` property:
+
+```coffee
+Control.switch
+  name: "Power"
+  active: true
+  click: (active)=> # ...
 ```
 
 <br><br>
@@ -1076,6 +1113,9 @@ Highlight button, @child1, @child2
 ### How It Works
 If a given element (or any descendant) has a stroke or fill, then when the highlight becomes active that stroke or fill will be replaced with an animated gradient. The original stroke or fill is restored after 4 seconds. To preserve detail, one of three gradients will be used — light, dark, or medium — depending on whether the stroke/fill is pure white, pure black, or otherwise. The highlight effect will be activated if the element is hovered over with a mouse, or tapped with a finger. For performance reasons, we won't activate the hover effect if the user sliders their finger over a highlight symbol — it must be a direct tap. Only one group of elements will be highlighted at a time. The effect is animated so long as the device is able to maintain 20 FPS. If the device is too slow, the animation is disabled to improve performance.
 
+#### Highlighting Controls
+When you add a [Control](#controls) to a highlight set, it behaves a little differently than other elements. When the control is hovered over, it will not highlight, but the other things in its set will. When you hover over a different element in the set, the control will highlight.
+
 ### Rules
 Please keep in mind the [restrictions on touch input](Input#restrictions-on-touch-input).
 
@@ -1238,3 +1278,55 @@ Here are some things that are known to be slow, many of which will also bloat up
   * Flash wraps text elements with clip paths.
   * All of this is done so that the SVG more closely matches the graphic you drew in Flash (since you can draw stuff in Flash that can't be naturally represented in an SVG).
   * I put a lot of work into making SVGA fix these issues automatically, but I can only do so much. Future tools will be better (and we won't have to deal with Flash weirdness).
+
+
+<br><br>
+
+# Recent Changes
+
+<br>
+
+### 2017-11-10
+* Welcome to the new SVGA documentation!
+
+<br>
+
+### 2017-11-06
+* There's a new "Settings" button in the top left corner, which brings up a settings panel.
+  * It includes a slider for background color, and on-off switches for [Flow Arrows](#flow-arrows), [Highlights](#highlight), and [Labels](#labels). These settings are all persisted on the local computer, which should be a nice enough user experience (for now).
+  * You can add [metadata](#meta) to your `config.coffee` file, which will show up in the settings panel.
+  * There's an automatic copyright at the bottom of the panel.
+  * You can hide the settings button using the [settings](#settings) property in your `config.coffee` file.
+* You can now [enable/disable controls](#enable-disable-controls).
+* The standard [symbol](#symbols) code has been improved. It's worth taking a look at the [default symbol template](https://github.com/cdig/svga-starter/blob/v4-1/dist/source/symbol.coffee) if you haven't seen it yet.
+  * You no longer need `return scope =` on the third line of your symbol. Everything below that point can be un-indented 1 step, which is super nice.
+  * The list of Takes has been updated to include all the stuff you'll likely ever need: [Control](#controls), [Ease](#ease), [FlowArrows](#flow-arrows), [Highlight](#highlight), [HUD](#hud), [Pressure](#pressure), [Symbol](#symbols).
+  * Existing symbols will continue to work, so there's no need to worry.
+
+<br>
+
+### 2017-11-02
+* Added a [snaps](#snaps) property to sliders.
+* Changed the [Highlight behaviour for controls](#highlighting-controls).
+
+<br>
+
+### 2017-10-17
+* The animation resizing, navigation, and panel layout systems were rewritten.
+  * The control panel should no longer cover your animation content.
+  * SVGAs embedded into cd-module no longer require an `x-autosize` attribute.
+  * Stage nav is no longer possible in SVGAs embedded into a cd-module, since that created problems for users on touch devices.
+* The FPS display in the top left corner is now known as the [HUD](#hud), and has expanded functionality.
+* You can [group](#groups) controls together into a colored box.
+
+<br>
+
+### 2017-10-03
+* There's a new [Label](#label) control.
+* You can [customize the label text](#adjustable-labels) on all controls.
+* The [minimum allowable performance](#performance) on the office iPad is now 2 FPS, rather than 5 FPS. We'll be getting a new iPad soon, at which point we'll change the FPS limit again to better reflect our user experience goals.
+
+<br>
+
+### 2017-09-30
+* The [Slider control](#slider) text label used to be inside the draggable "thumb", but was pulled out so that it sits above the control. The thumb is now a small circle, so that longer labels don't interfere with usability.
