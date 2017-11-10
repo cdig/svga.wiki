@@ -4,7 +4,9 @@
 
 <br>
 
-[Recent Changes](#recent-changes)
+> #### [Recent Changes](#recent-changes)
+
+<br>
 
 * [Project Structure](#project-structure)
 * [config.coffee](#configcoffee)
