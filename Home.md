@@ -4,9 +4,8 @@
 
 <br>
 
-* [Recent Changes](#recent-changes)
+[Recent Changes](#recent-changes)
 
-#### Table of Contents
 * [Project Structure](#project-structure)
 * [config.coffee](#configcoffee)
   * [Custom Config with `Mode`](#custom-config-with-mode)
@@ -16,7 +15,14 @@
   * [Events](#events)
   * [Scene Graph](#scene-graph)
   * [Effects](#effects)
-* [Controls](#controls)
+* [Controls](#controls)'
+  * [Button](#button)
+  * [Label](#label)
+  * [Popover](#popover)
+  * [Push Button](#push-button)
+  * [Selector](#selector)
+  * [Slider](#slider)
+  * [Switch](#switch)
 * [Tools](#tools)
   * [Ease](#ease)
   * [Flow Arrows](#flow-arrows)
@@ -1313,7 +1319,7 @@ Here are some things that are known to be slow, many of which will also bloat up
 <br>
 
 ### 2017-11-02
-* Added a [snaps](#snaps) property to sliders.
+* Added a `snaps` property to [sliders](#slider).
 * Changed the [Highlight behaviour for controls](#highlighting-controls).
 
 <br>
