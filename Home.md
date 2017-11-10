@@ -15,7 +15,7 @@
   * [Events](#events)
   * [Scene Graph](#scene-graph)
   * [Effects](#effects)
-* [Controls](#controls)'
+* [Controls](#controls)
   * [Button](#button)
   * [Label](#label)
   * [Popover](#popover)
