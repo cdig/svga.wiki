@@ -49,28 +49,6 @@ Each Input handler is given the event object dispatched by the browser for the c
 
 <br>
 
-# Restrictions on Touch Input
-
-### Size
-**Elements must be 48 pixels wide and tall, or greater, in order to be reliably tappable.**
-
-You can easily gauge this size visually by looking at a button in the Control Panel, which will be 48 pixels tall. In addition to making an element greater than 48 units wide and tall, you should also leave a bit of extra space around the element so that the user is less likely to accidentally interact with the wrong element.
-
-Highlight elements are granted a [slight exception](Highlight#exceptions) to this rule.
-
-### Affordance
-**The correct way to teach the user that a GUI element is interactive is by making it look like it will respond when touched.**
-
-There are a thousand ways to do this, and if you spend any amount of time playing around in the iOS user interface you'll see a ton of great examples. What you will not see is a giant arrow labeled "Tap Here", pointing to the interactive element. That paradigm is bad; let's not do that. If you have a choice between...
-* making something look like a real world object, but in a way that doesn't make it obviously touchable, and
-* making something look like a standard GUI element like a button or slider...
-
-...you must choose the latter. It's not good enough to pick the former, and then add some textual annotation that tells the user what to do.
-
-Highlight elements are granted a [slight exception](Highlight#exceptions) to this rule.
-
-<br>
-
 # Quirks & Bjorks
 Here's some stuff to think about.
 
