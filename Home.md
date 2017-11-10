@@ -4,6 +4,8 @@
 
 <br>
 
+* [Recent Changes](#recent-changes)
+
 * [Project Structure](#project-structure)
 * [config.coffee](#configcoffee)
   * [Custom Config with `Mode`](#custom-config-with-mode)
@@ -24,7 +26,6 @@
 * [Deployment Requirements](#deployment-requirements)
 * [Restrictions on Touch Input](#restrictions-on-touch-input)
 * [Performance Tips](#performance-tips)
-* [Recent Changes](#recent-changes)
 
 #### Scope Properties
 * [@align](#align)
