@@ -311,52 +311,10 @@ There are a few special property names you can use when declaring a function on 
 | [@setup](#setup) | Called once when the animation first opens. |
 | [@tick](#tick) | Called every frame. |
 
-#### Deprecated Events
-There are a bunch of events that used to be documented here: `animateMode`, `schematicMode`, and `animate`. We never fully implemented Animate/Schematic Mode for SVGA, so we're not going to bother with these functions going forward. They still exist (for backwards compatibility), so if you have an existing SVGA that uses one of these functions, talk to Ivan if you have any questions about them.
-
-#### Don't Try This At Home
 You should not call the event functions yourself — doing so will produce an error.
 
-If you'd like more control over when your code runs, write your own scope functions and call them as needed.
-
-```coffee
-tick: (time, dt)->
-  # Code that runs every frame
-  if doMyUpdate
-    @myUpdate()
-
-myUpdate: ()->
-  # Code that only runs when doMyUpdate is true
-```
-
-In the above example, the `myUpdate` function will be called each frame when `doMyUpdate` is true.
-
-But what's the point of making `myUpdate` a separate function? Well, you can call `myUpdate` from anywhere — say, from a parent scope:
-
-```coffee
-# Parent Scope
-tick: (time, dt)->
-  @child0.myUpdate()
-
-# Child Scope
-myUpdate: ()->
-  # Code that runs when the parent tells it to
-```
-
-But be careful, as this can lead to performance problems if you (eg) accidentally call `myUpdate` redundantly:
-
-```coffee
-# Parent Scope
-tick: (time, dt)->
-  @child0.myUpdate()
-
-# Child Scope
-tick: (time, dt)->
-  @myUpdate()
-
-myUpdate: ()->
-  # This code will now run twice per frame! Very bad.
-```
+#### Deprecated Events
+There are a bunch of events that used to be documented here: `animateMode`, `schematicMode`, and `animate`. We never fully implemented Animate/Schematic Mode for SVGA, so we're not going to bother with these functions going forward. They still exist (for backwards compatibility), so if you have an existing SVGA that uses one of these functions, talk to Ivan if you have any questions about them.
 
 <br>
 
@@ -397,6 +355,50 @@ You can start and stop the tick function, if needed:
   # Toggle the tick function on/off.
   # Does not reset the `time` value.
   @tick.toggle()
+```
+
+<br>
+
+### Roll Your Own
+If you'd like more control over when your code runs, write your own scope functions and call them as needed.
+
+```coffee
+tick: (time, dt)->
+  # Code that runs every frame
+  if doMyUpdate
+    @myUpdate()
+
+myUpdate: ()->
+  # Code that only runs when doMyUpdate is true
+```
+
+In the above example, the `myUpdate` function will be called each frame when `doMyUpdate` is true.
+
+But what's the point of making `myUpdate` a separate function? Well, you can call `myUpdate` from anywhere — say, from a parent scope:
+
+```coffee
+# Parent Scope
+tick: (time, dt)->
+  @child0.myUpdate()
+
+# Child Scope
+myUpdate: ()->
+  # Code that runs when the parent tells it to
+```
+
+One gotcha: this can lead to performance problems if you accidentally call `myUpdate` multiple times per frame:
+
+```coffee
+# Parent Scope
+tick: (time, dt)->
+  @child0.myUpdate()
+
+# Child Scope
+tick: (time, dt)->
+  @myUpdate()
+
+myUpdate: ()->
+  # This code will now run twice per frame! That's probably bad.
 ```
 
 <br>
