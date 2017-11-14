@@ -322,26 +322,40 @@ If you'd like more control over when your code runs, write your own scope functi
 ```coffee
 tick: (time, dt)->
   # Code that runs every frame
-  if doUpdate
-    @update()
+  if doMyUpdate
+    @myUpdate()
 
-update: ()->
-  # Code that only runs when doUpdate is true
+myUpdate: ()->
+  # Code that only runs when doMyUpdate is true
 ```
 
-In the above example, the `update` function will be called each frame when `doUpdate` is true. You can also call `update` from elsewhere — say, from a parent scope — but be careful, as this can lead to performance problems if you (eg) accidentally call `update` redundantly:
+In the above example, the `myUpdate` function will be called each frame when `doMyUpdate` is true.
+
+But what's the point of making `myUpdate` a separate function? Well, you can call `myUpdate` from anywhere — say, from a parent scope:
 
 ```coffee
 # Parent Scope
 tick: (time, dt)->
-  @child0.update()
+  @child0.myUpdate()
+
+# Child Scope
+myUpdate: ()->
+  # Code that runs when the parent tells it to
+```
+
+But be careful, as this can lead to performance problems if you (eg) accidentally call `myUpdate` redundantly:
+
+```coffee
+# Parent Scope
+tick: (time, dt)->
+  @child0.myUpdate()
 
 # Child Scope
 tick: (time, dt)->
-  @update()
+  @myUpdate()
 
-update: ()->
-  # This code will run twice per frame! Very bad.
+myUpdate: ()->
+  # This code will now run twice per frame! Very bad.
 ```
 
 <br>
