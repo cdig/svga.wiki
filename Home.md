@@ -144,13 +144,7 @@ If it's easier for you to read, you can format it like this:
 * `info` is the any additional info you'd like to include, such as a drawing number for reference, or a revision date or number.
 
 #### controlPanel
-*Please don't use this config property any more. Delete it from your existing animations. If you feel you still need it, please tell Ivan why!*
-
-The control panel is now a lot more intelligent — it'll try a bunch of different layouts and orientations, and pick whichever one will make your content render the largest.
-
-For historical reference, here's what the options used to do:
-* `vertical` is an optional boolean that forces the control panel into one of its two orientation modes. When unset, the system decides intelligently based on the shape of the content and available space.
-* `x` and `y` set the position of the control panel. There are known issues if these properties are set. (For example, the [popover](#popover) control will not work if these are set).
+You might see some `controlPanel` config options in older animations. These properties are no longer supported — they don't do anything, and you're safe to delete them.
 
 <br>
 
@@ -1311,6 +1305,14 @@ Here are some things that are known to be slow, many of which will also bloat up
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2017-11-21
+* The sizing code has been completely rewritten (again).
+  * The control panel should do a better job of picking a size and position that works best for the current content and screen.
+  * Support for the `controlPanel` [config properties](#configcoffee) has been removed.
+* The [slider control](#slider) should now block page scrolling when use it on a touch screen, which feels much nicer.
 
 <br>
 
