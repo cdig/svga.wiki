@@ -1315,6 +1315,7 @@ Here are some things that are known to be slow, many of which will also bloat up
   * The control panel should do a better job of picking a size and position that works best for the current content and screen.
   * Support for the `controlPanel` [config properties](#configcoffee) has been removed.
 * The [slider control](#slider) should now block page scrolling when use it on a touch screen, which feels much nicer.
+* You no longer need the `setTimeout` / `blocking` code on your controls to make them work better on iOS.
 
 <br>
 
