@@ -6,6 +6,8 @@
 
 > **[Recent Changes](#recent-changes)**
 
+<br>
+
 * [Project Structure](#project-structure)
 * [config.coffee](#configcoffee)
   * [Custom Config with `Mode`](#custom-config-with-mode)
