@@ -1313,8 +1313,9 @@ Here are some things that are known to be slow, many of which will also bloat up
 ### 2017-11-21
 * The content resizing / layout code has been completely rewritten (again).
   * The control panel should do a better job of picking a size and position that works best for the current content and screen.
-  * Support for the `controlPanel` [config properties](#configcoffee) has been removed.
-* The [slider control](#slider) should now block page scrolling when use it on a touch screen, which feels much nicer.
+  * Support for the `controlPanel` [config properties](#configcoffee) (`vertical`, `x`, and `y`) has been removed.
+* The [slider control](#slider) should now block page scrolling when you use it on a touch screen, which feels much nicer.
+  * The exception is touchscreen Windows, which is super inconsistent between browsers and —sigh— not a priority. The mouse works fine, touch mostly works fine. If you're testing stuff there, and touch is weird, don't sweat it.
 * You no longer need the `setTimeout` / `blocking` code on your controls to make them work better on iOS.
 * Simple inertial scrolling has been added for touchscreen nav. It's not *the best* implementation, but it feels a bit better than not having it.
 
