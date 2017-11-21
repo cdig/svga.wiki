@@ -1311,11 +1311,12 @@ Here are some things that are known to be slow, many of which will also bloat up
 <br>
 
 ### 2017-11-21
-* The sizing code has been completely rewritten (again).
+* The content resizing / layout code has been completely rewritten (again).
   * The control panel should do a better job of picking a size and position that works best for the current content and screen.
   * Support for the `controlPanel` [config properties](#configcoffee) has been removed.
 * The [slider control](#slider) should now block page scrolling when use it on a touch screen, which feels much nicer.
 * You no longer need the `setTimeout` / `blocking` code on your controls to make them work better on iOS.
+* Simple inertial scrolling has been added for touchscreen nav. It's not *the best* implementation, but it feels a bit better than not having it.
 
 <br>
 
