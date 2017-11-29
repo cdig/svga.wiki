@@ -1242,7 +1242,7 @@ Remember, these requirements are determined based on the needs of our most disad
 > No deployed SVGA may be larger than 800kb.
 
 #### Performance
-> No deployed SVGA may drop below 2 FPS on the office iPad.
+> No deployed SVGA may drop below 10 FPS on the Office iPad Air 2.
 
 #### Touch Affordance
 > All touchable things must be obviously touchable. [More info](#restrictions-on-touch-input).
@@ -1256,7 +1256,7 @@ Remember, these requirements are determined based on the needs of our most disad
 In addition to the above hard requirements, here are a few things to check or do just before you put a fork in your SVGA.
 
 1. Spend a bit of time playing with your SVGA on the iPad, on your iPhone, and on the Windows touchscreen — the way they each work is quite a bit different. Your SVGA should be as easy to figure out when using touch as it is when using a mouse.
-1. Remove your `console.log` statements. They have a slight performance cost, and they make it harder for Ivan to work on other systems in and around your content.
+1. Please remove your `console.log` statements. They have a slight performance cost, and they make it harder for Ivan to work on other systems in and around your content.
 
 
 <br><br>
@@ -1289,7 +1289,7 @@ Highlight elements are granted a [slight exception](Highlight#exceptions) to thi
 Here are some things that are known to be slow, many of which will also bloat up your SVG file and push you over that 800kb limit.
 
 * Excessive geometric detail
-  * Keep your GA graphics simple. Don't draw lots of little fiddly bits. Just convey the overall shape.
+  * Keep your GA graphics clear and simple. Don't draw lots of little fiddly bits. Just convey the overall shape.
   * If you've made a lot of edits to a shape, it probably has a lot of useless vertices, which will slow down your animation. Clean up your drawings by removing those verts, or by finding ways to avoid them in the first place, or by doing a clean redraw of a shape you poked-and-prodded into existence.
 * Transparencies
   * Avoid these entirely. Find ways to depict the same imagery but using only opaque shapes.
@@ -1297,9 +1297,10 @@ Here are some things that are known to be slow, many of which will also bloat up
   * ...though we don't know if it's the number of gradients, or the number of pixels covered by gradient.
   * Our new art style uses gradients sparingly, so this is largely a solved problem.
 * The Way Flash Exports Stuff
+  * Flash does a terrible job with dashed lines. Please draw solid lines and use the [@dash](#dash) feature to make them look dashed.
   * Flash splits shapes into a stroke shape and a fill shape, so you end up with twice as much geometry data.
   * Flash includes a lot of random garbage data — I strip out as much as I can, but there's some unused stuff that I can't remove since I can't tell that it's safe to remove it.
-  * Flash wraps text elements with clip paths.
+  * Flash wraps text elements with clip paths, which add nothing and sometimes cause text to be cut off. Ugh!
   * All of this is done so that the SVG more closely matches the graphic you drew in Flash (since you can draw stuff in Flash that can't be naturally represented in an SVG).
   * I put a lot of work into making SVGA fix these issues automatically, but I can only do so much. Future tools will be better (and we won't have to deal with Flash weirdness).
 
@@ -1307,6 +1308,12 @@ Here are some things that are known to be slow, many of which will also bloat up
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2017-11-29
+* Now that we have a new office iPad, we have a new performance criterion: 10 FPS minimum.
+  * When checking your animation, turn on all the bells and whistles and then nav the animation around like crazy. If the FPS dips below 10 for more than a split second, you **must** simplify your graphic.
 
 <br>
 
