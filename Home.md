@@ -519,6 +519,7 @@ It also has a few built-in patterns:
 @dash.pilot() # Set a pilot line pattern
 @dash.manifold() # Set a manifold line pattern
 ```
+Note, this only works on solid lines
 
 <br>
 
