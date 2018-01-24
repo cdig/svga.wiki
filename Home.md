@@ -898,6 +898,25 @@ We've created a variable to hold each of the three mode buttons so that they can
 
 If you just need a simple on/off control, you should use a [switch](#switch).
 
+#### Sample Selector Switch Setup
+
+```coffee
+setup: ()->
+        
+        selector = Control.selector()
+          
+        sinking = selector.button
+          name:"Sinking"
+          active:true
+          click:()=>
+            @arrowsBlackLine.flow = -1
+          
+        sourcing = selector.button
+          name:"Sourcing"
+          click:()=>
+            @arrowsBlackLine.flow = 1
+```
+
 <br>
 
 ### Slider
