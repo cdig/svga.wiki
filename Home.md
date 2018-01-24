@@ -1038,6 +1038,10 @@ An arrows instance contains several layers. In order from outer to inner:
 
 Both the arrows instance and the segments support all the [instance properties](#instance-properties) listed below. That is, you can adjust the flow for an entire arrows instance (and everything it contains), or just for one segment within it. To figure out the name of a segment, mouse over an arrow and look in the browser console.
 
+### Initial Setup Troubleshooting
+* Do the arrows have a pressure?
+* Is the line segment shorter than 200? Change the `MIN_SEGMENT_LENGTH` property at the top of `setupArrows()`
+
 ### Instance Properties
 
 #### flow
