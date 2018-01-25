@@ -902,19 +902,19 @@ If you just need a simple on/off control, you should use a [switch](#switch).
 
 ```coffee
 setup: ()->
-        
-        selector = Control.selector()
-          
-        sinking = selector.button
-          name:"Sinking"
-          active:true
-          click:()=>
-            @arrowsBlackLine.flow = -1
-          
-        sourcing = selector.button
-          name:"Sourcing"
-          click:()=>
-            @arrowsBlackLine.flow = 1
+  
+  selector = Control.selector()
+  
+  sinking = selector.button
+    name: "Sinking"
+    active: true
+    click: ()=>
+      @arrowsBlackLine.flow = -1
+  
+  sourcing = selector.button
+    name: "Sourcing"
+    click: ()=>
+      @arrowsBlackLine.flow = 1
 ```
 
 <br>
