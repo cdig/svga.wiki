@@ -946,6 +946,8 @@ Control.slider
   change: (v)=> # ...
 ```
 
+<br>
+
 ### Switch
 The Switch control is a simple on-off toggle switch.
 
