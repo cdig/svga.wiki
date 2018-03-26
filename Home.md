@@ -60,7 +60,7 @@
 * [@setup](#setup)
 * [@show](#show)
 * [@stroke](#stroke)
-* [@strokeWidth](#strokeWidth)
+* [@strokeWidth](#strokewidth)
 * [@text](#text)
 * [@tick](#tick)
 * [@x](#x)
@@ -1347,7 +1347,7 @@ Here are some things that are known to be slow, many of which will also bloat up
 <br>
 
 ### 2018-03-26
-* Added the [@strokeWidth](#strokeWidth) scope property.
+* Added the [@strokeWidth](#strokewidth) scope property.
   * This is experimental and might cause issues with Highlight.
 
 <br>
