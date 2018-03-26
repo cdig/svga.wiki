@@ -13,7 +13,7 @@
   * [Custom Config with `Mode`](#custom-config-with-mode)
 * [Symbols](#symbols)
   * [Built-in Symbols](#built-in-symbols)
-* [Scopes](#scopes) (See below for property links)
+* [Scopes](#scopes) (See below for scope properties)
   * [Events](#events)
   * [Scene Graph](#scene-graph)
   * [Effects](#effects)
@@ -60,6 +60,7 @@
 * [@setup](#setup)
 * [@show](#show)
 * [@stroke](#stroke)
+* [@strokeWidth](#strokeWidth)
 * [@text](#text)
 * [@tick](#tick)
 * [@x](#x)
@@ -704,6 +705,14 @@ Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hyd
 
 <br>
 
+### @strokeWidth
+Set/get the stroke thickness. This is experimental and might cause issues with Highlight.
+```coffee
+@strokeWidth = 3
+```
+
+<br>
+
 ### @text
 If this scope's element contains a `<text>` or `<tspan>` element, the `@text` property will let you set the text content.
 
@@ -1334,6 +1343,12 @@ Here are some things that are known to be slow, many of which will also bloat up
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2018-03-26
+* Added the [@strokeWidth](#strokeWidth) scope property.
+  * This is experimental and might cause issues with Highlight.
 
 <br>
 
