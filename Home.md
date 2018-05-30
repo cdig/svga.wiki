@@ -698,7 +698,7 @@ Vertical scale. Scaling is *local* to the coordinate space of the element, so if
 <br>
 
 ### @stroke
-Set/get the fill color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
+Set/get the stroke color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 ```coffee
 @stroke = "#FFF"
 ```
