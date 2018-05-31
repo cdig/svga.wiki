@@ -951,8 +951,17 @@ You can add snap points to the slider, which make it easier for the user to hit 
 Control.slider
   name: "The Label"
   snaps: [0.5, 0.7]
-  value: 0.5
   change: (v)=> # ...
+```
+
+The slider can also run a function when first clicked/touched, and then again when released. These functions also receive the position of the slider, in the range 0 to 1.
+
+```coffee
+Control.slider
+  name: "The Label"
+  down: (v)=> # called when the slider is first clicked
+  change: (v)=> # called when the slider is moved
+  up: (v)=> # called when the slider is released
 ```
 
 <br>
@@ -1343,6 +1352,11 @@ Here are some things that are known to be slow, many of which will also bloat up
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2018-05-31
+* Added the `down` and `up` handlers to the [slider control](#slider).
 
 <br>
 
