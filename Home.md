@@ -1080,6 +1080,7 @@ Both the arrows instance and the segments support all the [instance properties](
 ### Initial Setup Troubleshooting
 * Do the arrows have a pressure?
 * Is the line segment shorter than 200? Change the `MIN_SEGMENT_LENGTH` property at the top of `setupArrows()`
+* Is there a group inside of the arrows symbol? If so, be careful. Groups seem to be evil if a single group is all that is inside the symbol. Break it apart.
 
 ### Instance Properties
 
