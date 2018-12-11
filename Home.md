@@ -755,9 +755,12 @@ Control.button
   fontSize: 20 # default is 16
   fontWeight: "bold" # default is "normal"
   fontStyle: "italic" # default is "normal"
+  fontColor: "black" # default is "hsl(227, 16%, 24%)" (dark) or "hsl(220, 10%, 92%)" (light)
 ```
 
-The font size can be any multiple of 100 from 100 to 900, the string `"bold"`, or the string `"normal"` (which is the same as not specifying a `fontSize`). The controls will make a best-effort to adjust their sizing based on the `fontSize` you set. If you hit upon any ugliness or problems, let me know, since a lot of this is not well tested.
+The font size can be any multiple of 100 from 100 to 900, the string `"bold"`, or the string `"normal"` (which is the same as not specifying a `fontSize`). The controls will make a best-effort to adjust their sizing based on the `fontSize` you set.
+
+The `fontColor` can be any valid CSS2 color (no alpha) like `"red"` or `"#f80"` or `"rgb(255,127,0)"`. Please be highly conservative when using text color, as that's a major accessibility factor. If you want to adjust the colors of other parts of controls, please tell me _specifically_ which colors on which controls.
 
 #### Groups
 You can add a `group` property to your control definition, specifying a color. All elements with the same group color will be wrapped in a box of that color. Groups are never split across columns, so don't make them too big or you'll be punishing users with small screens.
@@ -963,6 +966,30 @@ Control.slider
   change: (v)=> # called when the slider is moved
   up: (v)=> # called when the slider is released
 ```
+
+#### Control the Slider Position with Code
+
+You can adjust the position of the slider on-the-fly using the `setValue` function.
+
+```coffee
+# In your setup function:
+@mySlider = Control.slider
+  name: "The Label"
+  change: (v)=> # called when the slider is moved
+
+# In your tick function:
+@mySlider.setValue(Math.sin(time)/2 + .5)
+```
+
+The `setValue` function takes a number between 0 and 1, and moves the slider thumb to that position.
+
+By default, when you use the `setValue` function it will also run your slider's `change` function. You can turn that off by passing `false` as the second argument like so:
+
+```
+@mySlider.setValue(newPosition, false)
+```
+
+There's nothing magic here to stop the user from trying to move the slider at the same time as your code. If that happens, your code will probably win — BUT, the position the user drags it to will still run your `change` function. If you need to lock the user out while animating, or detect if the user has started adjusting the slider (so you can stop animating it in your code), let me know.
 
 <br>
 
@@ -1353,6 +1380,12 @@ Here are some things that are known to be slow, many of which will also bloat up
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2018-12-10
+* [Control the position](#control-the-slider-position-with-code) of a [slider](#slider) through code.
+* [Adjust the text color](#adjustable-labels) of controls.
 
 <br>
 
