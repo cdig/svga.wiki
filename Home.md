@@ -915,7 +915,7 @@ If you just need a simple on/off control, you should use a [switch](#switch).
 ```coffee
 setup: ()->
   
-  selector = Control.selector()
+  selector = Control.selector
   
   sinking = selector.button
     name: "Sinking"
