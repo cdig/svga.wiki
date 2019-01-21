@@ -921,12 +921,12 @@ setup: ()->
     name: "Sinking"
     active: true
     click: ()=>
-      @arrowsBlackLine.flow = -1
+      # @arrowsBlackLine.flow = -1
   
   sourcing = selector.button
     name: "Sourcing"
     click: ()=>
-      @arrowsBlackLine.flow = 1
+      # @arrowsBlackLine.flow = 1
 ```
 
 <br>
