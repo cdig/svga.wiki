@@ -1469,7 +1469,7 @@ Here are some things that are known to be slow, many of which will also bloat up
 <br>
 
 ### 2019-02-08
-* Add experimental support for controlling the state of [Push Buttons](set-the-push-button-with-code), [Selectors](set-the-selector-mode-with-code), and [Switches](set-the-switch-with-code) via code.
+* Add experimental support for controlling the state of [Push Buttons](#set-the-push-button-with-code), [Selectors](#set-the-selector-mode-with-code), and [Switches](#set-the-switch-with-code) via code.
 * Fix support for enabling/disabling Selectors.
 
 
