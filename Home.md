@@ -871,6 +871,32 @@ Control.pushButton
 ```
 A button that runs a function when pressed down, and then another function when released.
 
+
+#### Set the Push Button with Code
+
+You can adjust the setting of the push button on-the-fly using the `setValue` function.
+
+```coffee
+# In your setup function:
+@pb = Control.pushButton
+  name: "The Label"
+  on: ()=> ...
+  off: ()=> ...
+
+# In your tick function:
+@pb.setValue(true) # Turn the push button on
+@pb.setValue(false) # Turn the push button off
+```
+
+By default, when you use the `setValue` function to control a push button, it will also run your push button button's `on` of `off` function. You can avoid that by passing `false` as the second argument like so:
+
+```
+@pb.setValue(true, false) # Turn the push button on without running `on` function
+@pb.setValue(false, false) # Turn the push button off without running `off` function
+```
+
+There's nothing magic here to stop the user from trying to click a push button button at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started using the push button (so you can stop animating it in your code), let me know.
+
 <br>
 
 ### Selector
@@ -931,6 +957,36 @@ setup: ()->
       # @arrowsBlackLine.flow = 1
 ```
 
+#### Set the Selector Mode with Code
+
+You can adjust the setting of the selector on-the-fly using the `setValue` function.
+
+```coffee
+# In your setup function:
+selector = Control.selector()
+
+@sinking = selector.button
+  name: "Sinking"
+  active: true
+  click: ()=> # ...
+
+@sourcing = selector.button
+  name: "Sourcing"
+  click: ()=> # ...
+
+# In your tick function:
+@sinking.setValue(true) # Activate this mode (deactivating whichever mode was previously active)
+@sinking.setValue(false) # Deactivate this mode (if it's the currently active mode)
+```
+
+By default, when you use the `setValue` function to activate a selector mode, it will also run your selector button's `click` function. You can turn that off by passing `false` as the second argument like so:
+
+```
+@sinking.setValue(true, false) # Activate this mode, don't run click function
+```
+
+There's nothing magic here to stop the user from trying to click a selector button at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started adjusting the selector (so you can stop animating it in your code), let me know.
+
 <br>
 
 ### Slider
@@ -969,7 +1025,7 @@ Control.slider
   up: (v)=> # called when the slider is released
 ```
 
-#### Control the Slider Position with Code
+#### Set the Slider Position with Code
 
 You can adjust the position of the slider on-the-fly using the `setValue` function.
 
@@ -1014,6 +1070,33 @@ Control.switch
   active: true
   click: (active)=> # ...
 ```
+
+#### Set the Switch with Code
+
+You can adjust the setting of the switch on-the-fly using the `setValue` function.
+
+```coffee
+# In your setup function:
+@mySwitch = Control.switch
+  name: "Power"
+  active: true
+  change: (active)=> # ...
+
+# In your tick function:
+@switch.setValue() # Toggle the switch
+@switch.setValue(true) # Turn the switch on
+@switch.setValue(false) # Turn the switch off
+```
+
+By default, when you use the `setValue` function it will also run your switch's `click` function. You can turn that off by passing `false` as the second argument like so:
+
+```
+@mySlider.setValue(null, false) # Toggle the switch, don't run the click function
+@mySlider.setValue(true, false) # Turn the switch on, don't run the click function
+@mySlider.setValue(false, false) # Turn the switch off, don't run the click function
+```
+
+There's nothing magic here to stop the user from trying to flip the switch at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started adjusting the switch (so you can stop animating it in your code), let me know.
 
 <br><br>
 
@@ -1385,8 +1468,15 @@ Here are some things that are known to be slow, many of which will also bloat up
 
 <br>
 
+### 2019-02-08
+* Add experimental support for controlling the state of [Push Buttons](set-the-push-button-with-code), [Selectors](set-the-selector-mode-with-code), and [Switches](set-the-switch-with-code) via code.
+* Fix support for enabling/disabling Selectors.
+
+
+<br>
+
 ### 2018-12-10
-* [Control the position](#control-the-slider-position-with-code) of a [slider](#slider) through code.
+* [Set the position](#set-the-slider-position-with-code) of a [slider](#slider) through code.
 * [Adjust the text color](#adjustable-labels) of controls.
 
 <br>
