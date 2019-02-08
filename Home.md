@@ -790,6 +790,8 @@ pauseSwitch = Control.switch
 pauseSwitch.enabled = true # re-enable the control
 ```
 
+When enabling/disabling a Selector control, you need to enable and disable the Selector's buttons, not the Selector itself.
+
 #### A Note About Bound Functions
 In the Control examples, you'll see `()=>`, which is a special form of function in CoffeeScript known as a "bound function". You need to use bound functions with controls, or else `@` properties will not work correctly inside the function.
 
