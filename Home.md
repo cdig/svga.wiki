@@ -1377,8 +1377,6 @@ You can also use custom colors - **Please use arbitrary pressure colors sparingl
 @arrows.pressure = "hsl(210, 100%, 50%)"
 ```
 
-Pressure is actually a standalone project, maintained separately from SVGA. For more, see: https://github.com/cdig/pressure
-
 
 <br><br>
 
