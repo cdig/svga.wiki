@@ -1491,6 +1491,16 @@ myVariable = 5
 console.log myVariable? # will log "true", meaning myVariable has a value
 ```
 
+Here's how you'd use it to only set a variable if it doesn't already have a value.
+
+```coffee
+if not myVariable?
+  myVariable = 5
+
+# Or as a 1-liner
+myVariable = 5 unless myVariable?
+```
+
 ### Some Syntax Is Optional
 
 ```coffee
