@@ -35,6 +35,7 @@
 * [Deployment Requirements](#deployment-requirements)
 * [Restrictions on Touch Input](#restrictions-on-touch-input)
 * [Performance Tips](#performance-tips)
+* [CoffeeScript Quirks](#coffeescript-quirks)
 
 #### Scope Properties
 * [@align](#align)
@@ -775,6 +776,9 @@ Control.slider
 Control.label
   name: "-  0  +"
   group: "hsl(220, 45%, 55%)"
+
+Control.selector
+  group: "hsl(220, 45%, 55%)"
 ```
 
 #### Enable / Disable Controls
@@ -986,6 +990,14 @@ By default, when you use the `setValue` function to activate a selector mode, it
 ```
 
 There's nothing magic here to stop the user from trying to click a selector button at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started adjusting the selector (so you can stop animating it in your code), let me know.
+
+#### How to Put a Selector In a Group
+
+To put a selector in a group, you apply the group color to the Control.selector, not the buttons, like so:
+```
+Control.selector
+  group: "hsl(220, 45%, 55%)"
+```
 
 <br>
 
@@ -1462,7 +1474,60 @@ Here are some things that are known to be slow, many of which will also bloat up
 
 <br><br>
 
+# CoffeeScript Quirks
+
+CoffeeScript is a weird programming language. Here are some tips to avoid pitfalls and make the best use of it.
+
+
+### The Existential Operator
+
+If you want to know whether a variable has a value or not, you want the _existential operator_: `?`
+
+```coffee
+myVariable = null
+console.log myVariable? # will log "false", meaning myVariable has no value
+
+myVariable = 5
+console.log myVariable? # will log "true", meaning myVariable has a value
+```
+
+### Some Syntax Is Optional
+
+```coffee
+# Function call with no arguments — parens are required
+someFunction()
+
+# Function call with arguments — parens are optional
+someFunction(true)
+someFunction true
+
+# Object — braces are optional
+myObject = { baby: true }
+myObject = baby: true
+
+# Now let's put it all together!
+
+# Function call with an object as an argument, split over two lines, shown with braces and parens:
+someFunction({
+  baby: true
+})
+
+# Same as above, but with optional braces and parens omitted
+someFunction
+  baby: true
+```
+
+
+<br><br>
+
 # Recent Changes
+
+<br>
+
+### 2019-05-07
+* New section on [CoffeeScript quirks](#coffeescript-quirks)
+* Added a tip for using [Control.selector with groups](#how-to-put-a-selector-in-a-group)
+
 
 <br>
 
