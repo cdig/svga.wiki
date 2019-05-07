@@ -993,7 +993,7 @@ There's nothing magic here to stop the user from trying to click a selector butt
 
 #### How to Put a Selector In a Group
 
-To put a selector in a group, you apply the group color to the Control.selector, not the buttons, like so:
+To put a selector in a group, you apply the group color to the `Control.selector`, not the buttons:
 ```
 selector = Control.selector
   group: "hsl(220, 45%, 55%)"
@@ -1519,7 +1519,8 @@ myObject = baby: true
 
 # Now let's put it all together!
 
-# Function call with an object as an argument, split over two lines, shown with braces and parens:
+# Function call with an object as an argument, split over two lines,
+# shown with braces and parens:
 someFunction({
   baby: true
 })
