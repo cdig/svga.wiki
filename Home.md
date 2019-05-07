@@ -35,7 +35,7 @@
 * [Deployment Requirements](#deployment-requirements)
 * [Restrictions on Touch Input](#restrictions-on-touch-input)
 * [Performance Tips](#performance-tips)
-* [CoffeeScript Quirks](#coffeescript-quirks)
+* [CoffeeScript Tips](#coffeescript-tips)
 
 #### Scope Properties
 * [@align](#align)
@@ -1474,9 +1474,9 @@ Here are some things that are known to be slow, many of which will also bloat up
 
 <br><br>
 
-# CoffeeScript Quirks
+# CoffeeScript Tips
 
-CoffeeScript is a weird programming language. Here are some tips to avoid pitfalls and make the best use of it.
+CoffeeScript is a powerful programming language, but it has some rough edges. These tips should help you make the best of it.
 
 
 ### The Existential Operator
@@ -1525,7 +1525,7 @@ someFunction
 <br>
 
 ### 2019-05-07
-* New section on [CoffeeScript quirks](#coffeescript-quirks)
+* New section on [CoffeeScript Tips](#coffeescript-tips)
 * Added a tip for using [Control.selector with groups](#how-to-put-a-selector-in-a-group)
 
 
