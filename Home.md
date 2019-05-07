@@ -995,9 +995,11 @@ There's nothing magic here to stop the user from trying to click a selector butt
 
 To put a selector in a group, you apply the group color to the Control.selector, not the buttons, like so:
 ```
-Control.selector
+selector = Control.selector
   group: "hsl(220, 45%, 55%)"
 ```
+
+Remember to remove any `()` after the `Control.selector` call, because that's only needed when there are no arguments. See the tips on [optional syntax](#some-syntax-is-optional) for more.
 
 <br>
 
