@@ -1130,7 +1130,7 @@ The most common ease function is `Ease.linear`:
 
 ```coffee
 Take "Ease", (Ease)->
-# Ease.linear(input, inputMin, inputMax, outputMin, outputMax)
+  # Ease.linear(input, inputMin, inputMax, outputMin, outputMax)
   Ease.linear(5, 0, 10, 0, 100) # The result will be 50
 ```
 
@@ -1169,11 +1169,38 @@ There's one special easing function unique to SVGA, for easing from one value to
 
 ```coffee
 Take "Ease", (Ease)->
-# Here's the signature:
-# newCurrentValue = Ease.ramp(currentValue, targetValue, rateOfChange, dt)
+  # Here's the signature:
+  # newCurrentValue = Ease.ramp(currentValue, targetValue, rateOfChange, dt)
 
-# Here's how you use it:
-currentSpeed = Ease.ramp(@currentSpeed, targetSpeed, @deltaSpeed, dt)
+  # Here's how you use it:
+  currentSpeed = Ease.ramp(@currentSpeed, targetSpeed, @deltaSpeed, dt)
+```
+
+### Clip
+If you have a value and you want to ensure it's between a lower bound and an upper bound, `Ease.clip` is here to help:
+
+```coffee
+Take "Ease", (Ease)->
+
+  value = Math.random() * 10
+  minValue = 3
+  maxValue = 7
+
+  # Result will be a random value from 0 to 10, cropped to the range 3 to 7
+  Ease.clip(value, minValue, maxValue)  
+```
+
+You know it's time to use Ease.clip if you ever see yourself writing the following:
+
+```coffee
+# Don't do this!
+if value > 10
+  value = 10
+else if value < -10
+  value = -10
+
+# Do this!
+value = Ease.clip(value, -10, 10)
 ```
 
 <br>
@@ -1530,6 +1557,64 @@ someFunction
   baby: true
 ```
 
+### Getting a Child by Name, Dynamically
+
+Normally, you access a child by name _statically_, like so:
+
+```coffee
+@field1.alpha = 0
+```
+
+You can also access a child by name _dynamically, like so:
+
+```coffee
+@["field1"].alpha = 0
+```
+
+What's special about this is that you can build that string on the fly:
+
+```coffee
+name = "field" + "1"
+@[name].alpha = 0
+```
+
+Or even:
+
+```coffee
+name = "field"
+index = 1
+@[name + index].alpha = 0
+```
+
+The special sauce here is the `@[]` syntax. You put a string with the name of a scope property inside the square brackets, and it gives you that scope property to work with as needed.
+
+Here's why this is useful.
+
+If you have a bunch of child symbols that all have the same name with a number appended, and you want to do something with all of them at once, you can use the following pattern to bulk-update them.
+
+In this example, we have children named field1, field2, field3... up to field8, and we want to set them all to atmospheric pressure.
+
+
+Normally you'd write...
+
+```coffee
+field1.pressure = field2.pressure = field3.pressure = field4.pressure = field5.pressure = field6.pressure = field7.pressure = field8.pressure = Pressure.zero
+```
+
+But instead, you can write this:
+
+```coffee
+for i in [1..8]
+  @["field" + i].pressure = Pressure.zero
+```
+
+Here's one more example. Let's say you have 3 fields, 3 lines, and 3 arrows, named like field1, field2, field3, line1, line2, etc.. and you want to update them all to zero pressure.
+
+```coffee
+for name in ["field", "line", "arrow"]
+  for i in [1..3]
+    @[name + i].pressure = Pressure.zero
+```
 
 <br><br>
 
@@ -1538,16 +1623,20 @@ someFunction
 <br>
 
 ### 2019-05-07
+* New tip on [Getting a Child by Name, Dynamically](#getting-a-child-by-name-dynamically)
+* New function [Ease.clip](#clip) for making sure a number is between a lower and upper bound.
+
+<br>
+
+### 2019-05-07
 * New section on [CoffeeScript Tips](#coffeescript-tips)
 * Added a tip for using [Control.selector with groups](#how-to-put-a-selector-in-a-group)
-
 
 <br>
 
 ### 2019-02-08
 * Add experimental support for controlling the state of [Push Buttons](#set-the-push-button-with-code), [Selectors](#set-the-selector-mode-with-code), and [Switches](#set-the-switch-with-code) via code.
 * Fix support for enabling/disabling Selectors.
-
 
 <br>
 
