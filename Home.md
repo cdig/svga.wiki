@@ -1565,7 +1565,7 @@ Normally, you access a child by name _statically_, like so:
 @field1.alpha = 0
 ```
 
-You can also access a child by name _dynamically, like so:
+You can also access a child by name _dynamically_, like so:
 
 ```coffee
 @["field1"].alpha = 0
