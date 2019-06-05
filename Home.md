@@ -1352,7 +1352,7 @@ So long as each highlight group has at least one element that is obviously touch
 Take "HUD", (HUD)->
 ```
 
-The HUD is a little display in the top left corner that makes it easy to see live-updating information about your animation, perfect for debugging.
+The HUD is a little display in the top left corner that makes it easy to see live-updating information about your animation.
 
 In the example below, `powerLevel` is a number that just keeps climbing up and up. We can keep an eye on it (to see if it gets over 9000, perhaps) using the HUD:
 
@@ -1362,9 +1362,9 @@ tick: (time, dt)->
   HUD "Power Level": powerLevel
 ```
 
-When we call `HUD`, we feed it a name (`"Power Level"`) and a value to show next to that name (whatever is currently stored in the `powerLevel` variable).
+We called `HUD`, and we fed it a name (`"Power Level"`) and a value to show next to that name (whatever is currently stored in the `powerLevel` variable).
 
-You can set multiple values like this:
+You can show multiple values like this:
 
 ```coffee
 tick: (time, dt)->
@@ -1380,6 +1380,9 @@ The Nodes count gives you a _rough_ indication of how complex your SVG graphic i
 
 #### FPS
 This shows you how quickly or slowly your animation is running.
+
+If you want to temporarily hide the HUD, you can run your animation with `?dev=false` appended to the URL — for example: `localhost:3000?dev=false`.
+
 
 <br>
 
