@@ -1021,7 +1021,6 @@ Control.slider
 ```
 
 You can add snap points to the slider, which make it easier for the user to hit a precise value. The `snaps` property is an array of numbers ranging between 0 (the left side) and 1 (the right side). To have a snap at the center, use 0.5.
-
 ```coffee
 Control.slider
   name: "The Label"
@@ -1029,8 +1028,16 @@ Control.slider
   change: (v)=> # ...
 ```
 
-The slider can also run a function when first clicked/touched, and then again when released. These functions also receive the position of the slider, in the range 0 to 1.
+You can label the left or right ends of the slider, to give the user a hint as to what moving the slider will do.
+```coffee
+Control.slider
+  name: "Mood"
+  leftLabel: "Bad"
+  rightLabel: "Big"
+  change: (v)=> # ...
+```
 
+The slider can also run a function when first clicked/touched, and then again when released. These functions all receive the position of the slider, in the range 0 to 1.
 ```coffee
 Control.slider
   name: "The Label"
@@ -1622,6 +1629,11 @@ for name in ["field", "line", "arrow"]
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2019-07-03
+* You can now set a `leftLabel` or `rightLabel` on [sliders](#slider).
 
 <br>
 
