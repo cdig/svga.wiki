@@ -1538,6 +1538,9 @@ if not myVariable?
 
 # Or as a 1-liner
 myVariable = 5 unless myVariable?
+
+# Or as a conditional assignment
+myVariable ?= 5
 ```
 
 ### Some Syntax Is Optional
