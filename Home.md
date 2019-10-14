@@ -1454,7 +1454,7 @@ Remember, these requirements are determined based on the needs of our most disad
 > All touchable things must be obviously touchable. [More info](#restrictions-on-touch-input).
 
 #### Touch Size
-> No touchable thing may have a tap area smaller than 44 pixels on any axis. [More info](#restrictions-on-touch-input).
+> No touchable thing may have a tap area smaller than 48 pixels on any axis. [More info](#restrictions-on-touch-input).
 
 <br>
 
