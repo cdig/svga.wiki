@@ -523,7 +523,7 @@ It also has a few built-in patterns:
 ```
 Note, this only works on solid lines
 
-To dash a line but exclude the hopovers (since dashed hopovers are hard to read) group the line excluding the hopovers and then say @line.child0.dash
+To dash a line but exclude the hopovers (since dashed hopovers are hard to read) group the line excluding the hopovers and then say @line.child0.dash (Sub the correct child value for child0. You can find this easily by inspecting the grouped line in the published SVGA)
 
 <br>
 
