@@ -523,6 +523,8 @@ It also has a few built-in patterns:
 ```
 Note, this only works on solid lines
 
+To dash a line but exclude the hopovers (since dashed hopovers are hard to read) group the line excluding the hopovers and then say @line.child0.dash
+
 <br>
 
 ### @debug
