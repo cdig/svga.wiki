@@ -1,3 +1,4 @@
+```
 window._scroll = 0;
 window._scrollSpeed = 0;
 function tick(){
@@ -8,3 +9,4 @@ function tick(){
   requestAnimationFrame(tick);
 };
 requestAnimationFrame(tick);
+```
