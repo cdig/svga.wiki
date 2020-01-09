@@ -1,3 +1,5 @@
+This is here so that we can view it without being signed in to Github, because the main LBS repo is private.
+
 ```javascript
 // Hide the SVGA Settings button
 document.querySelector("[x-gui] > :first-child").style.display = "none";
@@ -21,4 +23,10 @@ function tick(){
   requestAnimationFrame(tick);
 };
 requestAnimationFrame(tick);
+
+// Scroll from one spot to another with nicer ease-out than above
+start = window.scrollY
+end = 2000
+time = 3
+LBSTake("Tween")(start, end, time, function(v){window.scrollTo(0,v)})
 ```
