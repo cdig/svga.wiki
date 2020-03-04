@@ -109,8 +109,8 @@ Here are the properties you can configure:
 #### background
 * `true` will show the Background slider in the settings panel, allowing the user to adjust the background color. The default will be a blue-tinted light grey, or whatever setting was last used on this computer.
 * `false` will make the background color transparent, which is useful for simple animations embedded into a cd-module.
-  * For obvious reasons, this causes problems when you're using [BackgroundCover](#backgroundcover) elements.
 * You can also use a CSS color string, like `"#0063be"`.
+* Heads up: `false` and CSS colors causes problems when you're using [BackgroundCover](#backgroundcover) or [ManifoldCover](#manifoldcover) elements.
 
 #### settings
 * `true` will show the settings button
@@ -221,15 +221,16 @@ SVGA includes a few built-in symbols. These will be automatically paired up with
 * [HydraulicField](#hydraulicfield)
 * [HydraulicLine](#hydraulicline)
 * [Labels](#labels)
+* [ManifoldCover](#manifoldcover)
 
-* [Default Scope](#default-scope)
+...and finally there's the [Default Scope](#default-scope)
 
 <br>
 
 ### BackgroundCover
 This Symbol matches any elements with the `"BackgroundCover"` instance name.
 
-It will automatically set their fill color to match the background, allowing them to be used like a mask. Beware that these elements will be transparent if the [background config option](#background) is set to `false`.
+It will automatically set their fill color to match the background, allowing them to be used like a mask. Beware that these elements might not work if the [background config option](#background) is set to `false` or a CSS color.
 
 <br>
 
@@ -256,6 +257,13 @@ Setting [@stroke](#stroke) or [@fill](#fill) on a HydraulicLine will break [@pre
 This Symbol will automatically match the element with the `"labelsContainer"` instance name, if it exists.
 
 It adds behaviour to hide and show the labelsContainer when the Labels setting is turned on and off. It will also dynamically change the fill and stroke color of everything inside the labelsContainer based on the background color, to preserve contrast.
+
+<br>
+
+### ManifoldCover
+This Symbol matches any elements with the `"ManifoldCover"` instance name.
+
+It will automatically set their fill color to be slightly different from the background, allowing them to be used to differentiate the region inside a manifold from the region outside it. Beware that these elements might not work if the [background config option](#background) is set to `false` or a CSS color.
 
 <br>
 
@@ -1634,6 +1642,11 @@ for name in ["field", "line", "arrow"]
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2020-03-04
+* Added support for [ManifoldCover](#manifoldcover) symbols.
 
 <br>
 
