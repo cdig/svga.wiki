@@ -110,7 +110,7 @@ Here are the properties you can configure:
 * `true` will show the Background slider in the settings panel, allowing the user to adjust the background color. The default will be a blue-tinted light grey, or whatever setting was last used on this computer.
 * `false` will make the background color transparent, which is useful for simple animations embedded into a cd-module.
 * You can also use a CSS color string, like `"#0063be"`.
-* Heads up: `false` and CSS colors causes problems when you're using [BackgroundCover](#backgroundcover) or [ManifoldCover](#manifoldcover) elements.
+* Heads up: `false` and CSS colors causes problems when you're using [BackgroundCover](#backgroundcover) or [ManifoldBackground](#manifoldbackground) elements.
 
 #### settings
 * `true` will show the settings button
@@ -221,7 +221,7 @@ SVGA includes a few built-in symbols. These will be automatically paired up with
 * [HydraulicField](#hydraulicfield)
 * [HydraulicLine](#hydraulicline)
 * [Labels](#labels)
-* [ManifoldCover](#manifoldcover)
+* [ManifoldBackground](#manifoldbackground)
 
 ...and finally there's the [Default Scope](#default-scope)
 
@@ -260,8 +260,8 @@ It adds behaviour to hide and show the labelsContainer when the Labels setting i
 
 <br>
 
-### ManifoldCover
-This Symbol matches any elements with the `"ManifoldCover"` instance name.
+### ManifoldBackground
+This Symbol matches any elements with the `"ManifoldBackground"` instance name.
 
 It will automatically set their fill color to be slightly different from the background, allowing them to be used to differentiate the region inside a manifold from the region outside it. Beware that these elements might not work if the [background config option](#background) is set to `false` or a CSS color.
 
@@ -1646,7 +1646,7 @@ for name in ["field", "line", "arrow"]
 <br>
 
 ### 2020-03-04
-* Added support for [ManifoldCover](#manifoldcover) symbols.
+* Added support for [ManifoldBackground](#manifoldbackground) symbols.
 
 <br>
 
