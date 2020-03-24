@@ -529,11 +529,10 @@ It also has a few built-in patterns:
 @dash.pilot() # Set a pilot line pattern
 @dash.manifold() # Set a manifold line pattern
 ```
-Note, this only works on solid lines
 
-To dash a line but exclude the hopovers (since dashed hopovers are hard to read) group the line excluding the hopovers and then say @line.child0.dash (Sub the correct child value for child0. You can find this easily by inspecting the grouped line in the published SVGA)
-
-If your line is inside a hydraulic line symbol, and has the instance name `dashed`, it will automatically be given the pilot line dash pattern.
+* Note, this only works on solid lines.
+* If your line is inside a [HydraulicLine](#hydraulicline) symbol, and has the instance name `dashed`, it will automatically be given the pilot line dash pattern.
+* To dash a line but exclude the hopovers (since dashed hopovers are hard to read), group the line excluding the hopovers, and then say `@line.child0.dash()`. (Sub the correct child value for child0. You can find this easily by inspecting the grouped line in the published SVGA.)
 
 <br>
 
