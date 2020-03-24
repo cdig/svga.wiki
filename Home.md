@@ -246,7 +246,7 @@ This Symbol will automatically match any element with `"Line"` in the instance n
 
 HydraulicLine instances start out with a default pressure of 0.
 
-If the instance has a child named `dashed`, that child will automatically have [@dashed.dash.pilot()](dash) applied to it.
+If the instance has a child named `dashed`, that child will automatically have [@dashed.dash.pilot()](#dash) applied to it.
 
 #### HydraulicLine Warning
 Setting [@stroke](#stroke) or [@fill](#fill) on a HydraulicLine will break [@pressure](#pressure). This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
