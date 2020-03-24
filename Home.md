@@ -246,7 +246,7 @@ This Symbol will automatically match any element with `"Line"` in the instance n
 
 HydraulicLine instances start out with a default pressure of 0.
 
-They automatically turn black in the (now deprecated) schematic mode by setting `@pressure = Pressure.black`. It's up to you to set them back to the desired color once the SVGA returns to the (now deprecated, sigh) animate mode.
+If the instance has a child named `dashed`, that child will automatically have [@dashed.dash.pilot()](dash) applied to it.
 
 #### HydraulicLine Warning
 Setting [@stroke](#stroke) or [@fill](#fill) on a HydraulicLine will break [@pressure](#pressure). This is because @pressure has to do some fancy crap to make both connection nodes (which are fills) and the lines themselves (which are strokes) work properly.
@@ -532,6 +532,8 @@ It also has a few built-in patterns:
 Note, this only works on solid lines
 
 To dash a line but exclude the hopovers (since dashed hopovers are hard to read) group the line excluding the hopovers and then say @line.child0.dash (Sub the correct child value for child0. You can find this easily by inspecting the grouped line in the published SVGA)
+
+If your line is inside a hydraulic line symbol, and has the instance name `dashed`, it will automatically be given the pilot line dash pattern.
 
 <br>
 
@@ -1642,6 +1644,11 @@ for name in ["field", "line", "arrow"]
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2020-03-24
+* Automatically [dash](#dash) pilot lines named `dashed` inside hydraulic lines.
 
 <br>
 
