@@ -218,6 +218,7 @@ If you have more than one graphic element with the same instance name in Flash, 
 SVGA includes a few built-in symbols. These will be automatically paired up with elements in your SVG.
 
 * [BackgroundCover](#backgroundcover)
+* [ColorContainer](#colorcontainer)
 * [HydraulicField](#hydraulicfield)
 * [HydraulicLine](#hydraulicline)
 * [Labels](#labels)
@@ -231,6 +232,13 @@ SVGA includes a few built-in symbols. These will be automatically paired up with
 This Symbol matches any elements with the `"BackgroundCover"` instance name.
 
 It will automatically set their fill color to match the background, allowing them to be used like a mask. Beware that these elements might not work if the [background config option](#background) is set to `false` or a CSS color.
+
+<br>
+
+### ColorContainer
+This Symbol matches any elements with the `"colorContainer"` instance name.
+
+Similar to `labelsContainer`, it will dynamically change the fill and stroke color of everything inside the colorContainer based on the background color, to preserve contrast. But unlike `labelsContainer`, it doesn't get hidden when labels are turned off.
 
 <br>
 
@@ -1648,6 +1656,11 @@ for name in ["field", "line", "arrow"]
 
 ### 2020-03-24
 * Automatically [dash](#dash) pilot lines named `dashed` inside hydraulic lines.
+
+<br>
+
+### 2020-03-09
+* Added support for [ColorContainer](#colorContainer).
 
 <br>
 
