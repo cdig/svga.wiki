@@ -245,7 +245,7 @@ Similar to `labelsContainer`, it will dynamically change the fill and stroke col
 ### HydraulicField
 This Symbol will automatically match any element with `"Field"` in the instance name.
 
-HydraulicField instances start out with a default pressure of 0, and automatically turn white in the (deprecated) schematic mode by setting `@pressure = Pressure.white`. It's up to you to set them back to the desired color once the SVGA returns to the (...deprecated) animate mode.
+HydraulicField instances start out with a default pressure of 0.
 
 <br>
 
@@ -326,9 +326,6 @@ There are a few special property names you can use when declaring a function on 
 | [@tick](#tick) | Called every frame. |
 
 You should not call the event functions yourself — doing so will produce an error.
-
-#### Deprecated Events
-There are a bunch of events that used to be documented here: `animateMode`, `schematicMode`, and `animate`. We never fully implemented Animate/Schematic Mode for SVGA, so we're not going to bother with these functions going forward. They still exist (for backwards compatibility), so if you have an existing SVGA that uses one of these functions, talk to Ivan if you have any questions about them.
 
 <br>
 
@@ -1651,6 +1648,11 @@ for name in ["field", "line", "arrow"]
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2020-07-20
+* Remove the last traces of animate/schematic mode.
 
 <br>
 
