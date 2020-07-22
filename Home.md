@@ -71,7 +71,7 @@
 <br><br>
 
 # Project Structure
-To get started with a new or existing SVGA, follow the [Content Lifecycle](https://github.com/cdig/lunchboxsessions/wiki/Content-Lifecycle) docs.
+To get started with a new or existing SVGA, follow the [Content Lifecycle](https://github.com/cdig/docs/wiki/Content-Lifecycle) docs.
 
 Inside your SVGA project folder, you'll find a bunch of different files and subfolders, depending on which `cdig` commands you've run. Here are the files and folders you'll be working with directly:
 
