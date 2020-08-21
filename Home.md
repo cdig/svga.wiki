@@ -1369,7 +1369,7 @@ Exception: So long as each highlight group has at least one element that is obvi
 ### Known Issues
 If you try to set a Highlight on an element that is hidden with `@alpha = 0` during setup or during the first tick, the Highlight effect may not work.
 
-Workaround: For example, if you're building a pilot operator on a valve, and you want to show and hide a red box for the "active" state, you should put the red box on a separate layer under the black outline, and only hide that red box — that way, the black outline will still receive the highlight effect.
+Workaround: For example, if you're building a pilot operator on a valve, and you want to show and hide a red box for the "active" state, you should put the red box on a separate layer under the black outline, and only hide that red box — that way, the black outline will still receive the highlight effect. If you run into a situation where this workaround doesn't cut it, talk to Ivan to get set up with some tools you can use to have more control over when things are executed.
 
 <br>
 
