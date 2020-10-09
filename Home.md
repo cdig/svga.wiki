@@ -151,7 +151,8 @@ If it's easier for you to read, you can format it like this:
 You might see some `controlPanel` config options in older animations. These properties are no longer supported — they don't do anything, and you're safe to delete them.
 
 #### noNavDbl
-This disables the double-click to reset feature of Nav. It's useful in games like Tracer.
+* `true` This disables the double-click to reset feature of Nav. It's useful in games like Tracer.
+* `false`, or omitting this property, will enable double-click to reset.
 
 <br>
 
