@@ -107,10 +107,14 @@ The [source/config.coffee](https://github.com/cdig/svga-starter/blob/v4-1/dist/s
 Here are the properties you can configure:
 
 #### background
+
+Here are the two most common settings:
 * `true` will show the Background slider in the settings panel, allowing the user to adjust the background color. The default will be a blue-tinted light grey, or whatever setting was last used on this computer.
-* `false` will make the background color transparent, which is useful for simple animations embedded into a cd-module.
+* `false` will make the background solid white, which is useful for simple animations embedded into a cd-module.
+
+These options are also available for special cases, but note that don't work with the background-aware coloring of [BackgroundCover](#backgroundcover), [ManifoldBackground](#manifoldbackground), [labels](#labels), and [ColorContainer](#colorcontainer):
+* `none` is a special value that should be used when you want to embed the SVGA as a layer over something else.
 * You can also use a CSS color string, like `"#0063be"`.
-* Heads up: `false` and CSS colors causes problems when you're using [BackgroundCover](#backgroundcover) or [ManifoldBackground](#manifoldbackground) elements.
 
 #### settings
 * `true` will show the settings button
@@ -235,14 +239,14 @@ SVGA includes a few built-in symbols. These will be automatically paired up with
 ### BackgroundCover
 This Symbol matches any elements with the `"BackgroundCover"` instance name.
 
-It will automatically set their fill color to match the background, allowing them to be used like a mask. Beware that these elements might not work if the [background config option](#background) is set to `false` or a CSS color.
+It will automatically set their fill color to match the background, allowing them to be used like a mask. Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
 
 <br>
 
 ### ColorContainer
 This Symbol matches any elements with the `"colorContainer"` instance name.
 
-Similar to `labelsContainer`, it will dynamically change the fill and stroke color of everything inside the colorContainer based on the background color, to preserve contrast. But unlike `labelsContainer`, it doesn't get hidden when labels are turned off.
+Similar to `labelsContainer`, it will dynamically change the fill and stroke color of everything inside the colorContainer based on the background color, to preserve contrast. But unlike `labelsContainer`, it doesn't get hidden when labels are turned off. Note that this probably will not work if the [background config option](#background) is set to `none` or a CSS color.
 
 <br>
 
@@ -268,14 +272,16 @@ Setting [@stroke](#stroke) or [@fill](#fill) on a HydraulicLine will break [@pre
 ### Labels
 This Symbol will automatically match the element with the `"labelsContainer"` instance name, if it exists.
 
-It adds behaviour to hide and show the labelsContainer when the Labels setting is turned on and off. It will also dynamically change the fill and stroke color of everything inside the labelsContainer based on the background color, to preserve contrast.
+It adds behaviour to hide and show the labelsContainer when the Labels setting is turned on and off.
+
+It will also dynamically change the fill and stroke color of everything inside the labelsContainer based on the background color, to preserve contrast. Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
 
 <br>
 
 ### ManifoldBackground
 This Symbol matches any elements with the `"ManifoldBackground"` instance name.
 
-It will automatically set their fill color to be slightly different from the background, allowing them to be used to differentiate the region inside a manifold from the region outside it. Beware that these elements might not work if the [background config option](#background) is set to `false` or a CSS color.
+It will automatically set their fill color to be slightly different from the background, allowing them to be used to differentiate the region inside a manifold from the region outside it. Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
 
 <br>
 
@@ -1656,6 +1662,14 @@ for name in ["field", "line", "arrow"]
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2020-10-13
+* Changes to [background config](#background)
+  * Breaking change: `background: false` now creates a white background instead of a transparent background.
+  * Added new value `background: none`, which gives the SVGA a transparent background.
+  * The above changes were introduced to keep [BackgroundCover](#backgroundcover), [ManifoldBackground](#manifoldbackground), [labels](#labels), and [ColorContainer](#colorcontainer) from breaking when used with the recommended `background: none` when embedding in cd-module.
 
 <br>
 
