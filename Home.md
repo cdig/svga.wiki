@@ -112,7 +112,7 @@ Here are the two most common settings:
 * `true` will show the Background slider in the settings panel, allowing the user to adjust the background color. The default will be a blue-tinted light grey, or whatever setting was last used on this computer.
 * `false` will make the background solid white, which is useful for simple animations embedded into a cd-module.
 
-These options are also available for special cases, but note that don't work with the background-aware coloring of [BackgroundCover](#backgroundcover), [ManifoldBackground](#manifoldbackground), [labels](#labels), and [ColorContainer](#colorcontainer):
+These options are also available for special cases, but note that they don't work with the background-aware coloring of [BackgroundCover](#backgroundcover), [ManifoldBackground](#manifoldbackground), [labels](#labels), and [ColorContainer](#colorcontainer):
 * `none` is a special value that should be used when you want to embed the SVGA as a layer over something else.
 * You can also use a CSS color string, like `"#0063be"`.
 
