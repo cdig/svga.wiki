@@ -239,14 +239,18 @@ SVGA includes a few built-in symbols. These will be automatically paired up with
 ### BackgroundCover
 This Symbol matches any elements with the `"BackgroundCover"` instance name.
 
-It will automatically set their fill color to match the background, allowing them to be used like a mask. Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
+It will automatically set their fill color to match the background, allowing them to be used like a mask.
+
+Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
 
 <br>
 
 ### ColorContainer
 This Symbol matches any elements with the `"colorContainer"` instance name.
 
-Similar to `labelsContainer`, it will dynamically change the fill and stroke color of everything inside the colorContainer based on the background color, to preserve contrast. But unlike `labelsContainer`, it doesn't get hidden when labels are turned off. Note that this probably will not work if the [background config option](#background) is set to `none` or a CSS color.
+Similar to `labelsContainer`, it will dynamically change the fill and stroke color of everything inside the colorContainer based on the background color, to preserve contrast. But unlike `labelsContainer`, it doesn't get hidden when labels are turned off.
+
+Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
 
 <br>
 
@@ -274,14 +278,18 @@ This Symbol will automatically match the element with the `"labelsContainer"` in
 
 It adds behaviour to hide and show the labelsContainer when the Labels setting is turned on and off.
 
-It will also dynamically change the fill and stroke color of everything inside the labelsContainer based on the background color, to preserve contrast. Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
+It will also dynamically change the fill and stroke color of everything inside the labelsContainer based on the background color, to preserve contrast.
+
+Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
 
 <br>
 
 ### ManifoldBackground
 This Symbol matches any elements with the `"ManifoldBackground"` instance name.
 
-It will automatically set their fill color to be slightly different from the background, allowing them to be used to differentiate the region inside a manifold from the region outside it. Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
+It will automatically set their fill color to be slightly different from the background, allowing them to be used to differentiate the region inside a manifold from the region outside it.
+
+Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
 
 <br>
 
