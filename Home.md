@@ -113,7 +113,7 @@ Here are the two most common settings:
 * `false` will make the background solid white, which is useful for simple animations embedded into a cd-module.
 
 These options are also available for special cases, but note that they don't work with the background-aware coloring of [BackgroundCover](#backgroundcover), [ManifoldBackground](#manifoldbackground), [labels](#labels), and [ColorContainer](#colorcontainer):
-* `none` is a special value that should be used when you want to embed the SVGA as a layer over something else.
+* `"none"` is a special string that should be used when you want to embed the SVGA as a layer over something else.
 * You can also use a CSS color string, like `"#0063be"`.
 
 #### settings
@@ -241,7 +241,7 @@ This Symbol matches any elements with the `"BackgroundCover"` instance name.
 
 It will automatically set their fill color to match the background, allowing them to be used like a mask.
 
-Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
+Note that this will not work if the [background config option](#background) is set to `"none"` or a CSS color.
 
 <br>
 
@@ -250,7 +250,7 @@ This Symbol matches any elements with the `"colorContainer"` instance name.
 
 Similar to `labelsContainer`, it will dynamically change the fill and stroke color of everything inside the colorContainer based on the background color, to preserve contrast. But unlike `labelsContainer`, it doesn't get hidden when labels are turned off.
 
-Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
+Note that this will not work if the [background config option](#background) is set to `"none"` or a CSS color.
 
 <br>
 
@@ -280,7 +280,7 @@ It adds behaviour to hide and show the labelsContainer when the Labels setting i
 
 It will also dynamically change the fill and stroke color of everything inside the labelsContainer based on the background color, to preserve contrast.
 
-Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
+Note that this will not work if the [background config option](#background) is set to `"none"` or a CSS color.
 
 <br>
 
@@ -289,7 +289,7 @@ This Symbol matches any elements with the `"ManifoldBackground"` instance name.
 
 It will automatically set their fill color to be slightly different from the background, allowing them to be used to differentiate the region inside a manifold from the region outside it.
 
-Note that this will not work if the [background config option](#background) is set to `none` or a CSS color.
+Note that this will not work if the [background config option](#background) is set to `"none"` or a CSS color.
 
 <br>
 
@@ -1676,7 +1676,7 @@ for name in ["field", "line", "arrow"]
 ### 2020-10-13
 * Changes to [background config](#background)
   * Breaking change: `background: false` now creates a white background instead of a transparent background.
-  * Added new value `background: none`, which gives the SVGA a transparent background.
+  * Added new value `background: "none"`, which gives the SVGA a transparent background.
   * The above changes were introduced to keep [BackgroundCover](#backgroundcover), [ManifoldBackground](#manifoldbackground), [labels](#labels), and [ColorContainer](#colorcontainer) from breaking when used with the recommended `background: none` when embedding in cd-module.
 
 <br>
