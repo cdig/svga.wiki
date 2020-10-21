@@ -793,7 +793,9 @@ Control.button
   fontColor: "black" # default is "hsl(227, 16%, 24%)" (dark) or "hsl(220, 10%, 92%)" (light)
 ```
 
-The font size can be any multiple of 100 from 100 to 900, the string `"bold"`, or the string `"normal"` (which is the same as not specifying a `fontSize`). The controls will make a best-effort to adjust their sizing based on the `fontSize` you set.
+The font size can be any number. The controls will make a best-effort to adjust their sizing based on the `fontSize` you set.
+
+The font weight can be any multiple of 100 from 100 to 900, the string `"bold"`, or the string `"normal"` (which is the same as not specifying a `fontWeight`).
 
 The `fontColor` can be any valid CSS2 color (no alpha) like `"red"` or `"#f80"` or `"rgb(255,127,0)"`. Please be highly conservative when using text color, as that's a major accessibility factor. If you want to adjust the colors of other parts of controls, please tell me _specifically_ which colors on which controls.
 
