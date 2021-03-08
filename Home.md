@@ -900,6 +900,16 @@ Notice that the "Low Power" button is marked as active by default. You **must** 
 
 We've created variables for the three buttons in the popover list, so that they can be accessed later on (eg: if you want to add them to Highlight). You don't have to do this if you don't need it.
 
+One additional feature — you can programmatically open and close the popover panel:
+
+```coffee
+powerLevel.open()
+powerLevel.close()
+powerLevel.toggle()
+```
+
+This is useful, for instance, if you'd like to disable the control after selecting one of the buttons.
+
 <br>
 
 ### Push Button
@@ -1672,6 +1682,11 @@ for name in ["field", "line", "arrow"]
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2021-03-08
+* The [Popover](#popover) panel can now be opened, closed, or toggled via code.
 
 <br>
 
