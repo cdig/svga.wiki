@@ -51,6 +51,7 @@
 * [@initialWidth](#initialwidth)
 * [@linearGradient](#lineargradient)
 * [@parent](#parent)
+* [@pointerEvents](#pointerEvents)
 * [@pressure](#pressure)
 * [@radialGradient](#radialgradient)
 * [@root](#root)
@@ -513,6 +514,7 @@ These are the properties you'll use to manipulate your SVG graphics and produce 
 | [@initialHeight](#initialheight) | Value | The height of the element when the animation started |
 | [@initialWidth](#initialwidth) | Value | The width of the element when the animation started |
 | [@linearGradient](#lineargradient) | Function | Set a linear gradient fill |
+| [@pointerEvents](#pointerEvents) | Value | Should the element absorb mouse/touch input |
 | [@pressure](#pressure) | Value | Set the color using standard pressure numbers |
 | [@radialGradient](#radialgradient) | Function | Set a circular gradient fill |
 | [@rotation](#rotation) | Value | The angle of rotation in degrees |
@@ -633,6 +635,21 @@ You generally don't have any control over the size and position of the gradient.
 
 #### Gotchas
 If you put a gradient on an element, and the element disappears, it might be because the element had 0 width or 0 height (eg: a perfectly vertical or horizontal line). If this happens, you'll need to get Ivan's help. There's totally a workaround for this, but it's a bit complicated.
+
+<br>
+
+### @pointerEvents
+Set whether this scope element should accept mouse/touch input.
+
+```coffee
+@pointerEvents = false
+```
+
+By default, all elements receive pointer events.
+
+The user's input will be *absorbed* by the topmost element that is tapped/clicked. So if you have an element that reacts to input (like a Highlight) behind some other element that doesn't, the inert foreground element will block pointer input from reaching the interactive background element. Turning pointer events off on the foreground element will allow all input to pass through to the background element.
+
+You may also want to use this property to temporarily disable and then later enable interactivity on an element.
 
 <br>
 
@@ -1682,6 +1699,11 @@ for name in ["field", "line", "arrow"]
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2021-03-09
+* You can now turn scope elements' [pointerEvents](#pointerEvents) on and off.
 
 <br>
 
