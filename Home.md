@@ -387,9 +387,7 @@ You can start and stop the tick function, if needed:
   @tick.toggle()
 ```
 
-<br>
-
-### Roll Your Own
+#### Roll Your Own
 If you'd like more control over when your code runs, write your own scope functions and call them as needed.
 
 ```coffee
@@ -524,6 +522,7 @@ These are the properties you'll use to manipulate your SVG graphics and produce 
 | [@show](#show) | Function | Run a fade-in animation |
 | [@stroke](#stroke) | Value | Line color |
 | [@text](#text) | Value | Set the text content of `<text>` or `<tspan>` |
+| [@warmup](#warmup) | Function | Pre-simulate your tick function |
 | [@x](#x) | Value | Horizontal position in the parent space |
 | [@y](#y) | Value | Vertical position in the parent space |
 
@@ -775,6 +774,31 @@ If this scope's element contains a `<text>` or `<tspan>` element, the `@text` pr
 Be sure there's *some* text inside the text field before exporting the SVG, or it might not export properly.
 
 See also: [align](#align)
+
+<br>
+
+#### @warmup
+This function can be used to pre-simulate a certain amount of time, before your simulation starts running normally. The motivating use case is a simulation that includes a dynamic graph, to have the graph to be filled with data as soon as the simulation starts running.
+
+To use it, add following at the bottom of your [@setup](#setup) function:
+
+```coffee
+@warmup 1
+```
+
+The number you pass in is how many seconds worth of time to pre-simulate. Test and adjust this value until it's enough to do whatever you need it to (eg: fill in your graph), but not too much more. There's a big performance cost to running a warmup, so you want to do it as little as is practical.
+
+If you're using a [custom tick function](#roll-your-own), you can also warm that up:
+
+```coffee
+@warmup 1, @customTick
+```
+
+Now, many words of warning. As always, if you need help with this stuff, just ask!
+
+The warmup function is very sensitive to performance. If your tick function is slow, warmup might not be able to pre-simulate all the time you're asking for. In that case, it'll log a warning to the console and abort. Note that performance will vary depending on the power of the user's computer/device. For that reason, warmup will *always* log how long it takes to run, and it will start to warn you if it looks like it's getting close to the limit. If you're having trouble with performance, you can split out the relevant part of your tick function into a custom function, warm that up, and also call that function from your normal tick function.
+
+The warmup function also depends on your tick function being somewhat robust. If you're doing anything fancy (like populating arrays, or doing a ton of work with `dt` and `time`, or causing side effects) you might see glitches. Note that there'll always be a small temporal discontinuity between the end of the warmup and the beginning of the actual simulation. You'll probably never notice, but it's worth bearing in mind.
 
 <br>
 
@@ -1699,6 +1723,11 @@ for name in ["field", "line", "arrow"]
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2021-04-01
+* You can now [warmup](#warmup) your tick functions. Simulator go brrrrrrr.
 
 <br>
 
