@@ -780,9 +780,9 @@ See also: [align](#align)
 <br>
 
 #### @warmup
-This function can be used to pre-simulate a certain amount of time, before your simulation starts running normally. The motivating use case is a simulation that includes a dynamic graph, to have the graph to be filled with data as soon as the simulation starts running.
+This function can be used to pre-simulate a certain amount of time, before your simulation starts running normally. The motivating use case is a simulation that includes a dynamic graph, to have the graph filled with history as soon as the user sees it.
 
-To use it, add following at the bottom of your [@setup](#setup) function:
+To use warmup, add following at the bottom of your [@setup](#setup) function:
 
 ```coffee
 @warmup 1
