@@ -65,6 +65,7 @@
 * [@strokeWidth](#strokewidth)
 * [@text](#text)
 * [@tick](#tick)
+* [@warmup](#warmup)
 * [@x](#x)
 * [@y](#y)
 
