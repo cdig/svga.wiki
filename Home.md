@@ -1418,18 +1418,18 @@ Take "Highlight", (Highlight)->
 The Highlight tool makes a set of elements light up when you tap or hover any one of them.
 
 ```coffee
-Highlight @child1, @child2
+Highlight @thing1, @thing2
 ```
 
 You can use it to light up a Control instance, too.
 
 ```coffee
 button = Control.button name: "Button" ...
-Highlight button, @child1, @child2
+Highlight button, @thing1, @thing2
 ```
 
 ### How It Works
-If a given element (or any descendant) has a stroke or fill, then when the highlight becomes active that stroke or fill will be replaced with an animated gradient. The original stroke or fill is restored after 4 seconds. To preserve detail, one of three gradients will be used — light, dark, or medium — depending on whether the stroke/fill is pure white, pure black, or otherwise. The highlight effect will be activated if the element is hovered over with a mouse, or tapped with a finger. For performance reasons, we won't activate the hover effect if the user sliders their finger over a highlight symbol — it must be a direct tap. Only one group of elements will be highlighted at a time. The quality of the effect will vary depending on frame rate.
+If a given element (or any descendant) has a stroke or fill, then when the highlight becomes active that stroke or fill will be replaced with an animated gradient. The original stroke or fill is restored after 4 seconds. To preserve detail, one of three gradients will be used — light, dark, or medium — depending on whether the stroke/fill is pure white, pure black, or otherwise. The highlight effect will be activated if the element is hovered over with a mouse, or tapped with a finger. For performance reasons, we won't activate the hover effect if the user slides their finger over a highlight symbol — it must be a direct tap. Only one group of elements will be highlighted at a time. The quality of the effect will vary depending on frame rate.
 
 #### Highlighting Controls
 When you add a [Control](#controls) to a highlight set, it behaves a little differently than other elements. When the control is hovered over, it will not highlight, but the other things in its set will. When you hover over a different element in the set, the control will highlight.
@@ -1440,9 +1440,8 @@ Please keep in mind the [restrictions on touch input](Input#restrictions-on-touc
 Exception: So long as each highlight group has at least one element that is obviously touchable and large enough to touch, then the entire group gets a pass. It's only when the entire group is untouchably small, or does not have an obviously touchable element, that the group is violating the restrictions.
 
 ### Known Issues
-If you try to set a Highlight on an element that is hidden with `@alpha = 0` during setup or during the first tick, the Highlight effect may not work.
-
-Workaround: For example, if you're building a pilot operator on a valve, and you want to show and hide a red box for the "active" state, you should put the red box on a separate layer under the black outline, and only hide that red box — that way, the black outline will still receive the highlight effect. If you run into a situation where this workaround doesn't cut it, talk to Ivan to get set up with some tools you can use to have more control over when things are executed.
+* If you try to set a Highlight on an element that is hidden with `@alpha = 0` during setup or during the first tick, the Highlight effect may not work. Workaround: For example, if you're building a pilot operator on a valve, and you want to show and hide a red box for the "active" state, you should put the red box on a separate layer under the black outline, and only hide that red box — that way, the black outline will still receive the highlight effect. If you run into a situation where this workaround doesn't cut it, talk to Ivan to get set up with some tools you can use to have more control over when things are executed.
+* If you try to set a highlight on an anonymous child (eg: `child1`, `child2`) of a HydraulicLine (or possibly HydraulicField, or other symbols that have some sort of automatic coloring behaviour), the child might not restore the correct color after the highlight ends. Workaround: You can make your anonymous child a proper symbol instance (eg: give it a name with "line" so that it becomes a HydraulicLine).
 
 <br>
 
