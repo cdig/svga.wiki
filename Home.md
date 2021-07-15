@@ -262,12 +262,18 @@ This Symbol will automatically match any element with `"Field"` in the instance 
 
 HydraulicField instances start out with a default pressure of 0.
 
+They're designed only with hydraulic stuff in mind. You can try using them with @voltage, but this is unsupported and there are known issues:
+* [Highlight](#highlight) won't work correctly, and will reset to pure white when the hightlight ends.
+* They will internally store values for both @voltage and @pressure, which might cause weirdness (unknown at time of writing).
+
 <br>
 
 ### HydraulicLine
 This Symbol will automatically match any element with `"Line"` in the instance name.
 
 HydraulicLine instances start out with a default pressure of 0.
+
+They were designed with hydraulic stuff in mind, and have been retrofitted to support @voltage. This seems to work okay in practice, and there are no currently known issues.
 
 If the instance has a child named `dashed`, that child will automatically have [@dashed.dash.pilot()](#dash) applied to it.
 
@@ -1442,6 +1448,7 @@ Exception: So long as each highlight group has at least one element that is obvi
 ### Known Issues
 * If you try to set a Highlight on an element that is hidden with `@alpha = 0` during setup or during the first tick, the Highlight effect may not work. Workaround: For example, if you're building a pilot operator on a valve, and you want to show and hide a red box for the "active" state, you should put the red box on a separate layer under the black outline, and only hide that red box — that way, the black outline will still receive the highlight effect. If you run into a situation where this workaround doesn't cut it, talk to Ivan to get set up with some tools you can use to have more control over when things are executed.
 * If you try to set a highlight on an anonymous child (eg: `child1`, `child2`) of a HydraulicLine (or possibly HydraulicField, or other symbols that have some sort of automatic coloring behaviour), the child might not restore the correct color after the highlight ends. Workaround: You can make your anonymous child a proper symbol instance (eg: give it a name with "line" so that it becomes a HydraulicLine).
+* Highlight does not work correctly on [HydraulicField](#hydraulicfield) instances that are used with @voltage. This is an unsupported use case.
 
 <br>
 
