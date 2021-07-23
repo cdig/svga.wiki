@@ -1199,9 +1199,9 @@ You can adjust the setting of the switch on-the-fly using the `setValue` functio
   change: (active)=> # ...
 
 # In your tick function:
-@switch.setValue() # Toggle the switch
-@switch.setValue(true) # Turn the switch on
-@switch.setValue(false) # Turn the switch off
+@mySwitch.setValue() # Toggle the switch
+@mySwitch.setValue(true) # Turn the switch on
+@mySwitch.setValue(false) # Turn the switch off
 ```
 
 By default, when you use the `setValue` function it will also run your switch's `click` function. You can turn that off by passing `false` as the second argument like so:
@@ -1213,6 +1213,22 @@ By default, when you use the `setValue` function it will also run your switch's 
 ```
 
 There's nothing magic here to stop the user from trying to flip the switch at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started adjusting the switch (so you can stop animating it in your code), let me know.
+
+#### Get the Switch's setting with Code
+
+You can get the setting of the switch on-the-fly using the `isActive` function.
+
+```coffee
+# In your setup function:
+@mySwitch = Control.switch
+  name: "Power"
+  active: true
+  change: (active)=> # ...
+
+# In your tick function:
+@mySwitch.isActive() # Will be true or false
+```
+
 
 <br><br>
 
