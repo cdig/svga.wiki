@@ -1198,7 +1198,7 @@ You can adjust the setting of the switch on-the-fly using the `setValue` functio
   active: true
   change: (active)=> # ...
 
-# In your tick function:
+# Later:
 @mySwitch.setValue() # Toggle the switch
 @mySwitch.setValue(true) # Turn the switch on
 @mySwitch.setValue(false) # Turn the switch off
@@ -1206,7 +1206,7 @@ You can adjust the setting of the switch on-the-fly using the `setValue` functio
 
 By default, when you use the `setValue` function it will also run your switch's `click` function. You can turn that off by passing `false` as the second argument like so:
 
-```
+```coffee
 @mySlider.setValue(null, false) # Toggle the switch, don't run the click function
 @mySlider.setValue(true, false) # Turn the switch on, don't run the click function
 @mySlider.setValue(false, false) # Turn the switch off, don't run the click function
@@ -1214,7 +1214,7 @@ By default, when you use the `setValue` function it will also run your switch's 
 
 There's nothing magic here to stop the user from trying to flip the switch at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started adjusting the switch (so you can stop animating it in your code), let me know.
 
-#### Get the Switch's setting with Code
+#### Get the Switch's Setting with Code
 
 You can get the setting of the switch on-the-fly using the `isActive` function.
 
@@ -1225,7 +1225,7 @@ You can get the setting of the switch on-the-fly using the `isActive` function.
   active: true
   change: (active)=> # ...
 
-# In your tick function:
+# Later:
 @mySwitch.isActive() # Will be true or false
 ```
 
