@@ -517,8 +517,8 @@ These are the properties you'll use to manipulate your SVG graphics and produce 
 | [@debug](#debug) | N/A | A selection of debug tools |
 | [@fill](#fill) | Value | Solid color |
 | [@hide](#hide) | Function | Run a fade-out animation |
-| [@initialHeight](#initialheight) | Value | The height of the element when the animation started |
-| [@initialWidth](#initialwidth) | Value | The width of the element when the animation started |
+| [@initialHeight](#initialheight) | Value | (DEPRECATED) The height of the element when the animation started |
+| [@initialWidth](#initialwidth) | Value | (DEPRECATED) The width of the element when the animation started |
 | [@linearGradient](#lineargradient) | Function | Set a linear gradient fill |
 | [@pointerEvents](#pointerEvents) | Value | Should the element absorb mouse/touch input |
 | [@pressure](#pressure) | Value | Set the color using standard pressure numbers |
@@ -606,6 +606,9 @@ See initialWidth:
 <br>
 
 ### @initialWidth
+
+**DEPRECATED** — This feature has an excessive performance cost. It is no longer enabled by default in SVGA. To enable it, use the `enableInitialSize` config property, and talk to Ivan about the potential risks involved. Alternatively, you can just measure the size of elements in your drawing program, and hard-code those values into the symbol code. (That's what we all do anyway, so it's not a big deal.)
+
 This gives you the width of the element, as it was when the animation first started. Unlike the `width` value in Flash, the `initialWidth` value is not updated as you transform the element and its children.
 ```coffee
 console.log @initialWidth
@@ -1749,6 +1752,9 @@ for name in ["field", "line", "arrow"]
 # Recent Changes
 
 <br>
+
+### 2021-08-12
+* [@initialWidth](#initialWidth) and [@initialHeight](#initialHeight) are now deprecated. They have a massive performance cost, and are rarely used. Instead of using them, just hard-code the sizes of elements into your symbol code (which is what we all do normally anyway, it's fine). If you really need to use them, set the `enableInitialSize` config property.
 
 ### 2021-04-01
 * You can now [warmup](#warmup) your tick functions. Simulator go brrrrrrr.
