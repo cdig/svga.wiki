@@ -154,6 +154,8 @@ If it's easier for you to read, you can format it like this:
 * `title` is the title of this animation.
 * `info` is the any additional info you'd like to include, such as a drawing number for reference, or a revision date or number.
 
+**A note about the title:** In the future titles will be set automatically by LBS, but for now you need to fill it in yourself. Use the same title that the Material will have on LBS — be consistent. Please refrain from putting title text inside your SVG graphic (eg: on the root).
+
 #### controlPanel
 You might see some `controlPanel` config options in older animations. These properties are no longer supported — they don't do anything, and you're safe to delete them.
 
