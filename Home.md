@@ -163,6 +163,9 @@ You might see some `controlPanel` config options in older animations. These prop
 * `true` This disables the double-click to reset feature of Nav. It's useful in games like Tracer.
 * `false`, or omitting this property, will enable double-click to reset.
 
+#### enableInitialSize
+The [@initialWidth](#initialWidth) and [@initialHeight](#initialHeight) properties are now deprecated. They have a massive performance cost, and are rarely used. Instead of using them, just hard-code the sizes of elements into your symbol code (which is what we all do normally anyway, it's fine). If you really need to use them, set `enableInitialSize: true` in your config.
+
 <br>
 
 ## Custom Config with `Mode`
