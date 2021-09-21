@@ -52,7 +52,7 @@
 * [@initialWidth](#initialwidth)
 * [@linearGradient](#lineargradient)
 * [@parent](#parent)
-* [@pointerEvents](#pointerEvents)
+* [@pointerEvents](#pointerevents)
 * [@pressure](#pressure)
 * [@radialGradient](#radialgradient)
 * [@root](#root)
@@ -63,6 +63,8 @@
 * [@setup](#setup)
 * [@show](#show)
 * [@stroke](#stroke)
+* [@strokeLinecap](#strokelinecap)
+* [@strokeLinejoin](#strokelinejoin)
 * [@strokeWidth](#strokewidth)
 * [@text](#text)
 * [@tick](#tick)
@@ -534,6 +536,9 @@ These are the properties you'll use to manipulate your SVG graphics and produce 
 | [@scaleY](#scaley) | Value | Vertical scale in the local space |
 | [@show](#show) | Function | Run a fade-in animation |
 | [@stroke](#stroke) | Value | Line color |
+| [@strokeLinecap](#strokelinecap) | Value | Shape of line ends |
+| [@strokeLinejoin](#strokelinejoin) | Value | Shape of line corners |
+| [@strokeWidth](#strokewidth) | Value | Width of lines |
 | [@text](#text) | Value | Set the text content of `<text>` or `<tspan>` |
 | [@warmup](#warmup) | Function | Pre-simulate your tick function |
 | [@x](#x) | Value | Horizontal position in the parent space |
@@ -768,6 +773,24 @@ Vertical scale. Scaling is *local* to the coordinate space of the element, so if
 Set/get the stroke color. Be sure to take heed of the [HydraulicLine Warning](#hydraulicline-warning).
 ```coffee
 @stroke = "#FFF"
+```
+
+<br>
+
+### @strokeLinecap
+The shape of the tip of your paths. Supported values are `"butt"` (default), `"round"`, and `"square"`. Square and butt are similar, but square sticks out a little further past the end of the stroke.
+
+```coffee
+@strokeLinecap = "round"
+```
+
+<br>
+
+### @strokeLinejoin
+The shape of corners in your paths. Supported values are `"miter"` (default), `"round"`, and `"bevel"`. Miter is a sharp point, whereas bevel is a mitre but with the tip cut off. You can customize how much of the tip is cut off using the [not yet implemented] "miter-limit" property — nag Ivan if you want to do this, will only take 5 mins to set up.
+
+```coffee
+@strokeLinejoin = "round"
 ```
 
 <br>
@@ -1758,8 +1781,15 @@ for name in ["field", "line", "arrow"]
 
 <br>
 
+### 2021-09-21
+* Added the [@strokeLinecap](#strokelinecap) and [@strokeLinejoin](#strokelinejoin) scope properties.
+
+<br>
+
 ### 2021-08-12
 * [@initialWidth](#initialWidth) and [@initialHeight](#initialHeight) are now deprecated. They have a massive performance cost, and are rarely used. Instead of using them, just hard-code the sizes of elements into your symbol code (which is what we all do normally anyway, it's fine). If you really need to use them, set the `enableInitialSize` config property.
+
+<br>
 
 ### 2021-04-01
 * You can now [warmup](#warmup) your tick functions. Simulator go brrrrrrr.
