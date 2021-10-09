@@ -556,8 +556,6 @@ You can use numbers: `@alpha = 0.5`. You can use booleans: `@alpha = false` is t
 
 When you read the value, it'll always be a number, but because of [truthy](https://developer.mozilla.org/en-US/docs/Glossary/Truthy)/[falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy) this is probably fine for all common use cases (eg: you can say `if @alpha`, you don't need to say `if @alpha > 0`).
 
-When the alpha value is 0, the element will be automatically removed from the DOM, and then reinserted when the value is non-zero. This *probably* has a net-positive effect on performance (it depends how often you're doing it, since there's a small cost each time).
-
 <br>
 
 ### @dash
@@ -1781,6 +1779,11 @@ for name in ["field", "line", "arrow"]
 
 <br>
 
+### 2021-10-08
+* Previously, if you set `@alpha = 0` or `@alpha = false`, the element would be removed from the DOM. This improved performance on old/slow devices, which was helpful 5 years ago but these days doesn't matter much, so this optimization has been removed.
+
+<br>
+
 ### 2021-09-21
 * Added the [@strokeLinecap](#strokelinecap) and [@strokeLinejoin](#strokelinejoin) scope properties.
 
@@ -1889,10 +1892,6 @@ for name in ["field", "line", "arrow"]
 * You no longer need the `setTimeout` / `blocking` code on your controls to make them work better on iOS.
 * Simple inertial scrolling has been added for touchscreen nav. It's not *the best* implementation, but it feels a bit better than not having it.
 
-<br>
-
-### 2017-11-10
-* Welcome to the new SVGA documentation!
 
 <br>
 
