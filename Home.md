@@ -1299,7 +1299,7 @@ Take "Convert", (Convert)->
 ```
 
 * Note that you must use the correct capitalization for units — thats `kPa` and `L` — to help reinforce our [writing standards](https://github.com/cdig/docs/wiki/Writing-Standards#units-of-measurement). 
-* Also note that this is a stopgap. We'll eventually want something more robust (eg: why `cc` and not `cm3`?)
+* Also note that this `Convert` tool is incomplete and underdesigned. We'll eventually want something more comprehensive. (eg: why `cc` and not `cm3`?)
 
 <br>
 
