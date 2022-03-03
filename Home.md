@@ -27,6 +27,7 @@
   * [Slider](#slider)
   * [Switch](#switch)
 * [Tools](#tools)
+  * [Convert](#convert)
   * [Ease](#ease)
   * [Flow Arrows](#flow-arrows)
   * [Highlight](#highlight)
@@ -1268,6 +1269,39 @@ Here are various tools you can use in your SVGA code. Each of them need to be ad
 
 <br>
 
+## Convert
+You can use this tool to convert units.
+
+Here's a table showing all the supported conversions at the time of writing.
+
+|  A   |  B  | Notes      |
+|------|-----|------------|
+| psi  | kPa |            |
+| psi  | bar |            |
+| gal  | L   | US Gallons |
+| cc   | in3 | _Inches cubed_ isn't really a thing 🤷 |
+| inch | mm  |            |
+| inch | cm  |            |
+| inch | m   |            |
+| in2  | mm2 |            |
+| in2  | cm2 |            |
+| lb   | kg  |            |
+
+You can convert in either direction — A to B, or B to A. Here's an example converting `in` to `cm` and vice versa.
+
+```coffee
+Take "Convert", (Convert)->
+  # Inches to centimeters
+  console.log Convert.in.cm(1) # logs 2.54
+
+  # Centimeters to inches
+  console.log Convert.cm.in(2.54) # logs 1
+```
+
+Note that you must use the correct capitalization for units — thats `kPa` and `L` — to help reinforce our [writing standards](https://github.com/cdig/docs/wiki/Writing-Standards#units-of-measurement). 
+
+<br>
+
 ## Ease
 A bunch of little easing functions.
 
@@ -1776,6 +1810,11 @@ for name in ["field", "line", "arrow"]
 <br><br>
 
 # Recent Changes
+
+<br>
+
+### 2022-03-02
+* Added the [Convert](#convert) tool for unit conversions.
 
 <br>
 
