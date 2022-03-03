@@ -1280,9 +1280,9 @@ Here's a table showing all the supported conversions at the time of writing.
 | psi  | bar |            |
 | gal  | L   | US Gallons |
 | cc   | in3 | _Inches cubed_ isn't really a thing 🤷 |
-| inch | mm  |            |
-| inch | cm  |            |
-| inch | m   |            |
+| in   | mm  |            |
+| in   | cm  |            |
+| in   | m   |            |
 | in2  | mm2 |            |
 | in2  | cm2 |            |
 | lb   | kg  |            |
