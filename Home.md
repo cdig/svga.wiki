@@ -1298,7 +1298,8 @@ Take "Convert", (Convert)->
   console.log Convert.cm.in(2.54) # logs 1
 ```
 
-Note that you must use the correct capitalization for units — thats `kPa` and `L` — to help reinforce our [writing standards](https://github.com/cdig/docs/wiki/Writing-Standards#units-of-measurement). 
+* Note that you must use the correct capitalization for units — thats `kPa` and `L` — to help reinforce our [writing standards](https://github.com/cdig/docs/wiki/Writing-Standards#units-of-measurement). 
+* Also note that this is a stopgap. We'll eventually want something more robust (eg: why `cc` and not `cm3`?)
 
 <br>
 
