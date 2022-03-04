@@ -1289,6 +1289,38 @@ Here's a table showing all the supported conversions at the time of writing.
 
 You can convert in either direction — A to B, or B to A. Here's an example converting `in` to `cm` and vice versa.
 
+Here's some copy-paste-ready code to add the units selector.
+```coffee
+units:0 #if 0, US. If 1, metric. If 2, bar
+unitsGroup: "hsl(220, 17%, 68%)"
+```
+
+```coffee
+      unitsSelector = Control.selector
+        name: "Units"
+        group: @unitsGroup
+        fontColor: "dark"
+        
+      usUnits = unitsSelector.button
+        name: "US"
+        active: true
+        fontSize: 15
+        click: ()=>
+          @units = 0
+          
+      metric = unitsSelector.button
+        name: "Metric"
+        fontSize: 15
+        click: ()=>
+          @units = 1
+          
+      bar = unitsSelector.button
+        name: "Bar"
+        fontSize: 15
+        click: ()=>
+          @units = 2
+```
+
 ```coffee
 Take "Convert", (Convert)->
   # Inches to centimeters
