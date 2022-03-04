@@ -1289,6 +1289,20 @@ Here's a table showing all the supported conversions at the time of writing.
 
 You can convert in either direction — A to B, or B to A. Here's an example converting `in` to `cm` and vice versa.
 
+
+
+```coffee
+Take "Convert", (Convert)->
+  # Inches to centimeters
+  console.log Convert.in.cm(1) # logs 2.54
+
+  # Centimeters to inches
+  console.log Convert.cm.in(2.54) # logs 1
+```
+
+* Note that you must use the correct capitalization for units — thats `kPa` and `L` — to help reinforce our [writing standards](https://github.com/cdig/docs/wiki/Writing-Standards#units-of-measurement). 
+* Also note that this `Convert` tool is incomplete and underdesigned. We'll eventually want something more comprehensive. (eg: why `cc` and not `cm3`?)
+
 Here's some copy-paste-ready code to add the units selector.
 ```coffee
 units:0 #if 0, US. If 1, metric. If 2, bar
@@ -1320,18 +1334,6 @@ unitsGroup: "hsl(220, 17%, 68%)"
         click: ()=>
           @units = 2
 ```
-
-```coffee
-Take "Convert", (Convert)->
-  # Inches to centimeters
-  console.log Convert.in.cm(1) # logs 2.54
-
-  # Centimeters to inches
-  console.log Convert.cm.in(2.54) # logs 1
-```
-
-* Note that you must use the correct capitalization for units — thats `kPa` and `L` — to help reinforce our [writing standards](https://github.com/cdig/docs/wiki/Writing-Standards#units-of-measurement). 
-* Also note that this `Convert` tool is incomplete and underdesigned. We'll eventually want something more comprehensive. (eg: why `cc` and not `cm3`?)
 
 <br>
 
