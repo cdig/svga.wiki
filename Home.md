@@ -1848,6 +1848,11 @@ for name in ["field", "line", "arrow"]
 
 <br>
 
+### 2022-04-12
+* Add `Voltage.inert`
+
+<br>
+
 ### 2022-03-02
 * Added the [Convert](#convert) tool for unit conversions.
 
