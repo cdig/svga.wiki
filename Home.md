@@ -826,12 +826,6 @@ To use warmup, add following at the bottom of your [@setup](#setup) function:
 
 The number you pass in is how many seconds worth of time to pre-simulate. Test and adjust this value until it's enough to do whatever you need it to (eg: fill in your graph), but not too much more. There's a big performance cost to running a warmup, so you want to do it as little as is practical.
 
-If you're using a [custom tick function](#roll-your-own), you can also warm that up:
-
-```coffee
-@warmup 1, @customTick
-```
-
 Now, many words of warning. As always, if you need help with this stuff, just ask!
 
 The warmup function is very sensitive to performance. If your tick function is slow, warmup might not be able to pre-simulate all the time you're asking for. In that case, it'll log a warning to the console and abort. Note that performance will vary depending on the power of the user's computer/device. For that reason, warmup will *always* log how long it takes to run, and it will start to warn you if it looks like it's getting close to the limit. If you're having trouble with performance, you can split out the relevant part of your tick function into a custom function, warm that up, and also call that function from your normal tick function.
