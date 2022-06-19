@@ -529,7 +529,7 @@ ms: ()->
   if @counter++ * 60 > @counterMax
     @counter = 0
 
-```coffee
+```
 
 Any animations that use `for` or `while` loops should probably be checked by Ivan. For instance, any mimics that use Ivan's physics code.
 
