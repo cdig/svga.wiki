@@ -477,6 +477,7 @@ ms: ()->
   @myThing.x += @thingSpeed * 60/1000
 
 
+
 # Example 2 — changing something with dt
 tick: (time, dt)->
   @myThing.x += @thingSpeed * dt
@@ -488,6 +489,7 @@ ms: (time, dt)->
 # Option 2: remove dt
 ms: ()->
   @myThing.x += @thingSpeed / 1000
+
 
 
 # Example 3 — counting without dt
@@ -505,7 +507,7 @@ ms: ()->
   if @counter++ * 60/1000 > @counterMax
     @counter = 0
 
-# Note that the first two options changed from using `is`, aka `==`, to using `>`. This is necessary.
+# Note that we switched from using `is` (aka `==`) to using `>`. This is necessary.
 # Also note that all three examples will _slightly_ change the timing of the counter.
 # If you're depending on an _exact_ timing, ask Ivan for help with the conversion,
 # or just stick with `tick` instead of converting this simulation to `ms`.
@@ -534,9 +536,9 @@ ms: ()->
 
 ```
 
-Any animations that use `for` or `while` loops should probably be checked by Ivan. For instance, any mimics that use Ivan's physics code.
+Any animations that use `for` or `while` loops inside `ms` should probably be checked by Ivan. For instance, any mimics that use Ivan's physics code.
 
-Also, any code that does dynamic drawing should be converted to use `rawTick` (and dt) instead of `ms` — ask Ivan for help.
+Also, any code that does dynamic drawing should be converted to use [@rawTick](#rawTick) (and dt) instead of `ms` — ask Ivan for help.
 
 <br>
 
