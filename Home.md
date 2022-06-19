@@ -468,7 +468,7 @@ Here are a bunch of before & after examples to show how you can convert from `ti
 
 ```
 
-# Example 1 — changing something without dt
+# Example 1 — changing something without dt
 tick: (time, dt)->
   @myThing.x += @thingSpeed
 
@@ -726,7 +726,7 @@ See initialWidth:
 
 ### @initialWidth
 
-**DEPRECATED** — This feature has an excessive performance cost. It is no longer enabled by default in SVGA. To enable it, use the `enableInitialSize` config property, and talk to Ivan about the potential risks involved. Alternatively, you can just measure the size of elements in your drawing program, and hard-code those values into the symbol code. (That's what we all do anyway, so it's not a big deal.)
+**DEPRECATED** — This feature has an excessive performance cost. It is no longer enabled by default in SVGA. To enable it, use the `enableInitialSize` config property, and talk to Ivan about the potential risks involved. Alternatively, you can just measure the size of elements in your drawing program, and hard-code those values into the symbol code. (That's what we all do anyway, so it's not a big deal.)
 
 This gives you the width of the element, as it was when the animation first started. Unlike the `width` value in Flash, the `initialWidth` value is not updated as you transform the element and its children.
 ```coffee
@@ -1128,7 +1128,7 @@ By default, when you use the `setValue` function to control a push button, it wi
 @pb.setValue(false, false) # Turn the push button off without running `off` function
 ```
 
-There's nothing magic here to stop the user from trying to click a push button button at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started using the push button (so you can stop animating it in your code), let me know.
+There's nothing magic here to stop the user from trying to click a push button button at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started using the push button (so you can stop animating it in your code), let me know.
 
 <br>
 
@@ -1218,7 +1218,7 @@ By default, when you use the `setValue` function to activate a selector mode, it
 @sinking.setValue(true, false) # Activate this mode, don't run click function
 ```
 
-There's nothing magic here to stop the user from trying to click a selector button at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started adjusting the selector (so you can stop animating it in your code), let me know.
+There's nothing magic here to stop the user from trying to click a selector button at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started adjusting the selector (so you can stop animating it in your code), let me know.
 
 #### How to Put a Selector In a Group
 
@@ -1297,7 +1297,7 @@ By default, when you use the `setValue` function it will also run your slider's 
 @mySlider.setValue(newPosition, false)
 ```
 
-There's nothing magic here to stop the user from trying to move the slider at the same time as your code. If that happens, your code will probably win — BUT, the position the user drags it to will still run your `change` function. If you need to lock the user out while animating, or detect if the user has started adjusting the slider (so you can stop animating it in your code), let me know.
+There's nothing magic here to stop the user from trying to move the slider at the same time as your code. If that happens, your code will probably win — BUT, the position the user drags it to will still run your `change` function. If you need to lock the user out while animating, or detect if the user has started adjusting the slider (so you can stop animating it in your code), let me know.
 
 <br>
 
@@ -1346,7 +1346,7 @@ By default, when you use the `setValue` function it will also run your switch's 
 @mySlider.setValue(false, false) # Turn the switch off, don't run the click function
 ```
 
-There's nothing magic here to stop the user from trying to flip the switch at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started adjusting the switch (so you can stop animating it in your code), let me know.
+There's nothing magic here to stop the user from trying to flip the switch at the same time as your code. If that happens, your code will probably win — BUT unexpected consequences may occur. If you need to lock the user out while animating, or detect if the user has started adjusting the switch (so you can stop animating it in your code), let me know.
 
 #### Get the Switch's Setting with Code
 
@@ -1391,7 +1391,7 @@ Here's a table showing all the supported conversions at the time of writing.
 | in2  | cm2 |            |
 | lb   | kg  |            |
 
-You can convert in either direction — A to B, or B to A. Here's an example converting `in` to `cm` and vice versa.
+You can convert in either direction — A to B, or B to A. Here's an example converting `in` to `cm` and vice versa.
 
 
 
@@ -1404,7 +1404,7 @@ Take "Convert", (Convert)->
   console.log Convert.cm.in(2.54) # logs 1
 ```
 
-* Note that you must use the correct capitalization for units — thats `kPa` and `L` — to help reinforce our [writing standards](https://github.com/cdig/docs/wiki/Writing-Standards#units-of-measurement). 
+* Note that you must use the correct capitalization for units — thats `kPa` and `L` — to help reinforce our [writing standards](https://github.com/cdig/docs/wiki/Writing-Standards#units-of-measurement). 
 * Also note that this `Convert` tool is incomplete and underdesigned. We'll eventually want something more comprehensive. (eg: why `cc` and not `cm3`?)
 
 Here's some copy-paste-ready code to add the units selector.
