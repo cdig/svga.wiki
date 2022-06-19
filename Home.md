@@ -52,10 +52,12 @@
 * [@initialHeight](#initialheight)
 * [@initialWidth](#initialwidth)
 * [@linearGradient](#lineargradient)
+* [@ms](#ms)
 * [@parent](#parent)
 * [@pointerEvents](#pointerevents)
 * [@pressure](#pressure)
 * [@radialGradient](#radialgradient)
+* [@rawTick](#rawTick)
 * [@root](#root)
 * [@rotation](#rotation)
 * [@scaleX](#scalex)
@@ -358,7 +360,9 @@ There are a few special property names you can use when declaring a function on 
 | Name | What It Does |
 |--------- |------------- |
 | [@setup](#setup) | Called once when the animation first opens. |
-| [@tick](#tick) | Called every frame. |
+| [@ms](#ms) | Called 1000 times per second. |
+| [@tick](#tick) | Called up to 60 times per second. |
+| [@rawTick](#rawTick) | Called every frame. |
 
 You should not call the event functions yourself — doing so will produce an error.
 
@@ -376,18 +380,27 @@ Children will be setup before their parents. Therefore, it's safe to refer to yo
 
 <br>
 
-### @tick
-Called every frame.
+### @ms
 
-```coffee
-tick: (time, dt)->
-  # My animation code
+Called 1000 times per second, regardless of frame rate.
+
+```
+ms: (time, dt)->
+	# My animation code
 ```
 
-The function will be given 2 arguments: The time in seconds since the SVGA started running, and the dt (delta time) since the previous frame. You can use these arguments to do framerate-independent animation.
+The function will be given 2 arguments: The time in seconds since the SVGA started running, and the dt (delta time) elapsed since the last time `ms` was called.
 
-You can start and stop the tick function, if needed:
-```coffee
+Since ms is called 1000 times per second, dt will always be exactly 0.001. There's not much benefit to using dt in new projects — it's provided mostly for backwards compatibility with existing simulations that need to be converted from `tick` to `ms`. So if you're not using dt or time, I would encourage you to make that more apparent by omitting them. This is the default for new simulations:
+
+```
+ms: ()->
+	# My animation code
+```
+
+Just like the old `tick` function, you can start and stop the `ms` function if needed:
+
+```
   # The tick function will no longer be called each frame.
   @tick.stop()
 
@@ -403,46 +416,143 @@ You can start and stop the tick function, if needed:
   @tick.toggle()
 ```
 
-#### Roll Your Own
-If you'd like more control over when your code runs, write your own scope functions and call them as needed.
+You can also manipulate the rate at which `ms` runs, slowing it down or speeding it up relative to the default _1000 times per second_:
 
-```coffee
-tick: (time, dt)->
-  # Code that runs every frame
-  if doMyUpdate
-    @myUpdate()
+```
+@ms.speed(0.5) # Will make ms run half as fast as normal
 
-myUpdate: ()->
-  # Code that only runs when doMyUpdate is true
+if @ms.speed() < 1
+	# Do something only when ms is set to run slower than normal
 ```
 
-In the above example, the `myUpdate` function will be called each frame when `doMyUpdate` is true.
+Note that the speed is global — it affects all `ms` functions in your SVGA.
 
-But what's the point of making `myUpdate` a separate function? Well, you can call `myUpdate` from anywhere — say, from a parent scope:
+#### Debugging
 
-```coffee
-# Parent Scope
-tick: (time, dt)->
-  @child0.myUpdate()
+Since `ms` runs absurdly fast, the ability to slow down the speed is invaluable for debugging. You can add some controls to make it easier to adjust the speed on the fly:
 
-# Child Scope
-myUpdate: ()->
-  # Code that runs when the parent tells it to
+```
+setup: ()->
+	# Put this in your setup block to add debug controls
+	@debug.controls()
 ```
 
-One gotcha: this can lead to performance problems if you accidentally call `myUpdate` multiple times per frame:
+At the time of writing, there are two controls added by `@debug.controls()`. First, there's a slider to control the `ms` speed. The slider is logarithmic, so note that halfway on the slider does not mean half-speed. When the slider is all the way to the left, the simulation is stopped (but flow arrows will still move ever so slightly, to avoid a bug). Second, there's a button that let you step forward 1 frame at a time (ie: if you click it 1000 times, you'll have advanced the animation by 1 second). The button is really only useful when you've dragged the speed slider all the way to the left to stop the simulation, so be sure to do that first.
+
+Another way to tame the rapid execution speed of `ms` is to use the HUD instead of `console.log`, like so:
+
+```
+ms: ()-> # time and dt omitted, because they're not needed
+
+	# This will make way too much noise in the console
+	console.log @pumpLine.pressure
+	
+	# Instead, show a live-updating value in the top left corner of the SVGA
+	HUD "Pump Line": @someLine.pressure
+```
+
+If you're using the `@debug.controls()` or the `@ms.speed()` function to slow down the speed, you can safely use console.log when the speed is sufficiently slow:
+
+```
+ms: ()->
+		
+	if @ms.speed() <= 0.01 # up to 10 times per second, no faster
+		console.log @someLine.pressure
+```
+
+#### Converting to `ms`
+
+You'll see the numbers `60` and `1000` come up a lot, usually on either side of a `/` division. This is because the old frame rate was 60 frames per second, and the new frame rate is 1000 frames per second.
+
+Here are a bunch of before & after examples to show how you can convert from `tick` to `ms`.
+
+```
+
+# Example 1 — changing something without dt
+tick: (time, dt)->
+	@myThing.x += @thingSpeed
+
+# Use 60/1000
+ms: 	()->
+	@myThing.x += @thingSpeed * 60/1000
+
+
+# Example 2 — changing something with dt
+tick: (time, dt)->
+	@myThing.x += @thingSpeed * dt
+
+# Option 1: keep dt
+ms: 	(time, dt)->
+	@myThing.x += @thingSpeed * dt
+
+# Option 2: remove dt
+ms: 	()->
+	@myThing.x += @thingSpeed / 1000
+
+
+# Example 3 — counting without dt
+tick: (time, dt)->
+	if @counter++ is @counterMax
+		@counter = 0
+	
+# Option 1: scale the counter total
+ms: 	()->
+	if @counter++ > @counterMax * 1000/60
+		@counter = 0
+
+# Option 2: scale the current count
+ms: ()->
+	if @counter++ * 60/1000 > @counterMax
+		@counter = 0
+
+# Note that the first two options changed from using `is`, aka `==`, to using `>`. This is necessary. Also note that all three examples will _slightly_ change the timing of the counter. If you're depending on an _exact_ timing, ask Ivan for help with the conversion, or just stick with `tick` instead of converting this simulation to `ms`.
+
+
+
+# Example 4 — counting with dt
+tick: (time, dt)->
+	if @counter += dt > @counterMax
+		@counter = 0
+
+# Option 1: keep dt
+ms: 	(time, dt)->
+	if @counter += dt > @counterMax
+		@counter = 0
+	
+# Option 2: scale the counter total
+ms: 	()->
+	if @counter++ > @counterMax / 1000
+		@counter = 0
+
+# Option 3: scale the current count
+ms: ()->
+	if @counter++ * 60 > @counterMax
+		@counter = 0
+
+```
+
+Any animations that use `for` or `while` loops should probably be checked by Ivan. For instance, any mimics that use Ivan's physics code.
+
+Also, any code that does dynamic drawing should be converted to use `rawTick` (and dt) instead of `ms` — ask Ivan for help.
+
+<br>
+
+### @rawTick
+Called every frame. This function should not be used, except when doing special dynamic drawing code written with Ivan's help.
 
 ```coffee
-# Parent Scope
-tick: (time, dt)->
-  @child0.myUpdate()
+rawTick: (time, dt)->
+  # Dynamic drawing code
+```
 
-# Child Scope
-tick: (time, dt)->
-  @myUpdate()
+<br>
 
-myUpdate: ()->
-  # This code will now run twice per frame! That's probably bad.
+### @tick
+Called up to 60 times per second. Do not use tick anymore — use [@ms](#ms) instead.
+
+```coffee
+tick: (time, dt)->
+  # Old animation code
 ```
 
 <br>
@@ -541,7 +651,7 @@ These are the properties you'll use to manipulate your SVG graphics and produce 
 | [@strokeLinejoin](#strokelinejoin) | Value | Shape of line corners |
 | [@strokeWidth](#strokewidth) | Value | Width of lines |
 | [@text](#text) | Value | Set the text content of `<text>` or `<tspan>` |
-| [@warmup](#warmup) | Function | Pre-simulate your tick function |
+| [@warmup](#warmup) | Function | Pre-simulate your ms function |
 | [@x](#x) | Value | Horizontal position in the parent space |
 | [@y](#y) | Value | Vertical position in the parent space |
 
@@ -589,7 +699,7 @@ p.x = 50 # Points can be moved, rotated, and scaled
 q = @debug.point "#FF0" # Creates a debug point with a yellow center
 r = @debug.point "#0FF" # Colored points are useful when tracking several values at once
 ```
-The point is created as a child of the current scope. Thus, creating a simple debug point is a great way to see where your origin point is. When you move, scale, and rotate your scope, the point transforms with it (because it's a child). Make as many points as you need, give them colors to tell them apart, and move them around as needed. Just don't be creating points in your tick function, hey?
+The point is created as a child of the current scope. Thus, creating a simple debug point is a great way to see where your origin point is. When you move, scale, and rotate your scope, the point transforms with it (because it's a child). Make as many points as you need, give them colors to tell them apart, and move them around as needed. Just don't be creating points in your ms/tick function, hey?
 
 <br>
 
@@ -828,9 +938,9 @@ The number you pass in is how many seconds worth of time to pre-simulate. Test a
 
 Now, many words of warning. As always, if you need help with this stuff, just ask!
 
-The warmup function is very sensitive to performance. If your tick function is slow, warmup might not be able to pre-simulate all the time you're asking for. In that case, it'll log a warning to the console and abort. Note that performance will vary depending on the power of the user's computer/device. For that reason, warmup will *always* log how long it takes to run, and it will start to warn you if it looks like it's getting close to the limit. If you're having trouble with performance, you can split out the relevant part of your tick function into a custom function, warm that up, and also call that function from your normal tick function.
+The warmup function is very sensitive to performance. If your ms function is slow, warmup might not be able to pre-simulate all the time you're asking for. In that case, it'll log a warning to the console and abort. Note that performance will vary depending on the power of the user's computer/device. For that reason, warmup will *always* log how long it takes to run, and it will start to warn you if it looks like it's getting close to the limit. If you're having trouble with performance, you can split out the relevant part of your ms function into a custom function, warm that up, and also call that function from your normal ms function.
 
-The warmup function also depends on your tick function being somewhat robust. If you're doing anything fancy (like populating arrays, or doing a ton of work with `dt` and `time`, or causing side effects) you might see glitches. Note that there'll always be a small temporal discontinuity between the end of the warmup and the beginning of the actual simulation. You'll probably never notice, but it's worth bearing in mind.
+The warmup function also depends on your ms function being somewhat robust. If you're doing anything fancy (like populating arrays, or doing a ton of work with `dt` and `time`, or causing side effects) you might see glitches. Note that there'll always be a small temporal discontinuity between the end of the warmup and the beginning of the actual simulation. You'll probably never notice, but it's worth bearing in mind.
 
 <br>
 
@@ -1006,7 +1116,7 @@ You can adjust the setting of the push button on-the-fly using the `setValue` fu
   on: ()=> ...
   off: ()=> ...
 
-# In your tick function:
+# In your ms function:
 @pb.setValue(true) # Turn the push button on
 @pb.setValue(false) # Turn the push button off
 ```
@@ -1097,7 +1207,7 @@ selector = Control.selector()
   name: "Sourcing"
   click: ()=> # ...
 
-# In your tick function:
+# In your ms function:
 @sinking.setValue(true) # Activate this mode (deactivating whichever mode was previously active)
 @sinking.setValue(false) # Deactivate this mode (if it's the currently active mode)
 ```
@@ -1175,7 +1285,7 @@ You can adjust the position of the slider on-the-fly using the `setValue` functi
   name: "The Label"
   change: (v)=> # called when the slider is moved
 
-# In your tick function:
+# In your ms function:
 @mySlider.setValue(Math.sin(time)/2 + .5)
 ```
 
@@ -1554,7 +1664,7 @@ Please keep in mind the [restrictions on touch input](Input#restrictions-on-touc
 Exception: So long as each highlight group has at least one element that is obviously touchable and large enough to touch, then the entire group gets a pass. It's only when the entire group is untouchably small, or does not have an obviously touchable element, that the group is violating the restrictions.
 
 ### Known Issues
-* If you try to set a Highlight on an element that is hidden with `@alpha = 0` during setup or during the first tick, the Highlight effect may not work. Workaround: For example, if you're building a pilot operator on a valve, and you want to show and hide a red box for the "active" state, you should put the red box on a separate layer under the black outline, and only hide that red box — that way, the black outline will still receive the highlight effect. If you run into a situation where this workaround doesn't cut it, talk to Ivan to get set up with some tools you can use to have more control over when things are executed.
+* If you try to set a Highlight on an element that is hidden with `@alpha = 0` during setup or during the first ms, the Highlight effect may not work. Workaround: For example, if you're building a pilot operator on a valve, and you want to show and hide a red box for the "active" state, you should put the red box on a separate layer under the black outline, and only hide that red box — that way, the black outline will still receive the highlight effect. If you run into a situation where this workaround doesn't cut it, talk to Ivan to get set up with some tools you can use to have more control over when things are executed.
 * If you try to set a highlight on an anonymous child (eg: `child1`, `child2`) of a HydraulicLine (or possibly HydraulicField, or other symbols that have some sort of automatic coloring behaviour), the child might not restore the correct color after the highlight ends. Workaround: You can make your anonymous child a proper symbol instance (eg: give it a name with "line" so that it becomes a HydraulicLine).
 * Highlight does not work correctly on [HydraulicField](#hydraulicfield) instances that are used with @voltage. This is an unsupported use case.
 
@@ -1571,7 +1681,7 @@ The HUD is a little display in the top left corner that makes it easy to see liv
 In the example below, `powerLevel` is a number that just keeps climbing up and up. We can keep an eye on it (to see if it gets over 9000, perhaps) using the HUD:
 
 ```coffee
-tick: (time, dt)->
+ms: (time, dt)->
   powerLevel++
   HUD "Power Level": powerLevel
 ```
@@ -1581,7 +1691,7 @@ We called `HUD`, and we fed it a name (`"Power Level"`) and a value to show next
 You can show multiple values like this:
 
 ```coffee
-tick: (time, dt)->
+ms: (time, dt)->
   HUD "Shields": shieldPower
   HUD "Phasors": phasorPower
   HUD "Speed": warpPower
@@ -1842,6 +1952,13 @@ for name in ["field", "line", "arrow"]
 
 <br>
 
+### 2022-06-18
+* Add [@ms](#ms), a new function that runs your code exactly 1000 times per second.
+* Add [@rawTick](#rawTick), a function that Ivan will use for special dynamic drawing code.
+* Deprecate [@tick](#tick)
+
+<br>
+
 ### 2022-04-12
 * Add `Voltage.inert`
 
@@ -1868,7 +1985,7 @@ for name in ["field", "line", "arrow"]
 <br>
 
 ### 2021-04-01
-* You can now [warmup](#warmup) your tick functions. Simulator go brrrrrrr.
+* You can now [warmup](#warmup) your ms functions. Simulator go brrrrrrr.
 
 <br>
 
