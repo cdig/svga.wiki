@@ -462,9 +462,9 @@ ms: ()->
 
 #### Converting to `ms`
 
-You'll see the numbers `60` and `1000` come up a lot, usually on either side of a `/` division. This is because the old frame rate was 60 frames per second, and the new frame rate is 1000 frames per second.
-
 Here are a bunch of before & after examples to show how you can convert from `tick` to `ms`.
+
+You'll see the numbers `60` and `1000` come up a lot, usually on either side of a `/` division. This is because the old frame rate was 60 frames per second, and the new frame rate is 1000 frames per second.
 
 ```coffee
 
@@ -473,7 +473,7 @@ tick: (time, dt)->
   @myThing.x += @thingSpeed
 
 # Use 60/1000
-ms:   ()->
+ms: ()->
   @myThing.x += @thingSpeed * 60/1000
 
 
@@ -482,11 +482,11 @@ tick: (time, dt)->
   @myThing.x += @thingSpeed * dt
 
 # Option 1: keep dt
-ms:   (time, dt)->
+ms: (time, dt)->
   @myThing.x += @thingSpeed * dt
 
 # Option 2: remove dt
-ms:   ()->
+ms: ()->
   @myThing.x += @thingSpeed / 1000
 
 
@@ -496,7 +496,7 @@ tick: (time, dt)->
     @counter = 0
   
 # Option 1: scale the counter total
-ms:   ()->
+ms: ()->
   if @counter++ > @counterMax * 1000/60
     @counter = 0
 
@@ -505,7 +505,10 @@ ms: ()->
   if @counter++ * 60/1000 > @counterMax
     @counter = 0
 
-# Note that the first two options changed from using `is`, aka `==`, to using `>`. This is necessary. Also note that all three examples will _slightly_ change the timing of the counter. If you're depending on an _exact_ timing, ask Ivan for help with the conversion, or just stick with `tick` instead of converting this simulation to `ms`.
+# Note that the first two options changed from using `is`, aka `==`, to using `>`. This is necessary.
+# Also note that all three examples will _slightly_ change the timing of the counter.
+# If you're depending on an _exact_ timing, ask Ivan for help with the conversion,
+# or just stick with `tick` instead of converting this simulation to `ms`.
 
 
 
@@ -515,12 +518,12 @@ tick: (time, dt)->
     @counter = 0
 
 # Option 1: keep dt
-ms:   (time, dt)->
+ms: (time, dt)->
   if @counter += dt > @counterMax
     @counter = 0
   
 # Option 2: scale the counter total
-ms:   ()->
+ms: ()->
   if @counter++ > @counterMax / 1000
     @counter = 0
 
