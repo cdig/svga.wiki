@@ -386,7 +386,7 @@ Called 1000 times per second, regardless of frame rate.
 
 ```
 ms: (time, dt)->
-	# My animation code
+  # My animation code
 ```
 
 The function will be given 2 arguments: The time in seconds since the SVGA started running, and the dt (delta time) elapsed since the last time `ms` was called.
@@ -395,7 +395,7 @@ Since ms is called 1000 times per second, dt will always be exactly 0.001. There
 
 ```
 ms: ()->
-	# My animation code
+  # My animation code
 ```
 
 Just like the old `tick` function, you can start and stop the `ms` function if needed:
