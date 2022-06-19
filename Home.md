@@ -422,7 +422,7 @@ You can also manipulate the rate at which `ms` runs, slowing it down or speeding
 @ms.speed(0.5) # Will make ms run half as fast as normal
 
 if @ms.speed() < 1
-	# Do something only when ms is set to run slower than normal
+  # Do something only when ms is set to run slower than normal
 ```
 
 Note that the speed is global — it affects all `ms` functions in your SVGA.
@@ -433,8 +433,8 @@ Since `ms` runs absurdly fast, the ability to slow down the speed is invaluable 
 
 ```
 setup: ()->
-	# Put this in your setup block to add debug controls
-	@debug.controls()
+  # Put this in your setup block to add debug controls
+  @debug.controls()
 ```
 
 At the time of writing, there are two controls added by `@debug.controls()`. First, there's a slider to control the `ms` speed. The slider is logarithmic, so note that halfway on the slider does not mean half-speed. When the slider is all the way to the left, the simulation is stopped (but flow arrows will still move ever so slightly, to avoid a bug). Second, there's a button that let you step forward 1 frame at a time (ie: if you click it 1000 times, you'll have advanced the animation by 1 second). The button is really only useful when you've dragged the speed slider all the way to the left to stop the simulation, so be sure to do that first.
@@ -444,20 +444,20 @@ Another way to tame the rapid execution speed of `ms` is to use the HUD instead 
 ```
 ms: ()-> # time and dt omitted, because they're not needed
 
-	# This will make way too much noise in the console
-	console.log @pumpLine.pressure
-	
-	# Instead, show a live-updating value in the top left corner of the SVGA
-	HUD "Pump Line": @someLine.pressure
+  # This will make way too much noise in the console
+  console.log @pumpLine.pressure
+  
+  # Instead, show a live-updating value in the top left corner of the SVGA
+  HUD "Pump Line": @someLine.pressure
 ```
 
 If you're using the `@debug.controls()` or the `@ms.speed()` function to slow down the speed, you can safely use console.log when the speed is sufficiently slow:
 
 ```
 ms: ()->
-		
-	if @ms.speed() <= 0.01 # up to 10 times per second, no faster
-		console.log @someLine.pressure
+    
+  if @ms.speed() <= 0.01 # up to 10 times per second, no faster
+    console.log @someLine.pressure
 ```
 
 #### Converting to `ms`
@@ -470,40 +470,40 @@ Here are a bunch of before & after examples to show how you can convert from `ti
 
 # Example 1 — changing something without dt
 tick: (time, dt)->
-	@myThing.x += @thingSpeed
+  @myThing.x += @thingSpeed
 
 # Use 60/1000
-ms: 	()->
-	@myThing.x += @thingSpeed * 60/1000
+ms:   ()->
+  @myThing.x += @thingSpeed * 60/1000
 
 
 # Example 2 — changing something with dt
 tick: (time, dt)->
-	@myThing.x += @thingSpeed * dt
+  @myThing.x += @thingSpeed * dt
 
 # Option 1: keep dt
-ms: 	(time, dt)->
-	@myThing.x += @thingSpeed * dt
+ms:   (time, dt)->
+  @myThing.x += @thingSpeed * dt
 
 # Option 2: remove dt
-ms: 	()->
-	@myThing.x += @thingSpeed / 1000
+ms:   ()->
+  @myThing.x += @thingSpeed / 1000
 
 
 # Example 3 — counting without dt
 tick: (time, dt)->
-	if @counter++ is @counterMax
-		@counter = 0
-	
+  if @counter++ is @counterMax
+    @counter = 0
+  
 # Option 1: scale the counter total
-ms: 	()->
-	if @counter++ > @counterMax * 1000/60
-		@counter = 0
+ms:   ()->
+  if @counter++ > @counterMax * 1000/60
+    @counter = 0
 
 # Option 2: scale the current count
 ms: ()->
-	if @counter++ * 60/1000 > @counterMax
-		@counter = 0
+  if @counter++ * 60/1000 > @counterMax
+    @counter = 0
 
 # Note that the first two options changed from using `is`, aka `==`, to using `>`. This is necessary. Also note that all three examples will _slightly_ change the timing of the counter. If you're depending on an _exact_ timing, ask Ivan for help with the conversion, or just stick with `tick` instead of converting this simulation to `ms`.
 
@@ -511,23 +511,23 @@ ms: ()->
 
 # Example 4 — counting with dt
 tick: (time, dt)->
-	if @counter += dt > @counterMax
-		@counter = 0
+  if @counter += dt > @counterMax
+    @counter = 0
 
 # Option 1: keep dt
-ms: 	(time, dt)->
-	if @counter += dt > @counterMax
-		@counter = 0
-	
+ms:   (time, dt)->
+  if @counter += dt > @counterMax
+    @counter = 0
+  
 # Option 2: scale the counter total
-ms: 	()->
-	if @counter++ > @counterMax / 1000
-		@counter = 0
+ms:   ()->
+  if @counter++ > @counterMax / 1000
+    @counter = 0
 
 # Option 3: scale the current count
 ms: ()->
-	if @counter++ * 60 > @counterMax
-		@counter = 0
+  if @counter++ * 60 > @counterMax
+    @counter = 0
 
 ```
 
