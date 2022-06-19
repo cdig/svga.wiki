@@ -384,7 +384,7 @@ Children will be setup before their parents. Therefore, it's safe to refer to yo
 
 Called 1000 times per second, regardless of frame rate.
 
-```
+```coffee
 ms: (time, dt)->
   # My animation code
 ```
@@ -393,14 +393,14 @@ The function will be given 2 arguments: The time in seconds since the SVGA start
 
 Since ms is called 1000 times per second, dt will always be exactly 0.001. There's not much benefit to using dt in new projects — it's provided mostly for backwards compatibility with existing simulations that need to be converted from `tick` to `ms`. So if you're not using dt or time, I would encourage you to make that more apparent by omitting them. This is the default for new simulations:
 
-```
+```coffee
 ms: ()->
   # My animation code
 ```
 
 Just like the old `tick` function, you can start and stop the `ms` function if needed:
 
-```
+```coffee
   # The tick function will no longer be called each frame.
   @tick.stop()
 
@@ -418,7 +418,7 @@ Just like the old `tick` function, you can start and stop the `ms` function if n
 
 You can also manipulate the rate at which `ms` runs, slowing it down or speeding it up relative to the default _1000 times per second_:
 
-```
+```coffee
 @ms.speed(0.5) # Will make ms run half as fast as normal
 
 if @ms.speed() < 1
@@ -431,21 +431,21 @@ Note that the speed is global — it affects all `ms` functions in your SVGA.
 
 Since `ms` runs absurdly fast, the ability to slow down the speed is invaluable for debugging. You can add some controls to make it easier to adjust the speed on the fly:
 
-```
+```coffee
 setup: ()->
   # Put this in your setup block to add debug controls
   @debug.controls()
 ```
 
-At the time of writing, there are two controls added by `@debug.controls()`. First, there's a slider to control the `ms` speed. The slider is logarithmic, so note that halfway on the slider does not mean half-speed. When the slider is all the way to the left, the simulation is stopped (but flow arrows will still move ever so slightly, to avoid a bug). Second, there's a button that let you step forward 1 frame at a time (ie: if you click it 1000 times, you'll have advanced the animation by 1 second). The button is really only useful when you've dragged the speed slider all the way to the left to stop the simulation, so be sure to do that first.
+At the time of writing, there are two controls added by `@debug.controls()`. First, there's a slider to control the `ms` speed. The slider is logarithmic, so note that halfway on the slider does not mean half-speed. When the slider is all the way to the left, the simulation is stopped (but flow arrows will still move ever so slightly, to avoid a bug). Second, there's a button that lets you step forward 1 frame at a time (ie: if you click it 1000 times, you'll have advanced the animation by 1 second). The button is really only useful when you've dragged the speed slider all the way to the left to stop the simulation, so be sure to do that first.
 
 Another way to tame the rapid execution speed of `ms` is to use the HUD instead of `console.log`, like so:
 
-```
-ms: ()-> # time and dt omitted, because they're not needed
+```coffee
+ms: ()->
 
   # This will make way too much noise in the console
-  console.log @pumpLine.pressure
+  # console.log @pumpLine.pressure
   
   # Instead, show a live-updating value in the top left corner of the SVGA
   HUD "Pump Line": @someLine.pressure
@@ -453,7 +453,7 @@ ms: ()-> # time and dt omitted, because they're not needed
 
 If you're using the `@debug.controls()` or the `@ms.speed()` function to slow down the speed, you can safely use console.log when the speed is sufficiently slow:
 
-```
+```coffee
 ms: ()->
     
   if @ms.speed() <= 0.01 # up to 10 times per second, no faster
@@ -466,7 +466,7 @@ You'll see the numbers `60` and `1000` come up a lot, usually on either side of 
 
 Here are a bunch of before & after examples to show how you can convert from `tick` to `ms`.
 
-```
+```coffee
 
 # Example 1 — changing something without dt
 tick: (time, dt)->
@@ -529,7 +529,7 @@ ms: ()->
   if @counter++ * 60 > @counterMax
     @counter = 0
 
-```
+```coffee
 
 Any animations that use `for` or `while` loops should probably be checked by Ivan. For instance, any mimics that use Ivan's physics code.
 
@@ -802,7 +802,7 @@ Set the fill color to a radial gradient. In the simplest form, you call it as a 
 
 You can also use hydraulic pressure values, and they'll automatically be converted to colors.
 
-```
+```coffee
 @chokeSection.radialGradient @pilotLeft.pressure, @chokeB2.pressure
 ```
 
@@ -1123,7 +1123,7 @@ You can adjust the setting of the push button on-the-fly using the `setValue` fu
 
 By default, when you use the `setValue` function to control a push button, it will also run your push button button's `on` of `off` function. You can avoid that by passing `false` as the second argument like so:
 
-```
+```coffee
 @pb.setValue(true, false) # Turn the push button on without running `on` function
 @pb.setValue(false, false) # Turn the push button off without running `off` function
 ```
@@ -1214,7 +1214,7 @@ selector = Control.selector()
 
 By default, when you use the `setValue` function to activate a selector mode, it will also run your selector button's `click` function. You can turn that off by passing `false` as the second argument like so:
 
-```
+```coffee
 @sinking.setValue(true, false) # Activate this mode, don't run click function
 ```
 
@@ -1293,7 +1293,7 @@ The `setValue` function takes a number between 0 and 1, and moves the slider thu
 
 By default, when you use the `setValue` function it will also run your slider's `change` function. You can turn that off by passing `false` as the second argument like so:
 
-```
+```coffee
 @mySlider.setValue(newPosition, false)
 ```
 
