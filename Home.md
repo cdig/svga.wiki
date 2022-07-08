@@ -967,7 +967,7 @@ Vertical position of the element within the *parent's* coordinate space. Note th
 <br><br>
 
 # Controls
-Control is the tool you use to add GUI controls to your animation. Each control you create is added in order to the Control Panel. The Control Panel layout is dynamic, and adapts based on the size and shape of the viewport.
+`Control` is the tool you use to add GUI controls to your animation. Each control you create is added in order to the Control Panel. The Control Panel layout is dynamic, and adapts based on the size and shape of the viewport.
 
 #### Adjustable Labels
 All the controls have optional label text. If you don't want a label, just omit the `name` property. You can customize the text styling slightly:
@@ -1019,6 +1019,11 @@ pauseSwitch.enabled = true # re-enable the control
 ```
 
 When enabling/disabling a Selector control, you need to enable and disable the Selector's buttons, not the Selector itself.
+
+
+#### Controls are Scopes
+
+Controls are Scopes, so they have all the normal scope properties. If you want to change the text inside a control, you can say `myControl.text = "Foo"`. If you want to change the alpha of a control, you can say `myControl.alpha = 0.5`. Note that this functionality is not well-tested, so things will break if you do something weird.
 
 #### A Note About Bound Functions
 In the Control examples, you'll see `()=>`, which is a special form of function in CoffeeScript known as a "bound function". You need to use bound functions with controls, or else `@` properties will not work correctly inside the function.
