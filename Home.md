@@ -401,19 +401,19 @@ ms: ()->
 Just like the old `tick` function, you can start and stop the `ms` function if needed:
 
 ```coffee
-  # The tick function will no longer be called each frame.
-  @tick.stop()
+  # The ms function will no longer be called each frame.
+  @ms.stop()
 
-  # The tick function will start being called again.
+  # The ms function will start being called again.
   # Does not reset the `time` value.
-  @tick.start()
+  @ms.start()
 
   # Reset the `time` value to 0.
-  @tick.restart()
+  @ms.restart()
 
-  # Toggle the tick function on/off.
+  # Toggle the ms function on/off.
   # Does not reset the `time` value.
-  @tick.toggle()
+  @ms.toggle()
 ```
 
 You can also manipulate the rate at which `ms` runs, slowing it down or speeding it up relative to the default _1000 times per second_:
