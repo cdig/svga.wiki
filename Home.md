@@ -1148,8 +1148,8 @@ A segmented button-like control that can be placed in one of several modes. Kind
 First, you create the selector control.
 
 ```coffee
-solSelector = Control.selector
-  name: "Active Solenoid"
+controlSelector = Control.selector
+  name: "Control"
 ```
 
 The name is an optional label that will be placed above the button. Just omit that property if you don't want it:
@@ -1163,18 +1163,21 @@ Next, you add any number of modes that the selector can be in.
 In this example, we add three modes.
 
 ```coffee
-leftSol = solSelector.button
-  name: "Left"
-  click: ()=> @pilotSection.shift "right"
+retractButton = controlSelector.button
+  name: "Retract"
+  fontSize: 14
+  click: ()=> @control = -1
 
-noSol = solSelector.button
-  name: "None"
+centerButton = controlSelector.button
+  name: "Center"
+  fontSize: 14
   active: true
-  click: ()=> @pilotSection.shift "center"
+  click: ()=> @control = 0
 
-rightSol = solSelector.button
-  name: "Right"
-  click: ()=> @pilotSection.shift "left"
+extendButton = controlSelector.button
+  name: "Extend"
+  fontSize: 14
+  click: ()=> @control = 1
 ```
 
 We've created a variable to hold each of the three mode buttons so that they can be accessed later on (eg: if you want to add them to Highlight). This is not required. Also notice that the "None" mode is marked as active by default. It's a good idea to mark one of your modes as active.
