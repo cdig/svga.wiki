@@ -1163,8 +1163,8 @@ Next, you add any number of modes that the selector can be in.
 In this example, we add three modes.
 
 ```coffee
-retractButton = controlSelector.button
-  name: "Retract"
+extendButton = controlSelector.button
+  name: "Extend"
   fontSize: 14
   click: ()=> @control = -1
 
@@ -1174,8 +1174,8 @@ holdButton = controlSelector.button
   active: true
   click: ()=> @control = 0
 
-extendButton = controlSelector.button
-  name: "Extend"
+retractButton = controlSelector.button
+  name: "Retract"
   fontSize: 14
   click: ()=> @control = 1
 ```
@@ -1319,7 +1319,7 @@ The Switch control is a simple on-off toggle switch.
 
 ```coffee
 Control.switch
-  name: "Power"
+  name: "Pause"
   click: (active)=> # ...
 ```
 
