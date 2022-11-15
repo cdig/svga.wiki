@@ -1168,8 +1168,8 @@ retractButton = controlSelector.button
   fontSize: 14
   click: ()=> @control = -1
 
-centerButton = controlSelector.button
-  name: "Center"
+holdButton = controlSelector.button
+  name: "Hold"
   fontSize: 14
   active: true
   click: ()=> @control = 0
