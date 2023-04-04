@@ -4,6 +4,7 @@
 
 <br>
 
+> **[Known Issues](#known-issues)**
 > **[Recent Changes](#recent-changes)**
 
 <br>
@@ -1958,6 +1959,15 @@ for name in ["field", "line", "arrow"]
   for i in [1..3]
     @[name + i].pressure = Pressure.zero
 ```
+
+<br><br>
+
+# Known Issues
+
+#### The word "FILL" is replaced with "F"
+One of the preprocessing steps in cd-core replaces text strings with various shortened versions, including "FILL" with "F", "STROKE" with "S", and so forth. This is done to normalize the output from Animate. If you're trying to put some text in your SVG that includes the letters "FILL" (all caps), you'll need to spell it "fill" (lowercase) and then use `SVG.attrs` to set the element to `style: "text-transform: uppercase"`.
+
+<br>
 
 <br><br>
 
