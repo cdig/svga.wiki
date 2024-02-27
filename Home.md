@@ -258,7 +258,7 @@ It will automatically set their fill color to match the background, allowing the
 Note that this will not work if the [background config option](#background) is set to `"none"` or a CSS color.
 
 Known Issues:
-*If there is a stroke inside the symbol around a cutout area, it will fill it in. Fills should only be used.
+* If there is a stroke inside the symbol around a cutout area, it will fill it in. Fills should only be used.
 
 
 <br>
