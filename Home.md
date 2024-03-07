@@ -1023,9 +1023,9 @@ pauseSwitch = Control.switch
 pauseSwitch.enabled = true # re-enable the control
 ```
 
-When enabling/disabling a Selector control, you need to enable and disable the Selector's buttons, not the Selector itself. However, you can ALSO disable the selector (make the entire control, and not just its buttons fade.) This needs to be done in addition to disabling the selector's buttons. Add an "@" sign, both to the control's name, and to all of the button instances where they refer to that control name, since you have moved the whole thing to the @scope.
+When enabling/disabling a Selector control, you need to enable and disable the Selector's buttons, not the Selector itself. However, you can ALSO disable the selector (make the entire control, and not just its buttons, fade.) This needs to be done in addition to disabling the selector's buttons. Add an "@" sign, both to the control's name, and to all of the button instances where they refer to that control name, since you have moved the whole thing to the @scope. `@mySelector.enabled` can then be set true/false.
 
-Enabling and disabling popovers must be done to the entire control. we have not found a way to enable/disable individual popover buttons. Same as selectors; add an "@" sign to the control's name, and to all of the places where you reference it, including within the buttons.
+Enabling and disabling popovers must be done to the entire control. We have not found a way to enable/disable individual popover buttons. Same as selectors; add an "@" sign to the control's name, and to all of the places where you reference it, including within the buttons.
 `@myPopover.enabled` can then be set true/false.
 
 If you want an example, see the automotive-relay-circuit animation.
