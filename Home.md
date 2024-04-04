@@ -1387,6 +1387,28 @@ You can get the setting of the switch on-the-fly using the `isActive` function.
 ```
 
 
+#### Unsanctioned usages that may break one day
+
+###Change the colour of the switch
+This is very handy for faults. You must add "SVG" to the takes, and make sure your switch is assigned to a variable on scope.
+
+```@open1Ctrl = Control.switch
+        name: "Open 1"
+        click: (active)=>
+          SVG.attrs @open1Ctrl.element.firstChild, fill: "#f00" if active```
+
+See [Epiroc HVIL Battery internal](https://www.lunchboxsessions.com/materials/battery-electric/hvil-battery-internal-simulation) for a working example.
+
+### Change the name of the switch when its state changes
+```@released = Control.switch
+        name: "Released"
+        click: (active)=>
+          @released.text = if active then "Released" else "Applied"```
+
+See [epiroc-mt6554-brakes](https://www.lunchboxsessions.com/materials/minetruck-mt54-and-mt65/brakes-electrical-simulation) for a working example. 
+
+
+
 <br><br>
 
 
