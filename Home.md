@@ -1387,9 +1387,9 @@ You can get the setting of the switch on-the-fly using the `isActive` function.
 ```
 
 
-#### Unsanctioned usages that may break one day
+### Unsanctioned usages that may break one day
 
-### Change the colour of the switch
+#### Change the colour of the switch
 This is very handy for faults. You must add "SVG" to the takes, and make sure your switch is assigned to a variable on scope.
 
 ```coffee
@@ -1401,7 +1401,7 @@ This is very handy for faults. You must add "SVG" to the takes, and make sure yo
 
 See [Epiroc HVIL Battery internal](https://www.lunchboxsessions.com/materials/battery-electric/hvil-battery-internal-simulation) for a working example.
 
-### Change the name of the switch when its state changes
+#### Change the name of the switch when its state changes
 ```coffee
 @released = Control.switch
   name: "Released"
