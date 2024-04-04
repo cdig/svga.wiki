@@ -1408,7 +1408,7 @@ See [Epiroc HVIL Battery internal](https://www.lunchboxsessions.com/materials/ba
   click: (active)=>
     @released.text = if active then "Released" else "Applied"```
 
-See [epiroc-mt6554-brakes](https://www.lunchboxsessions.com/materials/minetruck-mt54-and-mt65/brakes-electrical-simulation) for a working example. 
+See [Epiroc MT54-65 Brakes](https://www.lunchboxsessions.com/materials/minetruck-mt54-and-mt65/brakes-electrical-simulation) for a working example. 
 
 
 
