@@ -1406,7 +1406,8 @@ See [Epiroc HVIL Battery internal](https://www.lunchboxsessions.com/materials/ba
 @released = Control.switch
   name: "Released"
   click: (active)=>
-    @released.text = if active then "Released" else "Applied"```
+    @released.text = if active then "Released" else "Applied"
+```
 
 See [Epiroc MT54-65 Brakes](https://www.lunchboxsessions.com/materials/minetruck-mt54-and-mt65/brakes-electrical-simulation) for a working example. 
 
