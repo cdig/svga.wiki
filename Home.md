@@ -1396,7 +1396,7 @@ This is very handy for faults. You must add "SVG" to the takes, and make sure yo
 @open1Ctrl = Control.switch
   name: "Open 1"
   click: (active)=>
-  SVG.attrs @open1Ctrl.element.firstChild, fill: "#f00" if active
+    SVG.attrs @open1Ctrl.element.firstChild, fill: "#f00" if active
 ```
 
 See [Epiroc HVIL Battery internal](https://www.lunchboxsessions.com/materials/battery-electric/hvil-battery-internal-simulation) for a working example.
