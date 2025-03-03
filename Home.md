@@ -35,6 +35,7 @@
   * [HUD](#hud)
   * [Pressure](#pressure-2)
 * [Dynamic Drawing](#dynamic-drawing)
+* [Chains](#chains)
 * [Deployment Requirements](#deployment-requirements)
 * [Restrictions on Touch Input](#restrictions-on-touch-input)
 * [Performance Tips](#performance-tips)
