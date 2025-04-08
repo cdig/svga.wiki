@@ -1877,10 +1877,15 @@ C) the closest point on a rotating gear
 D) the end of the chain or the last point
 
 **subject** refers to the object that will be aiming, this will rotate the object from the origin point.
+
 **subject2** refers to the object that the subject will be aiming at, the subject always aims at the origin point of this object.
+
 **distFunction** refers to the other function that we will use to determine the distance between subject and subject2.
+
 **tolerance** refers to the acceptable distance subject can be from being aimed at subject2.
+
 **maxSteps** refers to how many times we aim subject at subject2, too little and the simulation will be choppy, too many and the simulation will suffer performance issues. You might have to adjust this value multiple times during the coding process.
+
 
 
 ```coffee
