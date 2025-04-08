@@ -1825,15 +1825,15 @@ It is extremely important that all of the symbols that interact with the chain a
 
 Chains rely on **points** to position chain links with:
 
-A) where the chain should start at, or attach to
-B) the previous chain link in the chain
-C) where the chain should end at, or attach to
+* where the chain should start at, or attach to
+* the previous chain link in the chain
+* where the chain should end at, or attach to
 
 or aim the chain links at:
 
-A) a floating point we create to keep links straight
-B) a point on a rotating gear that is closest to a point in our link
-C) the next chain link in the chain
+* a floating point we create to keep links straight
+* a point on a rotating gear that is closest to a point in our link
+* the next chain link in the chain
 
 These points can be found everywhere in these animations. There are 2 points in each chain link one for each half of the link these are named `point0` and `point1`. There are points in between every gear tooth. There is also points anywhere we need align an element with another.
 
@@ -1871,13 +1871,10 @@ This is the first function that we require. This function takes in 5 variables a
 
 We use this to aim:
 
-A) at a floating point
-
-B) another chain link
-
-C) the closest point on a rotating gear
-
-D) the end of the chain or the last point
+* at a floating point
+* another chain link
+* the closest point on a rotating gear
+* the end of the chain or the last point
 
 **subject** refers to the object that will be aiming, this will rotate the object from the origin point.
 
