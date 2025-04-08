@@ -1802,6 +1802,350 @@ You can also use custom colors - **Please use arbitrary pressure colors sparingl
 # Dynamic Drawing
 It is totally possible to do dynamic drawing in SVGA. There are a handful of low-level tools available via Take, capable of creating and animating everything from simple lines and shapes to complex morphing paths and procedural geometry. These tools aren't going to be documented, since they're technically "private APIs" — code that is part of the inner workings of SVGA. If you need to do dynamic drawing, talk to Ivan.
 
+<br><br>
+
+# Chains
+
+This section is an incomplete compilation of standards to be used for drawing and animating chains using the example implementation “Layboy - Five Functions” simulation. 
+
+Anyone who is trying to implement chains should be very comfortable with mimic code and tick() simulation programming.
+
+## Performance in Firefox Desktop
+It is worth mentioning that the Gecko engine that Firefox desktop suffers from performance issues when animating chains. This explains why these animations run well on Firefox iOS because Apple forces the use of the WebKit engine to enforce Privacy and Security on their devices. Animating chains(as we do them now) requires a lot of for loops/while loops to make calculations for each chain links position and where it should aim. This is an intensive process for any web engine but particularly affects the Gecko engine. For example an animation that runs at 60fps across all other browsers runs at 10fps on a browser that uses Gecko. For this reason all animations containing chains or chain-like code should be written using the `tick: (time, dt)->` function instead of the `ms: ()->`.
+
+## Drawing Chains
+
+Next we will cover common issues and practices with the actual drawing in Adobe Animate.
+
+### General Drawing
+
+It is extremely important that all of the symbols that interact with the chain are not flipped vertically or horizontally(eg. Gears), if you need to swap the orientation just rotate the object. This fixes a possible problem later on that could cause the aiming code to get confused.
+
+### Points
+
+Chains rely on **points** to position chain links with:
+
+A) where the chain should start at, or attach to
+B) the previous chain link in the chain
+C) where the chain should end at, or attach to
+
+or aim the chain links at:
+
+A) a floating point we create to keep links straight
+B) a point on a rotating gear that is closest to a point in our link
+C) the next chain link in the chain
+
+These points can be found everywhere in these animations. There are 2 points in each chain link one for each half of the link these are named `point0` and `point1`. There are points in between every gear tooth. There is also points anywhere we need align an element with another.
+
+The starting point of a chain should be the object that is moving the chain eg. A rotating gear that the chain is attached to with a bolt, or a cylinder rod.
+
+When inside of a symbol(a gear or a link) we follow the a naming convention starting at `point0` and increasing by 1 every time we need another. Outside of a symbol the naming can be more specific for example, a point that aligns links with the top of a gear(that are not yet supposed to be affected by the gear) can be named `topGearAimPoint`.
+
+The origin of these points should be in the centre of it. This is an easy thing to miss when drawing and creating a symbol of new points but this will cause issues with alignment in the future.
+
+### Naming Chain Links
+
+The naming convention for chain links is straight forward but also extremely important. We start at **link0** and increase the number at the end by 1 each time. This naming convention is important because later on when we go to animate these with code the chain links need to be aware of their position in the chain and we use `for` loops to accomplish that.
+
+### Chain Link Alignment
+
+Chain links should be drawn as they would appear when the animation starts, this helps us get a feel for how long the chain should be and how many links. The actual alignment of links doesn’t particularly matter because at runtime the links will be aligned using code. That being said it is in the animators best interest to keep these chain links as close to what they will look like when the code eventually repositions them. It is impossible to get this perfect so don’t spend too much time on this.
+
+The origin point of these chain links should be aligned with **point0** within the chain.
+
+Points can move and can be positioned inside of an object like a cylinder rod.
+
+### Gear Alignment and Rotation
+
+Aligning gears will take some guessing and checking. At the moment we have not found a perfect method for aligning gears. So put the gears in the general area that they should appear on the mimic. When it comes time to code if the chain links interact in abnormal ways use the arrow keys on your keyboard to shift the gear around and test by republishing and noting how the links interact in different positions.
+
+Rotation is similar in the guessing and checking aspect, align the teeth on the gear with the hypothetical holes in the links. This might also need to be fine tuned later on when you are coding.
+
+## Programming Chains
+
+Before we start actually moving these chains in a simulation there are a few functions that all chains will require.
+
+
+### Aim function
+This is the first function that we require. This function takes in 5 variables and aims one subject at another subject. We use this function quite a bit to get chains moving.
+
+We use this to aim:
+
+A) at a floating point
+B) another chain link
+C) the closest point on a rotating gear
+D) the end of the chain or the last point
+
+**subject** refers to the object that will be aiming, this will rotate the object from the origin point.
+**subject2** refers to the object that the subject will be aiming at, the subject always aims at the origin point of this object.
+**distFunction** refers to the other function that we will use to determine the distance between subject and subject2.
+**tolerance** refers to the acceptable distance subject can be from being aimed at subject2.
+**maxSteps** refers to how many times we aim subject at subject2, too little and the simulation will be choppy, too many and the simulation will suffer performance issues. You might have to adjust this value multiple times during the coding process.
+
+
+```coffee
+aim: (subject, subject2, distFunction, tolerance, maxSteps)->
+  stepCount = 0
+  stepSize = .5
+  lastDist = dist = null
+  loop
+    lastDist = dist
+    subject.rotation += stepSize
+    dist = distFunction.call @, subject, subject2 # this calls the distFunction without breaking scope references
+    return if dist < tolerance or ++stepCount >= maxSteps
+    if dist > lastDist
+      if stepSize is .5
+        # The very first time we switch direction, don't drop the step size.
+        # This accounts for the likelihood that we move in the
+            # wrong direction right off the bat.
+        stepSize *= -1
+      else
+        stepSize *= -.5
+```
+
+### Link Distance
+
+Link distance takes in two links and gets their global position, this is important because the position values of a symbol within another symbol are relative to the symbol not the canvas. This is designed specifically to work only with chains and chain links.
+
+The reason for having `linkA.point1` in this function is that we want `linkA` to aim at the origin point of `linkB` but both of their origin points are at the position that `point0` would be inside of the chain link. So instead we use the global position of `point1` because in the drawing and simulation the origin point of `linkB` and `point1` will overlap each other.
+
+```coffee
+linkDistance: (linkA, linkB)->
+      
+	[point0X, point0Y] = @toGlobal linkA.point1, true
+	[point1X, point1Y] = @toGlobal linkB, true
+	@getDistance point0X, point0Y, point1X, point1Y
+```
+
+### Dist Distance
+
+This function is used in the exact same way as linkDistance only it isn’t specific to chain links. This can be used anywhere you need to know the distance between two objects origin points. Most of the time you won’t personally have to use this function with chains, it comes bundled in our must have functions because another function uses it.
+
+```coffee
+distDistance: (obj, obj2)->
+
+	[point0X, point0Y] = @toGlobal obj, true
+	[point1X, point1Y] = @toGlobal obj2, true
+	@getDistance point0X, point0Y, point1X, point1Y
+```
+
+### Closest Point
+
+Closest point does exactly as advertised. It takes in two values.
+
+**elements** which is a list of elements.
+**toElement** which is the element you want to compare against.
+
+The main usage of this function is for determining which point on a rotating gear a link should aim at. We provide this function an array of all of the points on a gear and iterate through them to see which one is closest to the `toElement` that we provide which is in our case is always a links `point1`.
+
+```coffee
+closestPoint: (elements, toElement)->
+  closestDistance = Infinity
+  closestElement
+  
+  for i in elements
+    fromElement = i
+    distance = @distDistance toElement, fromElement
+    
+    if distance < closestDistance
+      closestElement  = fromElement
+      closestDistance = distance
+    
+  return closestElement
+```
+
+### To Global
+
+To global returns a subjects origin point. You may have noticed this function in the `linkDistance` and the `distDistance` functions. This is the function that actually calculates position relative to the canvas. This function will be used in a lot of places for example to position one link on on top of the previous links `point1`. This function returns an array of the X  coordinate at position 0 and the Y coordinate at position 1.
+
+```coffee
+toGlobal: (subject, invertY)->
+  pointX = subject.x
+  pointY = subject.y
+
+  yFactor = if invertY then -1 else 1
+
+  while subject.parent isnt @
+    parent = subject.parent
+    angle = parent.rotation * Math.PI/180
+    _pointX = parent.x + pointX * Math.cos(angle) + pointY * Math.sin(angle) * yFactor
+    pointY = parent.y + pointX * Math.sin(angle) + pointY * Math.cos(angle)
+    pointX = _pointX
+    subject = parent
+
+  [pointX, pointY]
+```
+
+## Simulation examples
+
+Now we can get into the usage of these functions in the context of a simulation, I will be referencing the “Layboy - Five Functions” simulation quite a bit for added context in a working example. Having the code/running simulation as a reference is encouraged. I will only be referencing code for one of the two chains in this simulation.
+
+### Variables
+
+First let’s take a look at the top level variables we define to get these chains to work. When starting out you will not need to have all of these variables defined, and it will be a case by case basis on which ones you will need.
+
+Line 20 root.coffee:
+```coffee
+linkA: null
+linkB: null
+gearRotation: 520
+gearDefPos: 0
+leftGearDefPos: 0
+linkPointDistanceY: 0
+linkPointDistanceX: 0
+link: null
+linkArr: []
+linkArrLeft: []
+linkArrRot: []
+linkArrRotLeft: []
+controlRodReferenceX: 0
+```
+
+### Chain Loop
+
+The only variable out of that list we will be using right off the bat is linkA. We will use this in a new function we define as `chainLoop: ()->` this function doesn’t take any arguments and will be the browser intensive part of our chain simulation. I will provide the full function that is needed for this chain to work, after I will explain each parts significance. It is worth noting that this is one of the functions that you might need to duplicate if you have more than one chain.
+
+Line 868 root.coffee:
+```coffee
+chainLoop: ()->
+  list = [@rightGear.point0, @rightGear.point1, @rightGear.point2, @rightGear.point3, @rightGear.point4, @rightGear.point5, @rightGear.point6, @rightGear.point7, @rightGear.point8, @rightGear.point9, @rightGear.point10, @rightGear.point11, @rightGear.point12, @rightGear.point13, @rightGear.point14, @rightGear.point15]
+  
+  for i in [0..15]
+    linkA = "link#{i}"
+    lastLink = "link#{i - 1}"
+    @setupChain(i, linkA, lastLink)
+
+  for i in [16..44]
+    linkA = "link#{i}"
+    lastLink = "link#{i - 1}"
+    
+    @setupChain(i, linkA, lastLink)
+    
+    closest = @closestPoint list, @rightChain[linkA].point1
+
+    if @rightGear.x > ((@toGlobal(@rightChain[linkA].point1, false)[0])) and @rightGear.y > ((@toGlobal(@rightChain[linkA].point1, false)[1]) - 5) and i != 44
+      @aim @rightChain[linkA], closest, @linkDistance, 0.2, 20
+      
+    else if @rightGear.x < ((@toGlobal(@rightChain[linkA].point1, false)[0])) and @rightGear.y > ((@toGlobal(@rightChain[linkA].point1, false)[1])) and i != 44
+      @aim @rightChain[linkA], @topGearAimPoint, @linkDistance, 0.2, 20
+      
+    else if @rightGear.y < ((@toGlobal(@rightChain[linkA].point1, false)[1])) and @rightGear.x > ((@toGlobal(@rightChain[linkA].point1, false)[0])) and i != 44 
+      @aim @rightChain[linkA], @rightChain.link44.point0, @linkDistance, 0.2, 20
+```
+
+At the very top of this for loop we define a list, this list will eventually be the list that we plug into our `closest` function to determine which gear point is the closest to each link.
+
+Slightly lower you will notice two separate `for` loops. The first addresses link0 until link15 and the second addresses link16 until link44. The first loop runs a function called `setupChain()` and assigns some values to be used in that function using string interpolation. LinkA refers to the link that the for loop iteration is on and lastLink refers to the previous link. This `setupChain()` function does the low performance impact positioning part of our code and will be covered soon. The reason for why we are handling these two sets of links differently is because the first `for` loop of links rotation will never be affected by the gear in this animation, so therefor we don’t need to waste computation power on them. Splitting these is not required but this will come in handy if you have a ton of links.
+
+The second loop is where we implement our aiming functions for the chain links that are, and eventually will be affected by the cylinders movement. First we do our positioning code the same as the first loop and then we grab the closest gear point using our `closestPoint` function and assign it to a variable called `closest`. Notice that we are using `point1` in our `closestPoint` function because that is the point that will reach the gear first. Also notice that we access our current link like this `@rightChain[linkA]`, since `linkA` is a variable this is the only way we can reference a symbol inside of another using a CoffeeScript variable. Slightly lower we have a bunch of `else if’ statements, this is where we begin to tell the chain links what they should be aiming at. The first `if` handles chain links that are being aimed at the rotating gear, if you have the simulation open this is the top left quadrant of the gear. To tell the links they are in that quadrant we use the `toGlobal` function to get the current links `point1` position. We also use the X and Y values of our `rightGear` paired with less than or greater than operators. We use `and` statements to cover the X direction, the Y direction and any other conditions we need met. You will notice that sometimes we might need to subtract or add to these coordinate values, this is something that you will have to feel out depending on how you’re chain is reacting. We do not include `link44`(our last link in the chain) because it is easier to feel out whether the chain links are properly aligned or if they are visually off when the chain starts moving. Inside of this statement we use our `aim` function which takes our current link, the value returned from closest, our `linkDistance` function, a value for `tolerance`, and the `maxSteps`. This handles all of our chains in the top left quadrant. The next statement handles the chain links that have not yet reached the gear, this is done using a floating point that I mentioned earlier in the drawing portion. It uses the same statement logic but the only difference is instead of `closest` we are aiming at `topGearAimPoint`. You can think of this as the links in the top right quadrant up until the cylinder. The last statement targets chain links that have reached the end of the gear. We aim these chain links at the last chain link(`link44`) which is pinned to the end. The reason we aim at the last link instead of the next link is because this helps keep our links straight when  we are reversing the chain. You can also use the next chain in the link depending on your use case.
+
+### Setup Chain
+
+This brings us to that `setupChain` function that we mentioned. Like `chainLoop` this will also need to be duplicated if you have more than one chain. This function makes sure each link rests properly on the previous.
+
+Line 831 root.coffee:
+```coffee
+setupChain: (i, linkA, lastLink)->
+  if i != 0 and i != 44
+    @rightChain[linkA].x = @toGlobal(@rightChain[lastLink].point1, false)[0] - @rightChain.x
+    @rightChain[linkA].y = @toGlobal(@rightChain[lastLink].point1, false)[1] - @rightChain.y
+  else if i == 44
+    @linkPointDistanceY = @toGlobal(@rightChain[linkA].point0, false)[1] - @toGlobal(@rightChain[linkA].point1)[1]
+    @linkPointDistanceX = @toGlobal(@rightChain[linkA].point0, false)[0] - @toGlobal(@rightChain[linkA].point1)[0]
+    @rightChain[linkA].y = @toGlobal(@rightChain.rightAnchor.rightAnchorAimPoint, false)[1] - @rightChain.y + @linkPointDistanceY
+    @rightChain[linkA].x = @toGlobal(@rightChain.rightAnchor.rightAnchorAimPoint, false)[0] - @rightChain.x + @linkPointDistanceX
+```
+
+This function takes in 3 arguments, our current iteration numerical value, our current link, and the previous link. We have two statements in this function that address all of the links 1 until 43, and another that addresses just link 44. You might notice that 0 is absent from this function. We address this in a different function called `setupAnchors` later. The first statement sets the X and Y value of our current link to the position of the previous links `point1`. To get the proper position of this we grab the global value of the last link with `toGlobal` and subtract the X or Y value of the parent object it is inside(in this case `rightChain`). In the next statement we do a very similar process only this time it is for the last link. The only difference is that this is meant to pin the last link to the anchor point at the end. The anchor point is another one of those points that were mentioned earlier, it sits within the brown anchors that reset on the `tableMimic` symbol. First thing to do is to define a few variables `linkPointDistanceY` and `linkPointDistanceX`, these variables use `toGlobal` to calculate the distance between `point0` and `point1` within our link. They are also variables we define before the setup in our `root.coffee`. Once we have those values the process is exactly the same as the first statement. We use `toGlobal` to get the X and Y values of `rightAnchorAimPoint`, subtract the parent X or Y, and finally add the two variables we created to each respective position.
+
+### Setup Anchors
+
+This brings us to the `setupAnchors` function which handles all of the other chain related anchors and our `link0` position. It is worth noting that this function will change depending on your use case and that this is just the setup for this specific situation.
+
+Line 817 root.coffee:
+```coffee
+setupAnchors: ()->  
+  @rightChain.link0.x = @toGlobal(@tableLiftMimicCylinder.rod.pointRod, false)[0] - @rightChain.x
+  @rightChain.link0.y = @toGlobal(@tableLiftMimicCylinder.rod.pointRod, false)[1] - @rightChain.y
+  
+  @rightChain.rightAnchor.x = @toGlobal(@tableMimic.rightAnchorPoint, false)[0] - @rightChain.x
+  @rightChain.rightAnchor.y = @toGlobal(@tableMimic.rightAnchorPoint, false)[1] - @rightChain.y
+```
+
+The first step is setting our `link0` positions. Again we use `toGlobal` to find the X and Y values for a point called `pointRod` within the `tableLiftMimicCylinder` and subtract the chain X and Y. Next we set the positions of our anchor which is nested within the `rightChain` symbol. The origin point of this anchor is at the bottom centre. We use a point nested inside of the `tableMimic` to position this at its proper point. In this case it is straight down from where the chain leaves the gear.
+
+### Save Chain
+
+The last but not least function we need to create for this is specifically for saving chain positions and rotations. The reason we need to do this is for reset button in the simulation. If we did not have this it would leave the chain links in their current position and rotation instead of resetting them to the beginning of the simulation.
+
+Line 853 root.coffee:
+```coffee
+saveChain: ()->
+  for i in [0..44]
+    link = "link#{i}"
+    @linkArr.push(@toGlobal(@rightChain[link], false))
+    @linkArrRot.push(@rightChain[link].rotation)
+```
+
+First we define two top level variables above our setup in `root.coffee` these being `linkArr` and `linkArrRot`. These variables store an array of all of our positions and rotations at the start of the simulation. The process for this is pretty simple just use a for loop to iterate through all of your links in the chain. Set a variable for the `link` using string interpolation. Push the global value of the links positions using `toGlobal`. It is worth noting that `toGlobal` returns an array itself so we are just nesting arrays within `linkArr`. The rotation is even easier we just push the single value of the links rotation, no need for extra functions.
+
+### Calling These Functions
+
+Now let’s string together all of these functions. Starting with the chain code in the `setup` function.
+
+Line 129 root.coffee:
+```coffee
+@gearDefPos = @rightGear.rotation
+
+@topGearAimPoint.alpha = 0
+
+for i in [0..15]
+	@rightGear["point#{i}"].alpha = 0
+	
+@setupAnchors()
+
+for i in [0..44]
+	link = "link#{i}"
+	lastLink = "link#{i - 1}"
+	@setupChain(i, link, lastLink)
+	
+	@chainLoop()
+	
+@saveChain()
+```
+
+First we set a variable called `gearDefPos` which is defined as a top level variable outside of the setup function. Next we set a few symbols to invisible with `.alpha`, you will notice that we are using the exact same string interpolation method to set the alpha of the points in between the gears teeth to save time. Third we run our `setupAnchors` function that we looked over earlier to reposition `link0` and and our anchor point at the end of the chain. Next we do an initial `for` loop that iterates through all of of our chain links to set them up for when the simulation loads. In this loop we define our two variables `link` and `lastLink` like before and run our `setupChain` just like before. The last step of this loop is to run our `chainLoop` function. It is very important that the `setupChain` function is run first to make sure the positions are correct before aiming. The final step in our `setup` function is to save the chain positions and rotations using our `saveChain` function.
+
+### Tick
+
+Next let’s look at the chain code inside of `tick`.
+
+Line 184 root.coffee:
+```coffee
+@tableLiftMimicCylinder.update(@cylinderTableT.getDisplacement())
+@tableMimic.update(@cylinderTableT.getDisplacement())
+@rightGear.rotation = (@cylinderTableT.getDisplacement() + @gearDefPos) * @gearRotation * -1
+
+@setupAnchors()
+
+@chainLoop()
+```
+
+First we do our updates to the movement of the actual mimic. Next we set `gearRotation` as a top level variable before the `setup` function. After we use that value with help from the `getDisplacement` of our cylinder and our `gearDefPos` from earlier to set the rotation. The number for `gearRotation` is `520` in this example but you will have to guess and check this value to make sure it is rotating at the proper speed for the chain in your own implementations. The last thing we do every `tick` is call our `setupAnchors` function and our `chainLoop` function to make sure positions are recalculated.
+
+Lastly we have to handle the resetting of the chain, this code might change positions for other chain implementations. For this example it is within the `stage0` function which is called every time the reset button is pressed.
+
+Line 547 root.coffee:
+```coffee
+for i in [0..44]
+    link = "link#{i}"
+    @rightChain[link].x = @linkArr[i][0] - @rightChain.x
+    @rightChain[link].y = @linkArr[i][1] - @rightChain.y
+    @rightChain[link].rotation = @linkArrRot[i]
+
+```
+
+We set a variable for our link with string interpolation within another `for` loop. Then we set the X and Y positions of our links, which if you remember are arrays within arrays so we have to go 2 levels deep to access these values. The X is at position 0 and the Y at position 1. We also have to subtract our `rightChain` positions to get the link to the proper global coordinate. The last step is to set the rotation which is not affected by the global positioning so just grab that value.
 
 <br><br>
 
