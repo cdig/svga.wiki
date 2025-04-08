@@ -1872,8 +1872,11 @@ This is the first function that we require. This function takes in 5 variables a
 We use this to aim:
 
 A) at a floating point
+
 B) another chain link
+
 C) the closest point on a rotating gear
+
 D) the end of the chain or the last point
 
 **subject** refers to the object that will be aiming, this will rotate the object from the origin point.
