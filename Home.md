@@ -1934,6 +1934,17 @@ distDistance: (obj, obj2)->
 	@getDistance point0X, point0Y, point1X, point1Y
 ```
 
+### Get Distance
+
+Get distance takes in 2 coordinate X and Y's and returns the length of the diagonal line between those two points.
+
+```coffee
+getDistance: (x1, y1, x2, y2)->
+  dx = x1 - x2
+  dy = y1 - y2
+  return Math.sqrt dx*dx + dy*dy
+```
+
 ### Closest Point
 
 Closest point does exactly as advertised. It takes in two values.
