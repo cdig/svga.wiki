@@ -2147,7 +2147,7 @@ Line 184 root.coffee:
 @chainLoop()
 ```
 
-First we do our updates to the movement of the actual mimic. Next we set `gearRotation` as a top level variable before the `setup` function. After we use that value with help from the `getDisplacement` of our cylinder and our `gearDefPos` from earlier to set the rotation. The number for `gearRotation` is `520` in this example but you will have to guess and check this value to make sure it is rotating at the proper speed for the chain in your own implementations. The last thing we do every `tick` is call our `setupAnchors` function and our `chainLoop` function to make sure positions are recalculated.
+First we do our updates to the movement of the actual mimic. Next we set `gearRotation` as a top level variable before the `setup` function. After we use that value with help from the `getDisplacement` of our cylinder and our `gearDefPos` from earlier to set the rotation. The number for `gearRotation` is `520` in this example but you will have to guess and check this value to make sure it is rotating at the proper speed for the chain in your own implementations. Another thing we do every `tick` is call our `setupAnchors` function and our `chainLoop` function to make sure positions and rotations are recalculated.
 
 Lastly we have to handle the resetting of the chain, this code might change positions for other chain implementations. For this example it is within the `stage0` function which is called every time the reset button is pressed.
 
