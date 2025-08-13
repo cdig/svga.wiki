@@ -1392,6 +1392,7 @@ You can get the setting of the switch on-the-fly using the `isActive` function.
 
 #### Change the colour of the switch
 This is very handy for faults. You must add "SVG" to the takes, and make sure your switch is assigned to a variable on scope.
+This CANNOT be combined with highlight on the same control. Highlight will restore the original green on mouse-out.
 
 ```coffee
 @open1Ctrl = Control.switch
