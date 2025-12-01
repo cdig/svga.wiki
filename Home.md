@@ -1019,7 +1019,7 @@ pauseSwitch = Control.switch
   name: "Pause"
   active: true
   enabled: false # disable the control by default
-  click: (active)-> # ...
+  click: (active)=> # ...
 
 pauseSwitch.enabled = true # re-enable the control
 ```
