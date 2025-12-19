@@ -1290,7 +1290,7 @@ Control.slider
   change: (v)=> # ...
 ```
 
-You can add space to the label to shift a label due to a snap point, or adds multiple labels spaced out by adding a non-breaking space. The example below would shift the right label to the left by 3 spaces.
+You can add space to the label to shift a label due to a snap point, or add multiple labels spaced out by adding a non-breaking space. The example below would shift the right label to the left by 3 spaces.
 ```coffee
 Control.slider
   name: "Mood"
