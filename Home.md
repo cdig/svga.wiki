@@ -1290,6 +1290,15 @@ Control.slider
   change: (v)=> # ...
 ```
 
+You can add space to the label to shift a label due to a snap point, or adds multiple labels spaced out by adding a non-breaking space. The example below would shift the right label to the left by 3 spaces.
+```coffee
+Control.slider
+  name: "Mood"
+  leftLabel: "Bad"
+  rightLabel: "Big<0xa0><0xa0><0xa0>"
+  change: (v)=> # ...
+```
+
 The slider can also run a function when first clicked/touched, and then again when released. These functions all receive the position of the slider, in the range 0 to 1.
 ```coffee
 Control.slider
