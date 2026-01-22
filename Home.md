@@ -35,6 +35,7 @@
   * [HUD](#hud)
   * [Pressure](#pressure-2)
 * [Dynamic Drawing](#dynamic-drawing)
+* [Live Sensor Data Integration](#live-sensor-data-integration)
 * [Chains](#chains)
 * [Deployment Requirements](#deployment-requirements)
 * [Restrictions on Touch Input](#restrictions-on-touch-input)
@@ -1811,6 +1812,36 @@ You can also use custom colors - **Please use arbitrary pressure colors sparingl
 
 # Dynamic Drawing
 It is totally possible to do dynamic drawing in SVGA. There are a handful of low-level tools available via Take, capable of creating and animating everything from simple lines and shapes to complex morphing paths and procedural geometry. These tools aren't going to be documented, since they're technically "private APIs" — code that is part of the inner workings of SVGA. If you need to do dynamic drawing, talk to Ivan.
+
+<br><br>
+
+# Live Sensor Data Integration
+As of 2026, the SVGA tool now has the capability to connect to live data streams over the internet. Implementing this functionality is straightforward.
+
+## Basic Setup and Usage within Live Schematics
+**Step 1** Add `"LiveData"` to your Take list (usually as `liveData`) for any coffescript file you wish to use liveData methods in.
+
+**Step 2** Run ```liveData.showConnectionTools()``` once at the beginning of one of the files. For example, in root symbol `setup()`. This puts a little button in the top right corner of the screen that allows users to enter a special access code, connect/disconnect and configure channel names.
+
+**Step 3** It is imperitive that you register channels. This is done by calling `liveData.registerChannel channel, description`
+```
+liveData.registerChannel "speed", "Speed of the track. Should be between -1 and 1"
+liveData.registerChannel "rpm", "RPM between 0 and 1000"
+```
+The description you write will be user-facing. It is helpful to include units and a valid range in the description so your colleagues on the back end generating the data know how to scale it. 
+
+**Step 4**  Access real data using `getChannel channel, defaultValue`. This method returns the most recent value published on the specified channel. If the user is disconnected, the default value will be returned.
+```
+motorSpeed = liveData.getChannel "speed", 0
+```
+And there you go! Live data in the live schematic. Now, you need to set up the LBSConnect application which will handle generating the access codes and publish data on different channels.
+
+## Creating a Data Stream
+You will need to download **LBSConnect**. See LBSConnect Wiki for more information.
+
+**LBSConnect** is a cross-platform application that acts as a translator between your physical hardware and the general internet.
+
+LBSConnect is meant to run on the edge computer right next to your physical system. It connects via raw TCP sockets, USB, or Ethernet to your physical sensors, PLCs, or CAN WiFi bridges. It allows you to configure those devices and translate/cherry pick data from them to publish on channels. It also provides an acess code which live schematic users can enter, linking their live schematic to your channels.
 
 <br><br>
 
