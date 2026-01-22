@@ -1821,7 +1821,7 @@ As of 2026, the SVGA tool now has the capability to connect to live data streams
 ## Basic Setup and Usage within Live Schematics
 **Step 1** Add `"LiveData"` to your Take list (usually as `liveData`) for any coffescript file you wish to use liveData methods in.
 
-**Step 2** Run ```liveData.showConnectionTools()``` once at the beginning of one of the files. For example, in root symbol `setup()`. This puts a little button in the top right corner of the screen that allows users to enter a special access code, connect/disconnect and configure channel names.
+**Step 2** Run ```liveData.showConnectionTools()``` somewhere early on in your program. For example, in root symbol `setup()`. This puts a little button in the top right corner of the screen that allows users to enter a special access code, connect/disconnect and configure channel names.
 
 **Step 3** It is imperitive that you register channels. This is done by calling `liveData.registerChannel channel, description`
 ```
