@@ -1823,26 +1823,37 @@ As of 2026, the SVGA tool now has the capability to connect to live data streams
 
 **Step 2** Run ```liveData.showConnectionTools()``` somewhere early on in your program. For example, in root symbol `setup()`. This puts a little button in the top right corner of the screen that allows users to enter a special access code, connect/disconnect and configure channel names.
 
-**Step 3** It is imperitive that you register channels. This is done by calling `liveData.registerChannel channel, description`
+**Step 3** It is imperitive that you register channels. This is done by calling `liveData.registerSubscriberChannel channel, description` once per channel at the start of your program. You can also register publishers with `liveData.registerPublisherChannel channel, description`. Channels that publish data cannot be edited.
 ```
-liveData.registerChannel "speed", "Speed of the track. Should be between -1 and 1"
-liveData.registerChannel "rpm", "RPM between 0 and 1000"
+liveData.registerSubscriberChannel "speed", "Speed of the track. Should be between -1 and 1"
+liveData.registerSubscriberChannel "rpm", "RPM between 0 and 1000"
+liveData.registerPublisherChannel "motorSpeed", "Publishes RPM between 0 and 1000"
 ```
 The description you write will be user-facing. It is helpful to include units and a valid range in the description so your colleagues on the back end generating the data know how to scale it. 
 
-**Step 4**  Access real data using `getChannel channel, defaultValue`. This method returns the most recent value published on the specified channel. If the user is disconnected, the default value will be returned.
+**Receiving Live Data**  Access real data using `liveData.getChannel channel, defaultValue`. This method returns the most recent value published on the specified channel. If the user is disconnected, the default value will be returned.
 ```
-motorSpeed = liveData.getChannel "speed", 0
+@gauge.rotation = liveData.getChannel "speed", 0
 ```
+
+**Sending Live Data**  Send data to physical devices using `liveData.sendChannel channel, value`. This method sends a numeric value on the specified channel ONLY if the user has been granted permission to control hardware. The user can request permission by clicking the Live Data menu in the top right, and clicking "Request Hardware Control"
+```
+@externalControl = Control.slider
+    name: "Real motor speed"
+    value: 0.5
+    change: (v)=>
+        liveData.sendChannel "motorSpeed", v
+```
+Note: If you'd like to know whether the user has hardware control or not, use the `liveData.hasHardwareControl()` method which returns true/false.
+
 And there you go! Live data in the live schematic. Now, you need to set up the LBSConnect application which will handle generating the access codes and publish data on different channels.
 
 ## Creating a Data Stream
-You will need to download **LBSConnect**. See LBSConnect Wiki for more information.
+You will need to download **LBSConnect**. See LBSConnect Wiki for more information. (Coming soon)
 
 **LBSConnect** is a cross-platform application that acts as a translator between your physical hardware and the general internet.
 
 LBSConnect is meant to run on the edge computer right next to your physical system. It connects via raw TCP sockets, USB, or Ethernet to your physical sensors, PLCs, or CAN WiFi bridges. It allows you to configure those devices and translate/cherry pick data from them to publish on channels. It also provides an acess code which live schematic users can enter, linking their live schematic to your channels.
-
 <br><br>
 
 # Chains
