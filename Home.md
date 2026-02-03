@@ -1829,12 +1829,14 @@ liveData.registerSubscriberChannel "speed", "Speed of the track. Should be betwe
 liveData.registerSubscriberChannel "rpm", "RPM between 0 and 1000"
 liveData.registerPublisherChannel "motorSpeed", "Publishes RPM between 0 and 1000"
 ```
-The description you write will be user-facing. It is helpful to include units and a valid range in the description so your colleagues on the back end generating the data know how to scale it. 
+The description you write will be user-facing. It is helpful to include units and a valid range in the description so your colleagues on the back end generating the data know how to scale it.
 
 **Receiving Live Data**  Access real data using `liveData.getChannel channel, defaultValue`. This method returns the most recent value published on the specified channel. If the user is disconnected, the default value will be returned.
 ```
 @gauge.rotation = liveData.getChannel "speed", 0
 ```
+
+`liveData.connected` will return true if the connection to LBSConnect exists.
 
 **Sending Live Data**  Send data to physical devices using `liveData.sendChannel channel, value`. This method sends a numeric value on the specified channel ONLY if the user has been granted permission to control hardware. The user can request permission by clicking the Live Data menu in the top right, and clicking "Request Hardware Control"
 ```
