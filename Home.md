@@ -1852,13 +1852,26 @@ And there you go! Live data in the live schematic. Now, you need to set up the L
 
 ## Optional URL parameters
 A number of URL parameters exist to speed up development, troubleshoot, and expand the capabilities of integrated live data. URL parameters follow this format: `https://localhost:3000?key1=value1&key2=value2&flag1&flag2` etc.
-**live-data-debug** Is a flag that will print out all of the live data logs to the console. Good for debugging if expanding this feature.
-**live-data-signaling-server=http://your-signaling-server.cloud:8881** Allows you to use a different signaling server other than the default one.
-**live-data-code=ABCD"** Sets the 4-digit connection code to ABCD.
-**live-data-auto-connect** Automatically presses "connect" on behalf of the user. Only useful if used in conjunction with the live-data-code parameter
-The following are going to be implemented soon:
-**live-data-hidden** Hides the live data controls even if the user wants to add them.
-**live-data-auto-control** Once connected, if this flag exists, automatically presses "Request hardware control" on behalf of the user. At first, this may seem like a security risk, but remember LBSConnect still has to grant permission to requests (Though in special cases LBSConnect can be configured to auto-accept these requests, which is not to be used in any device which has even a mild safety risk. Embedded pi-screen kiosks that control physically connected relays would be a good use case for a setup like this)
+
+**live-data-debug**
+Is a flag that will print out all of the live data logs to the console. Good for debugging if expanding this feature.
+
+**live-data-signaling-server=http://your-signaling-server.cloud:8881**
+Allows you to use a different signaling server other than the default one.
+
+**live-data-code=ABCD**
+Sets the 4-digit connection code to ABCD.
+
+**live-data-auto-connect**
+Automatically presses "connect" on behalf of the user. Only useful if used in conjunction with the live-data-code parameter.
+
+### Upcoming Implementations
+
+**live-data-hidden**
+Hides the live data controls even if the user wants to add them.
+
+**live-data-auto-control**
+Once connected, if this flag exists, automatically presses "Request hardware control" on behalf of the user. At first, this may seem like a security risk, but remember LBSConnect still has to grant permission to requests (Though in special cases LBSConnect can be configured to auto-accept these requests, which is not to be used in any device which has even a mild safety risk. Embedded pi-screen kiosks that control physically connected relays would be a good use case for a setup like this).
 
 ## Creating a Data Stream
 You will need to download **LBSConnect**. See LBSConnect Wiki for more information. (Coming soon)
