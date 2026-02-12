@@ -1865,8 +1865,6 @@ Sets the 4-digit connection code to ABCD.
 **live-data-auto-connect**
 Automatically presses "connect" on behalf of the user. Only useful if used in conjunction with the live-data-code parameter.
 
-### Upcoming Implementations
-
 **live-data-hidden**
 Hides the live data controls even if the user wants to add them.
 
