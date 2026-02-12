@@ -1857,7 +1857,7 @@ A number of URL parameters exist to speed up development, troubleshoot, and expa
 Is a flag that will print out all of the live data logs to the console. Good for debugging if expanding this feature.
 
 **live-data-signaling-server=http://your-signaling-server.cloud:8881**
-Allows you to use a different signaling server other than the default one.
+Allows you to use a different signaling server other than the default one (not any signaling server will work. It needs to be an instance of the repo [LBSSignalingServer](https://github.com/cdig/LBSSignalingServer)
 
 **live-data-code=ABCD**
 Sets the 4-digit connection code to ABCD.
