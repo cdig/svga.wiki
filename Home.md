@@ -1876,7 +1876,9 @@ You will need to download **LBSConnect**. See LBSConnect Wiki for more informati
 
 **LBSConnect** is a cross-platform application that acts as a translator between your physical hardware and the general internet.
 
-LBSConnect is meant to run on the edge computer right next to your physical system. It connects via raw TCP sockets, USB, or Ethernet to your physical sensors, PLCs, or CAN WiFi bridges. It allows you to configure those devices and translate/cherry pick data from them to publish on channels. It also provides an acess code which live schematic users can enter, linking their live schematic to your channels.
+LBSConnect is a NodeJS application that is meant to run on the edge computer right next to your physical system. It connects via raw TCP sockets, USB, or Ethernet to your physical sensors, PLCs, or CAN WiFi bridges. It allows you to configure those devices and translate/cherry pick data from them to publish on channels. It also provides an access code which live schematic users can enter, linking their live schematic to your channels.
+
+Check out the LBSConnect documentation for details [LBSConnect Documentation](https://docs.google.com/document/d/1ryUiYE9FISbXgk05RtGJG3J9Y42I4Y-Y3ER_vBlazGg)
 <br><br>
 
 # Chains
