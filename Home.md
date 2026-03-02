@@ -36,7 +36,8 @@
   * [Pressure](#pressure-2)
 * [Dynamic Drawing](#dynamic-drawing)
 * [Live Sensor Data Integration](#live-sensor-data-integration)
-* [Chains](#chains)
+* [Circular Chains](#circular-chains)
+* [Legacy Chains](#legacy-chains)
 * [Deployment Requirements](#deployment-requirements)
 * [Restrictions on Touch Input](#restrictions-on-touch-input)
 * [Performance Tips](#performance-tips)
@@ -1881,7 +1882,10 @@ LBSConnect is a NodeJS application that is meant to run on the edge computer rig
 Check out the LBSConnect documentation for details [LBSConnect Documentation](https://docs.google.com/document/d/1ryUiYE9FISbXgk05RtGJG3J9Y42I4Y-Y3ER_vBlazGg)
 <br><br>
 
-# Chains
+# Circular Chains
+Documentation coming soon
+
+# Legacy Chains
 
 This section is an incomplete compilation of standards to be used for drawing and animating chains using the example implementation “Layboy - Five Functions” simulation. 
 
