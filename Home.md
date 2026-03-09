@@ -1714,6 +1714,15 @@ button = Control.button name: "Button" ...
 Highlight button, @thing1, @thing2
 ```
 
+You can save highlights to variables and call "flashOnce" on them. This is useful to inform users what highlight groups they can interact with. Here is an example:
+```coffee
+@h1 = Highlight @dcVoltText, @LL.dcVolt 
+@showHButton = Control.button
+        name: "Highlight Hints"
+        click: ()=>
+          @h1.flashOnce 10, 1000 # this will wait for 10ms, then turn on the highlight for 1s, then turn it off.
+```
+
 ### How It Works
 If a given element (or any descendant) has a stroke or fill, then when the highlight becomes active that stroke or fill will be replaced with an animated gradient. The original stroke or fill is restored after 4 seconds. To preserve detail, one of three gradients will be used — light, dark, or medium — depending on whether the stroke/fill is pure white, pure black, or otherwise. The highlight effect will be activated if the element is hovered over with a mouse, or tapped with a finger. For performance reasons, we won't activate the hover effect if the user slides their finger over a highlight symbol — it must be a direct tap. Only one group of elements will be highlighted at a time. The quality of the effect will vary depending on frame rate.
 
