@@ -135,6 +135,7 @@ These options are also available for special cases, but note that they don't wor
 #### legend
 * `true` will show the symbol "Legend"
 * `false` will hide the symbol "Legend"
+Handy for when you have a legend outside of the live schematic in your embedded html, but still want to show the legend if it's not embedded.
 
 #### nav
 * `true` will allow the user to navigate the graphic using the mouse, keyboard, and touch.
