@@ -36,7 +36,7 @@
   * [Pressure](#pressure-2)
 * [Dynamic Drawing](#dynamic-drawing)
 * [Live Sensor Data Integration](#live-sensor-data-integration)
-* [Circular Chains](#circular-chains)
+* [Circular/Segment Chains](#chains)
 * [Legacy Chains](#legacy-chains)
 * [Deployment Requirements](#deployment-requirements)
 * [Restrictions on Touch Input](#restrictions-on-touch-input)
@@ -1899,9 +1899,7 @@ Check out the LBSConnect documentation for details [LBSConnect Documentation](ht
 # Circular and Segment Chains
 This guide provides a comprehensive overview of how to implement and configure **Chain 2.0** in your project.
 
----
-
-# ⛓️ Chain 2.0 Integration Guide
+# ⛓️ Chain Integration Guide
 
 Follow these steps to integrate, configure, and animate physical chains or ropes within your environment.
 
@@ -1909,7 +1907,7 @@ Follow these steps to integrate, configure, and animate physical chains or ropes
 
 ### 1. Installation
 
-Drop the `Chain.js` (or relevant source file) into your project's **source folder**.
+Drop the `Chain.coffee` from Dropbox/StandardsAndSymbolLibraries/SVGAPlugins into your project's **source folder**.
 
 ### 2. Symbol Inclusion
 
@@ -2028,6 +2026,8 @@ If using `segment` mode, you can anchor the chain by updating specific link posi
 ```
 
 # Legacy Chains
+
+Please refer to the chain section above for implementing chains.
 
 This section is an incomplete compilation of standards to be used for drawing and animating chains using the example implementation “Layboy - Five Functions” simulation. 
 
