@@ -36,7 +36,7 @@
   * [Pressure](#pressure-2)
 * [Dynamic Drawing](#dynamic-drawing)
 * [Live Sensor Data Integration](#live-sensor-data-integration)
-* [Circular/Segment Chains](#chains)
+* [Circular/Segment Chains](#dynamic-chains)
 * [Legacy Chains](#legacy-chains)
 * [Deployment Requirements](#deployment-requirements)
 * [Restrictions on Touch Input](#restrictions-on-touch-input)
@@ -1896,7 +1896,8 @@ LBSConnect is a NodeJS application that is meant to run on the edge computer rig
 Check out the LBSConnect documentation for details [LBSConnect Documentation](https://docs.google.com/document/d/1ryUiYE9FISbXgk05RtGJG3J9Y42I4Y-Y3ER_vBlazGg)
 <br><br>
 
-# Chains
+# Dynamic Chains
+
 This guide provides a comprehensive overview of how to implement and configure **Chain 2.0** in your project.
 
 # ⛓️ Chain Integration Guide
