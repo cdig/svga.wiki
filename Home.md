@@ -1896,8 +1896,136 @@ LBSConnect is a NodeJS application that is meant to run on the edge computer rig
 Check out the LBSConnect documentation for details [LBSConnect Documentation](https://docs.google.com/document/d/1ryUiYE9FISbXgk05RtGJG3J9Y42I4Y-Y3ER_vBlazGg)
 <br><br>
 
-# Circular Chains
-Documentation coming soon
+# Circular and Segment Chains
+This guide provides a comprehensive overview of how to implement and configure **Chain 2.0** in your project.
+
+---
+
+# ⛓️ Chain 2.0 Integration Guide
+
+Follow these steps to integrate, configure, and animate physical chains or ropes within your environment.
+
+## 🛠️ Initial Setup
+
+### 1. Installation
+
+Drop the `Chain.js` (or relevant source file) into your project's **source folder**.
+
+### 2. Symbol Inclusion
+
+In the symbol file for your chain, include `Chain` in your take definition.
+
+```coffeescript
+# Example Take definition
+Take ["Ease", "Symbol", "Chain"], (HUD, Symbol, Chain) ->
+
+```
+
+---
+
+## ⚙️ Configuration (in `setup()`)
+
+### 3. Initialize the Chain
+
+Create a variable to hold the chain state. Note that this variable is a handle for operations, not a symbol instance itself.
+
+```coffeescript
+@physicalChain = Chain @chainLinks
+# @chainLinks: usually the children objects
+# The order of @chainLinks determines the connection sequence
+
+```
+
+### 4. Set Chain Mode
+
+Choose between a loop or a linear segment.
+
+```coffeescript
+@physicalChain.setMode 'circular' # Connects the last link back to the first
+@physicalChain.setMode 'segment'  # Standard linear chain/rope
+
+```
+
+### 5. Global Parameters
+
+Fine-tune the physical behavior. These settings overwrite individual link parameters.
+
+* **Separation:** `@physicalChain.setLinkSeperation 10`
+* *Note: Setting this too tight may cause unintended rotation or "jitter."*
+
+
+* **Rotation Mirror:** `@physicalChain.setLinkRotationMirror false`
+* *Flips the calculated angle; use this if your SVG assets appear inverted.*
+
+
+* **Rotation Offset:** `@physicalChain.setLinkRotationOffset 180`
+* *Adds degrees after math is calculated. Usually 0 or 180.*
+
+
+
+### 6. Fine-Tuning Specific Links
+
+You can override global settings for individual links if your chain is non-uniform.
+
+```coffeescript
+# Example: Make the first link longer
+@physicalChain._links[0].seperation = 50 
+
+# Example: Mirror a specific range of links
+for i in [0..5]
+    @physicalChain._links[i].rotationMirrored = true
+
+```
+
+### 7. Gravity
+
+Gravity works best in `segment` mode.
+
+```coffeescript
+@physicalChain.setGravity 3.0 # Range: 0 to 9.81
+# Recommended: Use lower values (~3) for long chains (>80 links).
+
+```
+
+### 8. Collision Constraints
+
+Define circular areas that the chain must wrap around rather than pass through.
+
+```coffeescript
+@circleConstraints = []
+@circleConstraints.push { x: 20, y: 18, r: 37 }
+@circleConstraints.push { x: 20, y: 233, r: 37 }
+
+@physicalChain.setCircleConstraints @circleConstraints
+
+# Optional: Visualize constraints for debugging
+@physicalChain.drawCircleConstraints(@debug)
+
+```
+
+---
+
+## 🏃 Animation (in `ms()` or `tick()`)
+
+### 9. Circular Movement
+
+If using `circular` mode, set the surface velocity to make the chain "spin."
+
+```coffeescript
+@physicalChain.setCircularVelocity 0.5 # Usually between -1 and 1
+
+```
+
+### 10. Segment Movement & Attachment
+
+If using `segment` mode, you can anchor the chain by updating specific link positions.
+
+```coffeescript
+# Anchor the start (Link 0) and end (Last Link) to objects or coordinates
+@physicalChain.setLinkPos(0, targetA.x, targetA.y)
+@physicalChain.setLinkPos(@chainLinks.length - 1, targetB.x, targetB.y)
+
+```
 
 # Legacy Chains
 
