@@ -132,6 +132,10 @@ These options are also available for special cases, but note that they don't wor
 * `true` will show the settings button
 * `false` will hide the settings button, which is desirable for simple animations embedded into a cd-module
 
+#### legend
+* `true` will show the symbol "Legend"
+* `false` will hide the symbol "Legend"
+
 #### nav
 * `true` will allow the user to navigate the graphic using the mouse, keyboard, and touch.
 * `false` disables navigation.
