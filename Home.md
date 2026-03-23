@@ -34,6 +34,7 @@
   * [Highlight](#highlight)
   * [HUD](#hud)
   * [Pressure](#pressure-2)
+* [3D Models in SVGA](#3D-Models-in-SVGA)
 * [Dynamic Drawing](#dynamic-drawing)
 * [Live Sensor Data Integration](#live-sensor-data-integration)
 * [Circular/Segment Chains](#dynamic-chains)
@@ -1821,7 +1822,114 @@ You can also use custom colors - **Please use arbitrary pressure colors sparingl
 ```coffee
 @arrows.pressure = "hsl(210, 100%, 50%)"
 ```
+<br><br>
 
+## 3D Models in SVGA
+
+SVGAs supports the integration of `.glb` 3D models. By using the `Model` scope, you can render interactive 3D panels, trigger animations, manipulate mesh properties, and link 3D objects other 2D objects and controls.
+
+
+
+### 1. Initial Setup
+To add a 3D model, put the .glb file in your source folder. Then define the `Model.createPanel` method within your `setup: ()->` block.
+
+```coffeescript
+setup: ()->
+    Model.createPanel
+        model: "compressor_unit.glb" # Located in your source/cdn models folder
+        debug: true                  # Displays logs for clicks, morph targets, and animations
+        panelSettings:
+            x: 1750
+            y: 575
+            width: 800
+            height: 1200
+            backgroundColor: "#dadada" # Use 'none' for transparency
+            borderRadius: "5px"
+        
+        initialCameraPosition: 
+            x: -274.40, y: 85.20, z: 174.10
+            
+        orbitAndZoom: true # Allows user interaction with the camera
+        blockNav: true     # Prevents 3D mouse events from panning the background SVG
+    
+    .then (@panel) => 
+        # The panel is now ready. Initialize your 3D logic here.
+```
+
+### 2. Camera Management
+The camera automatically points to the origin `(0,0,0)`. To find the perfect angle for your `initialCameraPosition`, use the debug helper:
+
+```coffeescript
+Control.button
+    name: "Get Camera Pos"
+    click: () =>
+        @panel.logCameraPosition() # Check the console for coordinates
+```
+
+---
+
+### 3. Interacting with Meshes
+You can grab handles to specific meshes within your `.glb` file to add interactivity or data-linking.
+
+#### Selecting Objects
+```coffeescript
+# Single object with events
+@engine = @panel.getObject 'Engine_Mesh',
+    mouseDown: (target) => console.log "Clicked: " + target.name
+    mouseUp: (target) => console.log "Released: " + target.name
+
+# Multiple objects as a group
+@valves = @panel.getObjects ['valve_01', 'valve_02', 'valve_03']
+```
+
+#### Synchronized Highlighting
+You can link 2D controls to 3D objects so they highlight simultaneously.
+```coffeescript
+# When hovering over the 2D controlValve4, the 3D @engine mesh will also highlight
+Highlight @controlValve4, @engine 
+```
+
+#### Pressure and State
+3D objects can reflect the same state logic as standard symbols:
+```coffeescript
+# This automatically updates the mesh color based on the system pressure
+@engine.pressure = Pressure.max 
+```
+
+---
+
+### 4. Animation & Morph Targets
+#### Keyframe Animations
+Access animations defined in the original 3D file:
+```coffeescript
+anim = @panel.getAnimation "RotationLoop"
+anim.play()
+anim.stop()
+#THREE is a valid keyword here, you can use anim like a THREE.js animation
+```
+
+#### Morph Targets
+```coffeescript
+# @obj.morph(amount, targetIndex)
+# amount: 0 to 1
+@piston.morph 0.5, 0 
+```
+> **Note:** In `debug: true` mode, the console will list all available morph targets and animations for your model.
+
+---
+
+### 5. Best Practices & Deployment
+
+#### Variable Handling
+* **Initialization:** Always wrap your 3D logic inside the `.then (@panel) =>` block. 
+* **UI Safety:** It is best practice to hide UI controls that manipulate 3D variables until the `.then()` promise resolves to prevent errors.
+* **Validation:** `getObject` returns `null` if the name is not found. Always verify your mesh names in your 3D authoring tool. Maya has been found to not export mesh names properly. Clicking on a mesh with console open in debug mode gives you the name of that mesh.
+
+#### Deployment Workflow
+3D models are significantly larger than standard SVGA assets and require a specific deployment path:
+1.  **Storage:** Upload your `.glb` files to the CDN in the `v4-1/models/` folder.
+2.  **Naming:** Ensure the filename in the CDN matches the `model:` string in your code.
+3.  **Dependency Risk:** Models are shared globally. If you update a common `.glb` file in the CDN, it will affect **all** SVGAs using that model. Coordinate with the team before overwriting existing files.
 
 <br><br>
 
@@ -1833,7 +1941,7 @@ It is totally possible to do dynamic drawing in SVGA. There are a handful of low
 # Live Sensor Data Integration
 As of 2026, the SVGA tool now has the capability to connect to live data streams over the internet. Implementing this functionality is straightforward.
 
-## Basic Setup and Usage within Live Schematics
+## Basic Setup and Usage within SVGA
 **Step 1** Add `"LiveData"` to your Take list (usually as `liveData`) for any coffescript file you wish to use liveData methods in.
 
 **Step 2** Run ```liveData.showConnectionTools()``` somewhere early on in your program. For example, in root symbol `setup()`. This puts a little button in the top right corner of the screen that allows users to enter a special access code, connect/disconnect and configure channel names.
