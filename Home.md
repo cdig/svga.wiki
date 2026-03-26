@@ -1843,7 +1843,7 @@ setup: ()->
             y: 575
             width: 800
             height: 1200
-            backgroundColor: "#dadada" # Use 'none' for transparency
+            backgroundColor: "#dadada" # Use 'none' for fully transparent, and "#00000055" for translucent black etc.
             fullscreen: false # When true, your model will take up the entire screen ignoring x,y,width,height
             borderRadius: "5px"
         
@@ -1938,8 +1938,9 @@ Access animations defined in the original 3D file:
 anim = @panel.getAnimation "RotationLoop"
 anim.play()
 anim.stop()
-> **Note:** `@panel.getAnimation` returns a THREE.js action. All methods apply.
 ```
+> **Note:** `@panel.getAnimation` returns a THREE.js action. All methods apply.
+
 It is common to have an animation attached to a slider to scrub. It's a bit counter-intuitive, and probably better to use morph targets if you can, but it works fine.
 ```coffescript
 anim.time = numberOfSeconds 
