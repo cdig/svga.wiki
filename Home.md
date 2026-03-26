@@ -1829,26 +1829,28 @@ You can also use custom colors - **Please use arbitrary pressure colors sparingl
 SVGAs supports the integration of `.glb` 3D models. By using the `Model` scope, you can render interactive 3D panels, trigger animations, manipulate mesh properties, and link 3D objects other 2D objects and controls.
 
 
-
 ### 1. Initial Setup
-To add a 3D model, put the .glb file in your source folder. Then define the `Model.createPanel` method within your `setup: ()->` block.
+To add a 3D model, put the .glb file in your source folder. add `["Model"],(Model)` to you're Take, and define the `Model.createPanel` method within your `setup: ()->` block.
 
 ```coffeescript
 setup: ()->
     Model.createPanel
         model: "compressor_unit.glb" # Located in your source/cdn models folder
         debug: true                  # Displays logs for clicks, morph targets, and animations
+        
         panelSettings:
             x: 1750
             y: 575
             width: 800
             height: 1200
             backgroundColor: "#dadada" # Use 'none' for transparency
+            fullscreen: false # When true, your model will take up the entire screen ignoring x,y,width,height
             borderRadius: "5px"
         
         initialCameraPosition: 
             x: -274.40, y: 85.20, z: 174.10
-            
+
+        useCustomLighting: false  # If false, basic lighting will be added automatically. If true, you will need to add your own lights with code
         orbitAndZoom: true # Allows user interaction with the camera
         blockNav: true     # Prevents 3D mouse events from panning the background SVG
     
@@ -1856,7 +1858,7 @@ setup: ()->
         # The panel is now ready. Initialize your 3D logic here.
 ```
 
-### 2. Camera Management
+### 2. Camera Management and Lighting
 The camera automatically points to the origin `(0,0,0)`. To find the perfect angle for your `initialCameraPosition`, use the debug helper:
 
 ```coffeescript
@@ -1865,7 +1867,16 @@ Control.button
     click: () =>
         @panel.logCameraPosition() # Check the console for coordinates
 ```
+You can reset the camera position to it's default with `@panel.resetCamera()`. It's nice to put this in a Control button for the users.
+> **Note:** To access the THREE.js camera instance, use @panel.camera
 
+You can add lights to your scene with THREE.js
+```coffescript
+light = new THREE.DirectionalLight "#FFF", 3.1
+light.position.set 100,100,100
+@panel.scene.add light  
+```
+> **Note:** To access the THREE.js scene instance, use `@panel.scene`. You can also access the renderer via `@panel.renderer`
 ---
 
 ### 3. Interacting with Meshes
@@ -1877,9 +1888,31 @@ You can grab handles to specific meshes within your `.glb` file to add interacti
 @engine = @panel.getObject 'Engine_Mesh',
     mouseDown: (target) => console.log "Clicked: " + target.name
     mouseUp: (target) => console.log "Released: " + target.name
+    mouseEnter: (target) => console.log "Mouse entered: " + target.name
+    mouseExit: (target) => console.log "Mouse exited: " + target.name
 
-# Multiple objects as a group
+# Multiple objects as a group (works for highlights, pressure, and morph targets... but not for most other things)
 @valves = @panel.getObjects ['valve_01', 'valve_02', 'valve_03']
+```
+
+#### Call-outs (Popovers)
+Popovers are helpful little text boxes that can appear over certain parts of your 3d object. When shown, the top left corner will be linked to the centroid of your targetObject.
+
+```coffeescript
+# Run this in your panel's `then()` after getting the target objects
+@panel.createPopover "myPopover"
+    targetObject: @valve # This was previously defined by a @panel.getObject "Valve_mesh"
+    title: "Here is a Popover"
+    body: "Here is a description"
+
+# Previously in your getObject, you can toggle it on click
+@valve = @panel.getObject "Valve_mesh"
+    mouseDown: ()=>
+        @panel.togglePopover "myPopover"
+
+# Other methods include
+@panel.showPopover "name"
+@panel.hidePopover "name"
 ```
 
 #### Synchronized Highlighting
@@ -1888,14 +1921,14 @@ You can link 2D controls to 3D objects so they highlight simultaneously.
 # When hovering over the 2D controlValve4, the 3D @engine mesh will also highlight
 Highlight @controlValve4, @engine 
 ```
+> **Note:** Similar to controls, when hovering over a 3d object with highlights, the 3d object will not highlight to prevent epilepsy.
 
-#### Pressure and State
-3D objects can reflect the same state logic as standard symbols:
+#### Pressure
+3D objects can show pressure just like standard symbols:
 ```coffeescript
 # This automatically updates the mesh color based on the system pressure
 @engine.pressure = Pressure.max 
 ```
-
 ---
 
 ### 4. Animation & Morph Targets
@@ -1905,7 +1938,13 @@ Access animations defined in the original 3D file:
 anim = @panel.getAnimation "RotationLoop"
 anim.play()
 anim.stop()
-#THREE is a valid keyword here, you can use anim like a THREE.js animation
+> **Note:** `@panel.getAnimation` returns a THREE.js action. All methods apply.
+```
+It is common to have an animation attached to a slider to scrub. It's a bit counter-intuitive, and probably better to use morph targets if you can, but it works fine.
+```coffescript
+anim.time = numberOfSeconds 
+anim.paused = true
+anim.play()
 ```
 
 #### Morph Targets
