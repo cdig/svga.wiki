@@ -1900,13 +1900,13 @@ Popovers are helpful little text boxes that can appear over certain parts of you
 
 ```coffeescript
 # Run this in your panel's `then()` after getting the target objects
-@panel.createPopover "myPopover"
+@panel.createPopover "myPopover",
     targetObject: @valve # This was previously defined by a @panel.getObject "Valve_mesh"
     title: "Here is a Popover"
     body: "Here is a description"
 
 # Previously in your getObject, you can toggle it on click
-@valve = @panel.getObject "Valve_mesh"
+@valve = @panel.getObject "Valve_mesh",
     mouseDown: ()=>
         @panel.togglePopover "myPopover"
 
