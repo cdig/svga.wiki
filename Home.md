@@ -1966,10 +1966,7 @@ anim.play()
 * **Validation:** `getObject` returns `null` if the name is not found. Always verify your mesh names in your 3D authoring tool. Maya has been found to not export mesh names properly. Clicking on a mesh with console open in debug mode gives you the name of that mesh.
 
 #### Deployment Workflow
-3D models are significantly larger than standard SVGA assets and require a specific deployment path:
-1.  **Storage:** Upload your `.glb` files to the CDN in the `v4-1/models/` folder.
-2.  **Naming:** Ensure the filename in the CDN matches the `model:` string in your code.
-3.  **Dependency Risk:** Models are shared globally. If you update a common `.glb` file in the CDN, it will affect **all** SVGAs using that model. Coordinate with the team before overwriting existing files.
+3D models are significantly larger than standard SVGA assets! Make sure you compress your glb with `npx gltf-pipeline -i source/models/<your-model>.glb -o source/models/<your-model-compressed>.glb --draco.compressionLevel 10`
 
 <br><br>
 
