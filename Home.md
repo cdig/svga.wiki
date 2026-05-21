@@ -38,6 +38,7 @@
 * [Dynamic Drawing](#dynamic-drawing)
 * [Live Sensor Data Integration](#live-sensor-data-integration)
 * [Circular/Segment Chains](#dynamic-chains)
+* [Particle Systems](#particle-systems)
 * [Legacy Chains](#legacy-chains)
 * [Deployment Requirements](#deployment-requirements)
 * [Restrictions on Touch Input](#restrictions-on-touch-input)
@@ -2170,6 +2171,433 @@ If using `segment` mode, you can anchor the chain by updating specific link posi
 @physicalChain.setLinkPos(@chainLinks.length - 1, targetB.x, targetB.y)
 
 ```
+
+# Particle Systems
+
+The particle system provides a flexible way to create animated visual effects like fire, smoke, water sprays, floating icons, sparks, and more.
+
+A particle system controls:
+
+- Where particles spawn
+- The direction and spread of movement
+- Lifetime and speed
+- External forces like gravity or upward drift
+- How each particle visually behaves
+
+---
+
+## Basic Usage
+
+Import the particle system and one or more particle types:
+IMPORTANT!! The ParticleSystem is included in SVGA, but specific particle coffee script files are not! You need to either make your own (read the docs below) or find existing ones in Standards_and_Symbol_Libraries/SVGA_Plugins/Particle_Systems
+
+```coffee
+Take [
+  "ParticleSystem", # Included in the SVGA tool by default
+  "SmokeParticle", # Add into the project yourself
+  "..."
+], (
+  ParticleSystem,
+  SmokeParticle,
+  ...
+)->
+```
+
+Create a particle system instance:
+
+```coffee
+@fire = ParticleSystem
+    shape:
+        origin:
+            x: 170
+            y: 340
+        originWidth: 175
+        angle: -6
+        coneWidth: 30
+        radius: 100
+
+    particle:
+        type: FireParticle
+
+        typeSpecificSettings:
+            minRadius: 5
+            maxRadius: 20
+
+        count: 40
+
+        particleLifeSeconds: 0.8
+        particleLifeVarianceSeconds: 0.03
+
+        particleSpeed: 10
+        particleSpeedVariance: 5
+
+        externalForce:
+            x: 0
+            y: -40
+
+    throttle: 1
+```
+
+Start the system:
+
+```coffee
+@fire.start()
+```
+
+Stop the system:
+
+```coffee
+@fire.stop()
+```
+
+---
+
+## Shape Configuration
+
+The `shape` section controls where particles spawn and the direction they travel.
+
+```coffee
+shape:
+    origin:
+        x: 170
+        y: 340
+
+    originWidth: 175
+    angle: -6
+    coneWidth: 30
+    radius: 100
+```
+
+### Options
+
+| Property | Description |
+|---|---|
+| `origin` | Center point where particles emit from |
+| `originWidth` | Width of the emitter line |
+| `angle` | Direction particles travel in degrees |
+| `coneWidth` | Spread angle of the emitter |
+| `radius` | Used for debug visualization |
+
+---
+
+## Particle Configuration
+
+The `particle` section controls particle behavior.
+
+```coffee
+particle:
+    type: FireParticle
+
+    typeSpecificSettings:
+        minRadius: 5
+        maxRadius: 20
+
+    count: 40
+
+    particleLifeSeconds: 0.8
+    particleLifeVarianceSeconds: 0.03
+
+    particleSpeed: 10
+    particleSpeedVariance: 5
+
+    externalForce:
+        x: 0
+        y: -40
+```
+
+### Options
+
+| Property | Description |
+|---|---|
+| `type` | The particle renderer to use |
+| `typeSpecificSettings` | Custom settings passed into the particle |
+| `count` | Total particle pool size |
+| `particleLifeSeconds` | Lifetime of each particle |
+| `particleLifeVarianceSeconds` | Random variation added to lifetime |
+| `particleSpeed` | Base movement speed |
+| `particleSpeedVariance` | Random speed variation |
+| `externalForce` | Constant positional force applied over time |
+
+---
+
+## Throttle
+
+Throttle controls how many particles are active.
+
+```coffee
+throttle: 1
+```
+
+A throttle of:
+
+| Value | Result |
+|---|---|
+| `1` | All particles active |
+| `0.5` | Roughly half active |
+| `0` | No active particles |
+
+This is useful for dynamically scaling effects up or down without recreating the system.
+
+Example:
+
+```coffee
+@fire.opts.throttle = 0.2
+```
+
+---
+
+## Debug Visuals
+
+You can render the particle emitter area for tuning effects.
+
+```coffee
+@fire.updateDebugVisuals()
+```
+
+This draws the emitter cone and spawn region.
+
+If you animate emitter settings at runtime, call it again to refresh the visualization.
+
+Example:
+
+```coffee
+ms: ()->
+    @smoke.opts.shape.angle += 0.05
+    @smoke.updateDebugVisuals()
+```
+
+---
+
+## Example Effects
+
+### Fire
+
+```coffee
+@fire = ParticleSystem
+    shape:
+        origin:
+            x: 170
+            y: 340
+        originWidth: 175
+        angle: -6
+        coneWidth: 30
+        radius: 100
+
+    particle:
+        type: FireParticle
+
+        typeSpecificSettings:
+            minRadius: 5
+            maxRadius: 20
+
+        count: 40
+
+        particleLifeSeconds: 0.8
+        particleLifeVarianceSeconds: 0.03
+
+        particleSpeed: 10
+        particleSpeedVariance: 5
+
+        externalForce:
+            x: 0
+            y: -40
+
+    throttle: 1
+```
+
+The negative Y external force gives the fire a natural upward draft.
+
+---
+
+### Water Spray
+
+```coffee
+@water = ParticleSystem
+    shape:
+        origin:
+            x: 117
+            y: 597
+        originWidth: 20
+        angle: 60
+        coneWidth: 20
+        radius: 100
+
+    particle:
+        type: WaterParticle
+
+        typeSpecificSettings:
+            turbidity: 0
+
+        count: 40
+
+        particleLifeSeconds: 1
+        particleLifeVarianceSeconds: 0
+
+        particleSpeed: 400
+        particleSpeedVariance: 10
+
+        externalForce:
+            x: 0
+            y: 460
+
+    throttle: 1
+```
+
+Positive Y force simulates gravity pulling the water downward.
+
+---
+
+### Smoke
+
+```coffee
+@smoke = ParticleSystem
+    shape:
+        origin:
+            x: 780
+            y: 260
+        originWidth: 10
+        angle: 0
+        coneWidth: 50
+        radius: 100
+
+    particle:
+        type: SmokeParticle
+
+        typeSpecificSettings:
+            darkness: 0.2
+
+        count: 40
+
+        particleLifeSeconds: 0.8
+        particleLifeVarianceSeconds: 0.03
+
+        particleSpeed: 210
+        particleSpeedVariance: 5
+
+        externalForce:
+            x: 0
+            y: -40
+
+    throttle: 1
+```
+
+---
+
+## Creating Custom Particles
+
+A particle type is responsible for rendering and animating an individual particle.
+
+A particle should generally implement:
+
+| Method | Purpose |
+|---|---|
+| `createElement()` | Create visual elements |
+| `updateElement()` | Update visuals every frame |
+
+Example:
+
+```coffee
+Take ["SVG", "Scope"], (SVG, Scope) ->
+    Make ["HappyParticle"], (settings) ->
+
+        Particle =
+            system:
+                x: 0
+                y: 0
+                phase: 0
+                visible: true
+
+            el: null
+
+            createElement: () ->
+                clonedElement = settings.sprite.element.cloneNode(true)
+                settings.sprite.element.parentNode.appendChild clonedElement
+                @el = Scope clonedElement
+
+            updateElement: () ->
+                return unless @el?
+
+                unless @system.visible
+                    @el.setAttribute "opacity", "0"
+                    return
+
+                phase = @system.phase
+
+                @el.x = @system.x
+                @el.y = @system.y
+```
+
+The particle system automatically updates:
+
+- Position
+- Lifetime phase
+- Visibility state
+- Travel direction
+- Movement progression
+
+Your particle renderer only needs to focus on visuals.
+
+---
+
+## Runtime Modification
+
+You can modify system settings live.
+
+Example:
+
+```coffee
+@smoke.opts.shape.angle += 1
+```
+
+Or:
+
+```coffee
+@fire.opts.throttle = 0.4
+```
+
+Changes take effect immediately.
+
+---
+
+## Tips
+
+### Use External Force for Natural Motion
+
+Examples:
+
+| Effect | Force |
+|---|---|
+| Fire | Upward (`y: -40`) |
+| Smoke | Slight upward drift |
+| Water | Downward gravity (`y: 460`) |
+
+---
+
+### Use Variance for Organic Movement
+
+Without variance, particles can feel too uniform.
+
+Good starting values:
+
+```coffee
+particleSpeedVariance: 5
+particleLifeVarianceSeconds: 0.03
+```
+
+---
+
+### Prewarm for Continuous Effects
+
+The system automatically prewarms active particles so effects appear fully alive immediately instead of slowly ramping up.
+
+This works especially well for:
+
+- Fire
+- Smoke
+- Steam
+- Ambient effects
+
+---
 
 # Legacy Chains
 
