@@ -2189,7 +2189,9 @@ A particle system controls:
 ## Basic Usage
 
 Import the particle system and one or more particle types:
-IMPORTANT!! The ParticleSystem is included in SVGA, but specific particle coffee script files are not! You need to either make your own (read the docs below) or find existing ones in Standards_and_Symbol_Libraries/SVGA_Plugins/Particle_Systems
+
+
+*IMPORTANT!! The ParticleSystem is included in SVGA, but specific particle coffee script files are not! You need to either make your own (read the docs below) or find existing ones in Standards_and_Symbol_Libraries/SVGA_Plugins/Particle_Systems*
 
 ```coffee
 Take [
