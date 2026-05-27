@@ -2312,6 +2312,7 @@ particle:
 | Property | Description |
 |---|---|
 | `type` | The particle renderer to use |
+| `reverse` | true/false makes particles go to origin rather than expand outwards |
 | `typeSpecificSettings` | Custom settings passed into the particle |
 | `count` | Total particle pool size |
 | `particleLifeSeconds` | Lifetime of each particle |
