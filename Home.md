@@ -2205,7 +2205,7 @@ Take [
 )->
 ```
 
-Create a particle system instance:
+In setup(), create a particle system instance:
 
 ```coffee
 @fire = ParticleSystem
