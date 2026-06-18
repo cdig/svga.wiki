@@ -1878,6 +1878,11 @@ light.position.set 100,100,100
 @panel.scene.add light  
 ```
 > **Note:** To access the THREE.js scene instance, use `@panel.scene`. You can also access the renderer via `@panel.renderer`
+
+You can also add HDR maps
+```coffescript
+@panel.useHDR 'svga-models/acoustical_shell_1k.hdr', 1.5 #  Here, 1.5 is the brightness
+```
 ---
 
 ### 3. Interacting with Meshes
@@ -1957,6 +1962,15 @@ anim.play()
 ```
 > **Note:** In `debug: true` mode, the console will list all available morph targets and animations for your model.
 
+#### Opacity
+```coffescript
+@object.material.transparent = true # Needed to ensure the material supports opacity
+@object.material.opacity = 0.5 # Actually set the opacity here
+```
+Opacity is linked to an object's material. Several objects may share the same material... so changing the opacity of one object may change other objects accidentally. you can isolate a specific material to a specific object by cloning the material in the 'then' block.
+```coffescript
+@mainBody.material = @mainBody.material.clone();
+```
 ---
 
 ### 5. Best Practices & Deployment
