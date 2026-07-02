@@ -2047,13 +2047,14 @@ Hides the live data controls even if the user wants to add them.
 Once connected, if this flag exists, automatically presses "Request hardware control" on behalf of the user. At first, this may seem like a security risk, but remember LBSConnect still has to grant permission to requests (Though in special cases LBSConnect can be configured to auto-accept these requests, which is not to be used in any device which has even a mild safety risk. Embedded pi-screen kiosks that control physically connected relays would be a good use case for a setup like this).
 
 ## Creating a Data Stream
-You will need to download **LBSConnect**. See LBSConnect Wiki for more information. (Coming soon)
+You will need to download **LBSConnect**. [Download from Dropbox for Apple Silicon](https://www.dropbox.com/home/CDIG%20Projects/LBSConnect) 
+Unzip the folder, and double-click LBSConnect to run the program. This will connect to the server and give you a code which you can enter in your live schematic. You can add a virtual device, which you can use to simulate data while you are developing the schematic.
 
 **LBSConnect** is a cross-platform application that acts as a translator between your physical hardware and the general internet.
 
 LBSConnect is a NodeJS application that is meant to run on the edge computer right next to your physical system. It connects via raw TCP sockets, USB, or Ethernet to your physical sensors, PLCs, or CAN WiFi bridges. It allows you to configure those devices and translate/cherry pick data from them to publish on channels. It also provides an access code which live schematic users can enter, linking their live schematic to your channels.
 
-Check out the LBSConnect documentation for details [LBSConnect Documentation](https://docs.google.com/document/d/1ryUiYE9FISbXgk05RtGJG3J9Y42I4Y-Y3ER_vBlazGg)
+Check out the very technical LBSConnect documentation for details [Technical LBSConnect Documentation](https://docs.google.com/document/d/1ryUiYE9FISbXgk05RtGJG3J9Y42I4Y-Y3ER_vBlazGg)
 <br><br>
 
 # Dynamic Chains
