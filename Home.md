@@ -1739,7 +1739,6 @@ Or set an individual line size:
 
 ```
 @myLine.scale = 1.3
-
 ```
 
 ### Line Colour
