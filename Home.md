@@ -31,6 +31,7 @@
   * [Convert](#convert)
   * [Ease](#ease)
   * [Flow Arrows](#flow-arrows)
+  * [AC Lines](#ac-lines)
   * [Highlight](#highlight)
   * [HUD](#hud)
   * [Pressure](#pressure-2)
@@ -1701,6 +1702,60 @@ FlowArrows.SPEED = 200
 The speed Arrows move per second when flow is 1.
 
 <br>
+
+## AC Lines
+
+AC Lines are baked lines with animated AC dots.
+
+### Create
+Add `ACLine` to your `Take`. Then put this in setup just like Flow Arrows
+```
+@myLine = ACLine @myLine, {x:, y:}, ...
+```
+
+### Dot Appearance
+
+```
+@myLine.phase = 0      # Red (120 = Green, 240 = Blue)
+@myLine.voltage = Voltage.max
+@myLine.flow = 0.5     # 0–1 current animation
+
+```
+
+-   `phase` accepts any value from `0–360` for blended colours.
+    
+-   `voltage` controls dot saturation.
+    
+-   `flow` controls dot movement/intensity.
+    
+
+### Dot Size & Spacing
+
+```
+ACLine.SCALE = 1.3
+ACLine.SPACING = 60
+
+```
+
+Or set an individual line size:
+
+```
+@myLine.scale = 1.3
+
+```
+
+### Line Colour
+
+The line itself uses the `ac` namespace:
+
+```
+@line.ac.phase = 0
+@line.ac.voltage = Voltage.max
+
+```
+
+**Why the** `ac` **namespace for lines and not dots?**  
+For AC lines, both phase and voltage determine the line colour, so they are grouped under .ac. This also preserves backward compatibility with existing line properties.
 
 ## Highlight
 
