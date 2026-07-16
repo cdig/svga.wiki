@@ -1719,7 +1719,6 @@ Add `ACLine` to your `Take`. Then put this in setup just like Flow Arrows
 @myLine.phase = 0      # Red (120 = Green, 240 = Blue)
 @myLine.voltage = Voltage.max
 @myLine.flow = 0.5     # 0–1 current animation
-
 ```
 
 -   `phase` accepts any value from `0–360` for blended colours.
@@ -1734,7 +1733,6 @@ Add `ACLine` to your `Take`. Then put this in setup just like Flow Arrows
 ```
 ACLine.SCALE = 1.3
 ACLine.SPACING = 60
-
 ```
 
 Or set an individual line size:
@@ -1751,7 +1749,6 @@ The line itself uses the `ac` namespace:
 ```
 @line.ac.phase = 0
 @line.ac.voltage = Voltage.max
-
 ```
 
 **Why the** `ac` **namespace for lines and not dots?**  
