@@ -1709,13 +1709,13 @@ AC Lines are baked lines with animated AC dots.
 
 ### Create
 Add `ACLine` to your `Take`. Then put this in setup just like Flow Arrows
-```
+```coffee
 @myLine = ACLine @myLine, {x:, y:}, ...
 ```
 
 ### Dot Appearance
 
-```
+```coffee
 @myLine.phase = 0      # Red (120 = Green, 240 = Blue)
 @myLine.voltage = Voltage.max
 @myLine.flow = 0.5     # 0–1 current animation
@@ -1730,14 +1730,14 @@ Add `ACLine` to your `Take`. Then put this in setup just like Flow Arrows
 
 ### Dot Size & Spacing
 
-```
+```coffee
 ACLine.SCALE = 1.3
 ACLine.SPACING = 60
 ```
 
 Or set an individual line size:
 
-```
+```coffee
 @myLine.scale = 1.3
 ```
 
@@ -1745,7 +1745,7 @@ Or set an individual line size:
 
 The line itself uses the `ac` namespace:
 
-```
+```coffee
 @line.ac.phase = 0
 @line.ac.voltage = Voltage.max
 ```
