@@ -1951,6 +1951,12 @@ You can grab handles to specific meshes within your `.glb` file to add interacti
 # Multiple objects as a group (works for highlights, pressure, and morph targets... but not for most other things)
 @valves = @panel.getObjects ['valve_01', 'valve_02', 'valve_03']
 ```
+#### Show and Hide Objects
+```coffeescript
+@engine.show() # Calls visible = false under the hood
+@engine.hide() # Calls visible = true under the hood
+@engine.toggle() # Calls show if not visible, and hide if visible
+```
 
 #### Call-outs (Popovers)
 Popovers are helpful little text boxes that can appear over certain parts of your 3d object. When shown, the top left corner will be linked to the centroid of your targetObject.
