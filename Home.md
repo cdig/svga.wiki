@@ -2050,6 +2050,8 @@ It is totally possible to do dynamic drawing in SVGA. There are a handful of low
 # Live Sensor Data Integration
 As of 2026, the SVGA tool now has the capability to connect to live data streams over the internet. Implementing this functionality is straightforward.
 
+There is more documentation & getting started info hiding in Dropbox, in the [LBSConnect folder!](https://www.dropbox.com/scl/fi/mupf5yg49j005u1s5oxj8/LBSConnect-Documentation.pdf?rlkey=sg993bi63i3sxxfvuaq997lmr&st=zlhzsh3b&dl=0)
+
 ## Basic Setup and Usage within SVGA
 **Step 1** Add `"LiveData"` to your Take list (usually as `liveData`) for any coffescript file you wish to use liveData methods in.
 
