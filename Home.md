@@ -3236,7 +3236,9 @@ for name in ["field", "line", "arrow"]
 # Known Issues
 
 #### The word "FILL" is replaced with "F"
-One of the preprocessing steps in cd-core replaces text strings with various shortened versions, including "FILL" with "F", "STROKE" with "S", and so forth. This is done to normalize the output from Animate. If you're trying to put some text in your SVG that includes the letters "FILL" (all caps), you'll need to spell it "fill" (lowercase) and then use `SVG.attrs` to set the element to `style: "text-transform: uppercase"`.
+One of the preprocessing steps in cd-core replaces text strings with various shortened versions, including "FILL" with "F", "STROKE" with "S", "LAYER" or "Layer" with L and so forth. This is done to normalize the output from Animate. If you're trying to put some text in your SVG that includes the letters "FILL" (all caps), you'll need to spell it "fill" (lowercase) and then use `SVG.attrs` to set the element to `style: "text-transform: uppercase"`.
+
+Or you can break it apart into letters - that works too.
 
 <br>
 
