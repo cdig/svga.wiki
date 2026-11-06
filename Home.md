@@ -35,6 +35,7 @@
   * [Highlight](#highlight)
   * [HUD](#hud)
   * [Pressure](#pressure-2)
+  * [Units](#units)
 * [3D Models in SVGA](#3D-Models-in-SVGA)
 * [Dynamic Drawing](#dynamic-drawing)
 * [Live Sensor Data Integration](#live-sensor-data-integration)
@@ -1874,6 +1875,74 @@ You can also use custom colors - **Please use arbitrary pressure colors sparingl
 ```coffee
 @arrows.pressure = "hsl(210, 100%, 50%)"
 ```
+<br>
+
+### Units
+
+The learners unit system is passed through to an embedded SVGA if loaded in a cd-module or when a SVGA is standalone.
+
+You can append `?units=imperial`,  `?units=si`, `?units=bar` to either your localhost tab while developing an SVGA or to a hosted SVGA on the live site for debugging.
+
+
+#### Units in Drawings
+
+You can specify instance names in an Animate drawing and only the one matching the user’s choice will show. This can be done to any instance you wish to be different based on unit selection.
+
+The syntax for these names is as follows:
+
+```
+pressureLabel_imperial
+pressureLabel_si
+pressureLabel_bar
+```
+
+* Symbol names don’t count this must be the instance name.
+* This is case sensitive, the ending must be all lowercase.
+* If `Mask` appears in the name this will not work.
+* You cannot have two of these show at once, if SI and bar are identical, you should use code instead.
+
+#### Units in Code
+
+You can import `Units` in your `Take` statement at the top of any SVGA
+
+You can use `Units.pick` to have a dynamically changing readout with 3 separate values.
+
+```coffee
+@pressureLabel.text = Units.pick "3000 psi", "2000 kPa", "1000 bar"
+```
+
+* The values must go in the order `Units.pick imperial, si, bar`.
+* If you omit the bar value from `Units.pick` bar users will see the SI value.
+* Setting a text value is free and won’t write to the DOM if it’s value doesn’t change.
+* This works in the `setup` and `tick` or `ms` functions.
+
+There is also a way to change the value of the unit preference with code, Here is an example of a control that toggles between two unit selections:
+
+```coffee
+Control.switch
+	name: Unit Preference(SI)
+	active: Units.get() is "si"
+	click: (isActive)-> Units.set if isActive then "si" else "imperial"
+```
+
+* This toggles between SI and Imperial, if the user’s unit selection is already SI this is active by default.
+
+The two commands will work anywhere else in code just like `Units.pick`
+
+`Units.get()` will retrieve the current unit selection, this will return `"imperial"`, `”si”`, or `”bar”` as strings.
+
+`Units.set(unitSelection)` takes in `"imperial"`, `”si”`, or `”bar”` as an argument and will change the current unit selection.
+
+#### Debugging Units
+
+These parameters on the end of your url will force overwrite any unit selection: `?units=imperial`,  `?units=si`, `?units=bar`
+
+You can also use the console in your browser the change unit selection using this command, this is live updating so no need to reload the page in most cases: `Make().Units.set("bar")`
+
+This will check the active unit selection in your console: `Make().Units.get()`
+
+You can force unit selection by setting the `Config` variable units to any of these strings, `imperial`, `si`, `bar`. This is not recommended as it overwrites a learners choice, only use this in a case where the SVGA is supposed to be in SI or Bar values only.
+
 <br><br>
 
 ## 3D Models in SVGA
